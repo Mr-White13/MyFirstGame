@@ -26,7 +26,7 @@ NEON ESCAPE: Arrow Puzzle
 ### Short description
 
 ```
-Tap the arrows in the right order and clear 100 glowing neon puzzle boards.
+Tap the arrows in the right order and clear 400 glowing neon puzzle boards.
 ```
 
 ### Full description
@@ -42,19 +42,20 @@ SIMPLE TO LEARN, HARD TO MASTER
 • Red arrows remember your tap: free their path and they leave on their own, setting off chain reactions.
 • Quick, clean taps fill a streak bonus that clears two arrows for you.
 
-100 HANDCRAFTED LEVELS
-• Five chapters, from "It's Just the Beginning" to "The Last Escape".
+400 LEVELS IN FOUR WORLDS
+• Twenty chapters, from "It's Just the Beginning" to THE FINALE.
+• World 4 adds special arrows: the Core Arrow, mirrors and walls, locks and keys, bombs, and ice shields you press and hold to break. Settings → Special arrows explains each one.
 • Boards grow from small warm-ups to huge, tangled mazes with pinch-to-zoom.
 • Every level is checked to be solvable.
 • Earn up to three stars per level and chase your best times.
 
 DAILY LEAGUE
-• After level 10, play three new daily challenges every day.
+• After level 10, play three new daily challenges every day, each harder than the last.
 • Collect glowing Energy Arrows to earn Energy Points.
 • Your daily score moves you up or down through six leagues, from Bronze to Neon Elite.
 
 REWARDS AND STYLE
-• 65 achievements, daily rewards and login streaks.
+• 79 achievements, daily rewards and login streaks.
 • Earn Energy Credits by playing and spend them on boosters – Hint and Reveal – when you're stuck.
 • Unlock avatar frames in the Shop and build your player profile with avatars, records and statistics.
 
@@ -65,10 +66,23 @@ MADE FOR YOUR PHONE
 • Available in English, Spanish and Romanian.
 • Resume an unfinished level right where you left it.
 
-Free to play. The game contains optional rewarded ads: watch one only if you want extra Energy Credits or a second chance after losing all hearts. You never need to watch an ad to play any level.
+Free to play. The game contains ads: optional rewarded ads (watch one only if you want extra Energy Credits or a second chance after losing all hearts) and a short ad now and then between levels – at most once every 8 levels, never in your first 30 minutes of play. You never need to watch an ad to play any level.
 
 NEON ESCAPE is an original game by Mr. White Games.
 ```
+
+### Release notes — 1.2.0
+
+```
+NEON ESCAPE 1.2.0: World 4 is here!
+• 100 new levels (301–400) with new special arrows: the Core Arrow, mirrors and walls, locks and keys, bombs and ice shields
+• Shield arrows: press and hold until the ice cracks and breaks
+• Settings → Special arrows explains every new piece
+• Harder Daily League challenges that ramp up through the day
+• Optional rewarded ads and a rare ad between levels
+```
+
+(392 characters)
 
 ### Release notes — 1.0.0
 
@@ -94,7 +108,7 @@ NEON ESCAPE: Puzle de flechas
 ### Descripción breve
 
 ```
-    Toca las flechas en el orden correcto y despeja 100 tableros de neón brillante.
+    Toca las flechas en el orden correcto y despeja 400 tableros de neón brillante.
 ```
 
 ### Descripción completa
@@ -110,19 +124,20 @@ FÁCIL DE APRENDER, DIFÍCIL DE DOMINAR
 • Las flechas rojas recuerdan tu toque: libera su camino y saldrán solas, provocando reacciones en cadena.
 • Los toques rápidos y limpios llenan un bonus de racha que despeja dos flechas por ti.
 
-100 NIVELES DISEÑADOS A MANO
-• Cinco capítulos, de «Esto solo es el comienzo» a «La última huida».
+400 NIVELES EN CUATRO MUNDOS
+• Veinte capítulos, de «Esto solo es el comienzo» a THE FINALE.
+• El Mundo 4 trae flechas especiales: la flecha núcleo, espejos y muros, candados y llaves, bombas y escudos de hielo que se rompen manteniéndolos pulsados. Ajustes → Flechas especiales explica cada una.
 • Los tableros crecen desde pequeños calentamientos hasta enormes laberintos enredados, con zoom con dos dedos.
 • Se comprueba que cada nivel tiene solución.
 • Consigue hasta tres estrellas por nivel y supera tus mejores tiempos.
 
 LIGA DIARIA
-• Tras el nivel 10, juega tres desafíos nuevos cada día.
+• Tras el nivel 10, juega tres desafíos nuevos cada día, cada uno más difícil que el anterior.
 • Recoge Flechas de Energía brillantes para ganar Puntos de Energía.
 • Tu puntuación diaria te hace subir o bajar por seis ligas, de Bronce a Élite Neón.
 
 RECOMPENSAS Y ESTILO
-• 65 logros, recompensas diarias y rachas de visitas.
+• 79 logros, recompensas diarias y rachas de visitas.
 • Gana Créditos de Energía jugando y gástalos en potenciadores – Pista y Revelar – cuando te atasques.
 • Desbloquea marcos de avatar en la Tienda y crea tu perfil con avatares, récords y estadísticas.
 
@@ -133,10 +148,23 @@ PENSADO PARA TU MÓVIL
 • Disponible en inglés, español y rumano.
 • Reanuda un nivel sin terminar justo donde lo dejaste.
 
-Gratis. El juego contiene anuncios con recompensa opcionales: mira uno solo si quieres Créditos de Energía extra o una segunda oportunidad tras perder todas las vidas. Nunca necesitas ver un anuncio para jugar ningún nivel.
+Gratis. El juego contiene anuncios: anuncios con recompensa opcionales (mira uno solo si quieres Créditos de Energía extra o una segunda oportunidad tras perder todas las vidas) y, de vez en cuando, un anuncio corto entre niveles: como mucho uno cada 8 niveles y nunca en tus primeros 30 minutos de juego. Nunca necesitas ver un anuncio para jugar ningún nivel.
 
 NEON ESCAPE es un juego original de Mr. White Games.
 ```
+
+### Novedades — 1.2.0
+
+```
+NEON ESCAPE 1.2.0: ¡llega el Mundo 4!
+• 100 niveles nuevos (301–400) con flechas especiales: la flecha núcleo, espejos y muros, candados y llaves, bombas y escudos de hielo
+• Flechas con escudo: mantenlas pulsadas hasta que el hielo se rompa
+• Ajustes → Flechas especiales explica cada pieza nueva
+• Desafíos de la Liga Diaria más difíciles, que suben de nivel durante el día
+• Anuncios con recompensa opcionales y un anuncio poco frecuente entre niveles
+```
+
+(454 characters)
 
 ### Novedades — 1.0.0
 
@@ -162,7 +190,7 @@ NEON ESCAPE: Puzzle cu săgeți
 ### Descriere scurtă
 
 ```
-Atinge săgețile în ordinea corectă și eliberează 100 de table de neon.
+Atinge săgețile în ordinea corectă și eliberează 400 de table de neon.
 ```
 
 ### Descriere completă
@@ -178,19 +206,20 @@ UȘOR DE ÎNVĂȚAT, GREU DE STĂPÂNIT
 • Săgețile roșii țin minte atingerea ta: eliberează-le drumul și pleacă singure, declanșând reacții în lanț.
 • Atingerile rapide și curate umplu un bonus de serie care elimină două săgeți pentru tine.
 
-100 DE NIVELURI LUCRATE DE MÂNĂ
-• Cinci capitole, de la „Abia e începutul” la „Ultima evadare”.
+400 DE NIVELURI ÎN PATRU LUMI
+• Douăzeci de capitole, de la „Abia e începutul” la THE FINALE.
+• Lumea 4 aduce săgeți speciale: săgeata-nucleu, oglinzi și ziduri, lacăte și chei, bombe și scuturi de gheață pe care le spargi ținându-le apăsat. Setări → Săgeți speciale le explică pe fiecare.
 • Tablele cresc de la încălziri mici la labirinturi uriașe și încâlcite, cu zoom din două degete.
 • Fiecare nivel este verificat că are soluție.
 • Câștigă până la trei stele pe nivel și bate-ți cele mai bune timpuri.
 
 LIGA ZILNICĂ
-• După nivelul 10, joacă trei provocări noi în fiecare zi.
+• După nivelul 10, joacă trei provocări noi în fiecare zi, fiecare mai grea decât precedenta.
 • Adună Săgeți de Energie strălucitoare pentru Puncte de Energie.
 • Scorul zilnic te urcă sau te coboară prin șase ligi, de la Bronz la Elită Neon.
 
 RECOMPENSE ȘI STIL
-• 65 de realizări, recompense zilnice și serii de zile la rând.
+• 79 de realizări, recompense zilnice și serii de zile la rând.
 • Câștigă Credite de Energie jucând și folosește-le pe bonusuri – Indiciu și Dezvăluie – când te blochezi.
 • Deblochează rame de avatar în Magazin și construiește-ți profilul cu avatare, recorduri și statistici.
 
@@ -201,10 +230,23 @@ FĂCUT PENTRU TELEFONUL TĂU
 • Disponibil în engleză, spaniolă și română.
 • Reia un nivel neterminat exact de unde ai rămas.
 
-Gratuit. Jocul conține reclame cu recompensă opționale: urmărește una doar dacă vrei Credite de Energie în plus sau o a doua șansă după ce ai pierdut toate viețile. Nu trebuie să urmărești nicio reclamă ca să joci vreun nivel.
+Gratuit. Jocul conține reclame: reclame cu recompensă opționale (urmărește una doar dacă vrei Credite de Energie în plus sau o a doua șansă după ce ai pierdut toate viețile) și, din când în când, o reclamă scurtă între niveluri – cel mult o dată la 8 niveluri și niciodată în primele 30 de minute de joc. Nu trebuie să urmărești nicio reclamă ca să joci vreun nivel.
 
 NEON ESCAPE este un joc original Mr. White Games.
 ```
+
+### Noutăți — 1.2.0
+
+```
+NEON ESCAPE 1.2.0: a sosit Lumea 4!
+• 100 de niveluri noi (301–400) cu săgeți speciale: săgeata-nucleu, oglinzi și ziduri, lacăte și chei, bombe și scuturi de gheață
+• Săgețile cu scut: ține-le apăsat până se sparge gheața
+• Setări → Săgeți speciale explică fiecare piesă nouă
+• Provocări mai grele în Liga Zilnică, tot mai dificile pe parcursul zilei
+• Reclame opționale cu recompensă și o reclamă rară între niveluri
+```
+
+(418 characters)
 
 ### Noutăți — 1.0.0
 
