@@ -1,12 +1,12 @@
 import Phaser from 'phaser';
 import { DIRECTION_VECTORS } from '../core/Arrow';
-import type { ArrowData, Direction } from '../core/types';
+import type { ArrowData, Cell, Direction } from '../core/types';
 import type { FxLayer } from './FxLayer';
 import { cellCenter, gridBounds, type BoardLayout, type Point } from './layout';
 import { decorationScale, reducedMotion } from './motion';
 import { distanceToPolyline, MeasuredPolyline, type MutablePoint } from './polyline';
 import { POWER_UP_MS } from './powerUpWave';
-import { arrowColor, lighten, mixColors, palette } from './theme';
+import { arrowColor, lighten, lockColor, mixColors, palette, type CanvasPalette } from './theme';
 import { unitCircle } from './unitCircle';
 
 export interface ExitCallbacks {
@@ -44,6 +44,47 @@ export type AssistMode = 'none' | 'hint' | 'free' | 'dim';
 /** Unit-circle points for the triangle-fan discs (caps, sockets): enough for a smooth edge at arrow sizes. */
 const DISC_STEPS = 14;
 const { cos: DISC_COS, sin: DISC_SIN } = unitCircle(DISC_STEPS);
+/**
+ * A smooth shield outline, centred on (0, 0), about one unit tall: a gently
+ * arched top, straight sides and two curves meeting in a point at the
+ * bottom. Clockwise on screen, with each point's outward normal, so the rim
+ * and the inner bevel are even offsets of the same shape (not a rescale).
+ */
+const SHIELD: readonly { x: number; y: number; nx: number; ny: number }[] = (() => {
+  const pts: { x: number; y: number }[] = [];
+  const quad = (a: number[], c: number[], b: number[], steps: number, from: number) => {
+    for (let i = from; i <= steps; i++) {
+      const t = i / steps;
+      const u = 1 - t;
+      pts.push({ x: u * u * a[0] + 2 * u * t * c[0] + t * t * b[0], y: u * u * a[1] + 2 * u * t * c[1] + t * t * b[1] });
+    }
+  };
+  quad([-0.42, -0.4], [0, -0.58], [0.42, -0.4], 8, 0); // top
+  quad([0.42, -0.4], [0.42, -0.2], [0.42, 0], 2, 1); // right side
+  quad([0.42, 0], [0.4, 0.36], [0, 0.56], 10, 1); // bottom right
+  quad([0, 0.56], [-0.4, 0.36], [-0.42, 0], 10, 1); // bottom left
+  quad([-0.42, 0], [-0.42, -0.2], [-0.42, -0.4], 2, 1); // left side, back to the start
+  pts.pop(); // the last point repeats the first
+  return pts.map((p, i) => {
+    const prev = pts[(i + pts.length - 1) % pts.length];
+    const next = pts[(i + 1) % pts.length];
+    let nx = next.y - prev.y;
+    let ny = prev.x - next.x;
+    const len = Math.hypot(nx, ny) || 1;
+    nx /= len;
+    ny /= len;
+    if (nx * p.x + ny * (p.y - 0.05) < 0) {
+      nx = -nx;
+      ny = -ny;
+    }
+    return { x: p.x, y: p.y, nx, ny };
+  });
+})();
+const SHIELD_BUF = SHIELD.map(() => ({ x: 0, y: 0 }));
+/** Smoke from a bomb: a dark warm grey that reads on both themes. */
+const SMOKE_COLOR = 0x4a4048;
+/** Ice blue-white for the cracks and shards of a hold-to-break armour. */
+const ICE_COLOR = 0xd8f4ff;
 
 /**
  * Visual representation of one arrow. Holds no game rules: the scene tells
@@ -64,13 +105,23 @@ export class ArrowView {
   /** Reused point buffers: redraw() allocates nothing per frame. */
   private readonly shaftBuf: MutablePoint[] = [];
   private readonly pieceBuf: MutablePoint[] = [];
+  /** The armour plating path (shorter than the shaft). */
+  private readonly plateBuf: MutablePoint[] = [];
   private readonly tipBuf: MutablePoint = { x: 0, y: 0 };
   private readonly probeBuf: MutablePoint = { x: 0, y: 0 };
   private bodyLength = 0;
+  /** Path length from the tip through the mirrors on its way out (0 without mirrors). */
+  private routeExtra = 0;
   private offset = 0;
   private color: number;
   /** Set once the arrow is activated (tapped while blocked): it rests in red, drawn as a dashed tube. */
   private activated = false;
+  /** Key or padlock glyph (locks and keys), with its pair colour index; null for none. */
+  private lock: { readonly role: 'key' | 'lock'; readonly pair: number } | null = null;
+  /** Armour still on (an armoured arrow before its first tap with a clear way out). */
+  private armor: boolean;
+  /** Hold to break the ice: how far the armour has cracked (0 = whole, 1 = about to shatter). */
+  private iceCrack = 0;
   private pressed = false;
   /** Length of the energy trail drawn behind the tail while leaving. */
   private trail = 0;
@@ -92,7 +143,10 @@ export class ArrowView {
     private readonly colorIndex = 0,
     /** The resting-arrow cache, told when this arrow is redrawn while at rest (see StaticArrowLayer). */
     private readonly cache?: { invalidate(): void },
+    /** Mirrors on its way out, in order, with the direction it leaves each in (see traceExit). */
+    private readonly turns: readonly { readonly cell: Cell; readonly direction: Direction }[] = [],
   ) {
+    this.armor = data.armored === true;
     this.color = this.baseColor;
     this.graphics = scene.add.graphics();
     parent.add(this.graphics);
@@ -189,6 +243,145 @@ export class ArrowView {
    * Activated arrows stay red until they leave the board, so the player can
    * see which arrows are waiting to be released by a chain reaction.
    */
+  /** Shows this arrow as a key or as locked (a glyph in the pair's colour), or neither. */
+  setLock(lock: { readonly role: 'key' | 'lock'; readonly pair: number } | null): void {
+    this.lock = lock;
+    if (!this.motion && !this.flashTimer) {
+      this.color = this.baseColor;
+      this.redraw();
+    }
+  }
+
+  /** Its key has left: the padlock pops open (two rings in the pair colour) and disappears. */
+  unlock(): void {
+    if (this.lock?.role !== 'lock') return;
+    const color = lockColor(palette(), this.lock.pair);
+    this.lock = null;
+    if (!this.motion && !this.flashTimer) this.color = this.baseColor; // back to the normal arrow colour
+    const at = this.markerPoint();
+    const cell = this.layout.cellSize;
+    this.fx.ring(at.x, at.y, color, cell, 0.2, 1.4, 420);
+    this.fx.ring(at.x, at.y, color, cell, 0.1, 0.7, 300);
+    if (!this.motion) this.redraw();
+  }
+
+  /** Where markers sit at rest: on the shaft, a bit behind the middle. */
+  private markerPoint(): Point {
+    const cell = this.layout.cellSize;
+    const shaftEnd = this.bodyLength - cell * this.layout.style.headLength * 0.55;
+    return this.path.pointAt(Math.max(0, shaftEnd) * 0.45, this.probeBuf);
+  }
+
+  /**
+   * The armour breaks off: a white flash and a steel ring from the shield,
+   * steel shards flying from along the body, and the plating is gone.
+   * `effects` false only drops the plating (a resumed level).
+   */
+  crack(effects = true): void {
+    if (!this.armor) return;
+    this.armor = false;
+    if (effects) {
+      const at = this.markerPoint();
+      const cell = this.layout.cellSize;
+      const p = palette();
+      this.fx.blob(at.x, at.y, 0xffffff, cell, 0.2, 0.8, 180, 0.9);
+      this.fx.ring(at.x, at.y, p.armor, cell, 0.25, 1.6, 420, 0.1);
+      const cells = this.data.cells;
+      const picks = Math.min(4, cells.length);
+      for (let i = 0; i < picks; i++) {
+        const c = cells[Math.round((i * (cells.length - 1)) / Math.max(1, picks - 1))];
+        const from = cellCenter(this.layout, c);
+        this.fx.burst(from.x, from.y, 0, 0, i % 2 === 0 ? p.armor : lighten(p.armor, 0.5), cell, 6, Math.PI);
+      }
+    }
+    if (!this.motion) this.redraw();
+  }
+
+  /**
+   * Hold to break the ice: cracks spread over the shield and the plating as
+   * `progress` grows (0 clears them), with a few ice chips at each new step.
+   */
+  setIceCrack(progress: number, chip = false): void {
+    if (!this.armor) return;
+    const next = Math.max(0, Math.min(1, progress));
+    if (chip && next > 0) {
+      const at = this.markerPoint();
+      this.fx.burst(at.x, at.y, 0, 0, ICE_COLOR, this.layout.cellSize, 3 + Math.round(next * 4), Math.PI);
+    }
+    if (next === this.iceCrack) return;
+    this.iceCrack = next;
+    if (!this.motion) this.redraw();
+  }
+
+  /** The ice shatters at the end of a hold: icy shards and a flash on top of the usual armour break. */
+  shatterIce(): void {
+    if (!this.armor) return;
+    const at = this.markerPoint();
+    const cell = this.layout.cellSize;
+    this.fx.blob(at.x, at.y, ICE_COLOR, cell, 0.3, 1.2, 260, 0.8);
+    this.fx.burst(at.x, at.y, 0, 0, ICE_COLOR, cell, 12, Math.PI);
+    this.fx.burst(at.x, at.y, 0, 0, 0xffffff, cell, 6, Math.PI);
+    this.iceCrack = 0;
+    this.crack(true);
+  }
+
+  /** The first tap on an armoured arrow: a short push forward and back, then the armour cracks. */
+  playCrack(onComplete: () => void): void {
+    this.crack();
+    this.playNudge(onComplete);
+  }
+
+  /**
+   * The bomb on this arrow goes off at its marker: fireball, shockwave,
+   * sparks and smoke (FxLayer.explosion), and a short shake of the board.
+   */
+  private explode(): void {
+    const p = palette();
+    const at = this.markerPoint();
+    this.fx.explosion(at.x, at.y, this.layout.cellSize, p.bomb, lighten(p.bomb, 0.55), SMOKE_COLOR);
+    if (!reducedMotion() && decorationScale() > 0) this.scene.cameras.main.shake(220, 0.006);
+  }
+
+  /**
+   * Destroyed by a bomb: the arrow glows white-hot, breaks into burning
+   * fragments along its body and burns out where it lies (it never flies).
+   * A bomb destroyed this way goes off too. `onGone` when it has faded.
+   */
+  playShatter(onGone: () => void): void {
+    this.stopAnimations();
+    this.resetPose();
+    const p = palette();
+    const cell = this.layout.cellSize;
+    if (this.data.bomb) this.explode();
+    // Fragments from up to five cells spread along the body.
+    const cells = this.data.cells;
+    const picks = Math.min(5, cells.length);
+    for (let i = 0; i < picks; i++) {
+      const c = cells[Math.round((i * (cells.length - 1)) / Math.max(1, picks - 1))];
+      const at = cellCenter(this.layout, c);
+      this.fx.burst(at.x, at.y, 0, 0, i % 2 === 0 ? p.bomb : lighten(p.bomb, 0.55), cell, 5, Math.PI);
+    }
+    this.color = 0xffffff;
+    this.redraw();
+    // White-hot for a moment, then burning orange, then gone.
+    this.scene.time.delayedCall(reducedMotion() ? 0 : 70, () => {
+      if (!this.graphics.active) return;
+      this.color = lighten(p.bomb, 0.35);
+      this.redraw();
+    });
+    this.scene.tweens.add({
+      targets: this.graphics,
+      alpha: 0,
+      delay: reducedMotion() ? 0 : 90,
+      duration: reducedMotion() ? 80 : 300,
+      ease: 'Quad.easeIn',
+      onComplete: () => {
+        onGone();
+        this.destroy();
+      },
+    });
+  }
+
   setActivated(activated: boolean): void {
     this.activated = activated;
     if (!this.flashTimer && !this.motion) {
@@ -250,7 +443,8 @@ export class ArrowView {
    * purple ring instead of the cyan-to-green flash of a tapped arrow.
    */
   /** `auto`: a red arrow released by a chain reaction. `bonus`: a normal arrow cleared by a streak bonus. */
-  playExit(callbacks: ExitCallbacks, options: { auto?: boolean; bonus?: boolean } = {}): void {
+  /** `collapse`: an arrow leaving together with the Core Arrow. */
+  playExit(callbacks: ExitCallbacks, options: { auto?: boolean; bonus?: boolean; collapse?: boolean } = {}): void {
     this.stopAnimations();
     this.resetPose();
     this.pressed = false;
@@ -258,7 +452,7 @@ export class ArrowView {
 
     const cell = this.layout.cellSize;
     const view = this.scene.scale;
-    const distance = this.bodyLength + Math.max(view.width, view.height);
+    const distance = this.bodyLength + this.routeExtra + Math.max(view.width, view.height);
     const duration = Phaser.Math.Clamp((distance / (cell * 26)) * 1000, 300, 520);
     const grid = gridBounds(this.layout);
     const v = DIRECTION_VECTORS[this.data.direction];
@@ -268,9 +462,18 @@ export class ArrowView {
     let headOut = false;
 
     const tip = this.restPath[this.restPath.length - 1];
+    // A bomb goes off where it stood.
+    if (this.data.bomb) this.explode();
     // A collected Energy Arrow sends out a gold ring (decoration only: the point was awarded when the rules removed it).
     if (this.data.energy) this.fx.ring(tip.x, tip.y, p.energy, cell, 0.2, 0.95, 380);
-    if (options.auto) {
+    // The Core Arrow leaving: a wide double ring that announces the collapse of the board.
+    if (this.data.core) {
+      this.fx.ring(tip.x, tip.y, p.coreArrow, cell, 0.3, 3.2, 620);
+      this.fx.ring(tip.x, tip.y, p.coreArrow, cell, 0.2, 1.8, 460);
+    }
+    if (options.collapse) {
+      this.fx.ring(tip.x, tip.y, p.coreArrow, cell, 0.12, 0.6, 280);
+    } else if (options.auto) {
       this.fx.ring(tip.x, tip.y, p.chain, cell, 0.15, 0.75, 320);
       this.fx.burst(tip.x, tip.y, v.dCol, v.dRow, p.chain, cell, 5, 1.4);
     } else if (options.bonus) {
@@ -441,7 +644,11 @@ export class ArrowView {
   /** Resting colour: the theme's arrow colour, or the error colour once activated. */
   private get baseColor(): number {
     const p = palette();
-    return this.activated ? p.error : arrowColor(p, this.colorIndex);
+    if (this.activated) return p.error;
+    if (this.data.core) return p.coreArrow;
+    // A key and the arrows it locks wear their pair's colour, so they match across the board.
+    if (this.lock) return lockColor(p, this.lock.pair);
+    return arrowColor(p, this.colorIndex);
   }
 
   /**
@@ -495,9 +702,14 @@ export class ArrowView {
     this.restPath = points;
     this.bodyLength = new MeasuredPolyline(points).length;
 
+    // Mirrors bend the way out: it runs through each mirror's centre and turns there.
+    const bends = this.turns.map((t) => cellCenter(this.layout, t.cell));
+    this.routeExtra = bends.length > 0 ? new MeasuredPolyline([tip, ...bends]).length : 0;
+    const from = bends.at(-1) ?? tip;
+    const out = DIRECTION_VECTORS[this.turns.at(-1)?.direction ?? this.data.direction];
     // Runway long enough for the whole arrow to leave any canvas size.
     const runway = this.bodyLength + 2 * Math.max(this.scene.scale.width, this.scene.scale.height);
-    this.path = new MeasuredPolyline([...points, { x: tip.x + v.dCol * runway, y: tip.y + v.dRow * runway }]);
+    this.path = new MeasuredPolyline([...points, ...bends, { x: from.x + out.dCol * runway, y: from.y + out.dRow * runway }]);
   }
 
   /**
@@ -566,6 +778,8 @@ export class ArrowView {
       this.fillHead(g, tip, v, headLength + grow * 0.7, halfWidth + grow * 0.55, haloColor, grow * 0.45);
     });
 
+    // Armour: steel plating around the body, until it cracks.
+    if (this.armor) this.drawPlating(g, start, shaftEnd - headLength * 0.5, bodyWidth, p);
     this.strokeRounded(g, shaft, n, bodyWidth, color);
     this.fillHead(g, tip, v, headLength, halfWidth, color, 0);
     // A thin bright core line gives the "neon tube" look without extra glow.
@@ -580,6 +794,107 @@ export class ArrowView {
     if (n > 0) disc(g, shaft[0].x, shaft[0].y, bodyWidth * 0.2, p.well);
     // Energy marker: a gold diamond with a dark rim on the body, kept when the arrow turns red.
     if (this.data.energy && shaftEnd > start) this.drawEnergyMarker(g, this.path.pointAt(start + (shaftEnd - start) * 0.45, this.probeBuf), p.energy, p.well);
+    // Core marker: a ringed dot on the body, so the core differs by shape as well as by colour.
+    if (this.data.core && shaftEnd > start) this.drawCoreMarker(g, this.path.pointAt(start + (shaftEnd - start) * 0.45, this.probeBuf), color, p.well);
+    // Bomb: a dark round bomb with a bright rim and a fuse spark, on the body.
+    if (this.data.bomb && shaftEnd > start) this.drawBomb(g, this.path.pointAt(start + (shaftEnd - start) * 0.45, this.probeBuf), p.bomb, p.well);
+    // Armour: a steel shield on the body, beside any other marker (behind it on the shaft).
+    if (this.armor && shaftEnd > start) {
+      const other = this.data.energy || this.data.core || this.data.bomb || this.lock;
+      const at = this.path.pointAt(start + (shaftEnd - start) * (other ? 0.15 : 0.45), this.probeBuf);
+      this.drawShield(g, at, p.armor, p.well);
+      if (this.iceCrack > 0) this.drawIceCracks(g, at, start, shaftEnd, bodyWidth);
+    }
+    // Key or padlock: in the pair's colour, kept when the arrow turns red so the pair stays readable.
+    if (this.lock && shaftEnd > start) {
+      const at = this.path.pointAt(start + (shaftEnd - start) * 0.45, this.probeBuf);
+      // Light on the pair-coloured body, with a dark rim, so the glyph reads on it and on red.
+      const glyph = lighten(lockColor(p, this.lock.pair), 0.7);
+      if (this.lock.role === 'lock') this.drawPadlock(g, at, glyph, p.well);
+      else this.drawKey(g, at, glyph, p.well);
+    }
+  }
+
+  /**
+   * Armour plating: a wide steel band with a dark edge and a bright bevel
+   * next to the neon body, cut into plates by dark seams across it every
+   * half cell, so an armoured arrow reads as metal at a glance.
+   */
+  private drawPlating(g: Phaser.GameObjects.Graphics, from: number, to: number, bodyWidth: number, p: CanvasPalette): void {
+    // It stops short of the arrowhead (and its rounded end), so the direction stays clear.
+    const shaft = this.plateBuf;
+    const n = this.path.sliceInto(from, Math.max(from, to - bodyWidth * 1.4), shaft);
+    if (n < 2) return;
+    const edge = mixColors(p.well, p.armor, 0.4);
+    this.strokeRounded(g, shaft, n, bodyWidth * 2.8, edge);
+    this.strokeRounded(g, shaft, n, bodyWidth * 2.35, p.armor);
+    // Seams: short pieces along the path, as wide as the plating, with flat ends.
+    const spacing = this.layout.cellSize * 0.5;
+    const seam = Math.max(1, bodyWidth * 0.32);
+    g.lineStyle(bodyWidth * 2.4, edge, 1);
+    for (let d = from + spacing * 0.75; d + seam < to - spacing * 0.3; d += spacing) {
+      const k = this.path.sliceInto(d, d + seam, this.pieceBuf);
+      if (k >= 2) g.strokePoints(this.pieceBuf, false, false, k);
+    }
+    // The bevel: a bright rim right around the body.
+    this.strokeRounded(g, shaft, n, bodyWidth * 1.6, lighten(p.armor, 0.5));
+  }
+
+  /**
+   * Hold to break the ice: white cracks that branch out from the shield and
+   * appear along the plating, more and longer as the hold goes on.
+   */
+  private drawIceCracks(g: Phaser.GameObjects.Graphics, at: Point, from: number, to: number, bodyWidth: number): void {
+    const k = this.iceCrack;
+    const s = this.glyphSize(this.layout.cellSize * this.layout.style.markerSize * 2.4);
+    const lines = 2 + Math.floor(k * 4);
+    g.lineStyle(Math.max(1, bodyWidth * 0.28), ICE_COLOR, 0.95);
+    for (let i = 0; i < lines; i++) {
+      const angle = (i / lines) * Math.PI * 2 + 0.6;
+      const length = s * (0.55 + 0.9 * k);
+      const bend = i % 2 === 0 ? 0.45 : -0.45;
+      g.beginPath();
+      g.moveTo(at.x, at.y);
+      g.lineTo(at.x + Math.cos(angle) * length * 0.5, at.y + Math.sin(angle) * length * 0.5);
+      g.lineTo(at.x + Math.cos(angle + bend) * length, at.y + Math.sin(angle + bend) * length);
+      g.strokePath();
+    }
+    // Along the plating: short zigzags across the body, one more per step.
+    const marks = Math.floor(k * 4);
+    const span = to - from;
+    if (marks === 0 || span <= 0) return;
+    for (let i = 0; i < marks; i++) {
+      const p = this.path.pointAt(from + span * ((i + 0.5) / marks) * 0.9, this.probeBuf);
+      const w = bodyWidth * 1.1;
+      g.beginPath();
+      g.moveTo(p.x - w, p.y - w * 0.4);
+      g.lineTo(p.x - w * 0.2, p.y + w * 0.3);
+      g.lineTo(p.x + w * 0.3, p.y - w * 0.3);
+      g.lineTo(p.x + w, p.y + w * 0.4);
+      g.strokePath();
+    }
+  }
+
+  /**
+   * A shield: a smooth steel shield with an even dark rim, a bright face
+   * inset in it (a bevel) and a soft gleam at the top left.
+   */
+  private drawShield(g: Phaser.GameObjects.Graphics, at: Point, steel: number, rim: number): void {
+    const s = this.glyphSize(this.layout.cellSize * this.layout.style.markerSize * 2.4);
+    /** The shield grown (or shrunk, negative) by `offset` shield units, moved by (dx, dy). */
+    const shape = (offset: number, color: number, scale = 1, dx = 0, dy = 0) => {
+      SHIELD.forEach((p, i) => {
+        SHIELD_BUF[i].x = at.x + (p.x * scale + p.nx * offset + dx) * s;
+        SHIELD_BUF[i].y = at.y + (p.y * scale + p.ny * offset + dy) * s;
+      });
+      g.fillStyle(color, 1);
+      g.fillPoints(SHIELD_BUF, true, true);
+    };
+    shape(0.11, rim);
+    shape(0, steel);
+    shape(-0.09, lighten(steel, 0.45));
+    shape(-0.09, lighten(steel, 0.2), 0.55, 0.07, 0.12); // the lower right of the face a little darker
+    smoothDisc(g, at.x - s * 0.16, at.y - s * 0.2, s * 0.07, lighten(steel, 0.85));
   }
 
   /** A small diamond on the shaft (behind the head, so the direction stays readable). */
@@ -588,6 +903,107 @@ export class ArrowView {
     diamond(g, at, r * 1.3, rim, 1);
     diamond(g, at, r, color, 1);
     diamond(g, at, r * 0.35, rim, 0.85);
+  }
+
+  /**
+   * The Core Arrow announces itself when its level starts: a wide ring in the
+   * core colour spreads from its marker. Decoration only.
+   */
+  pulseCore(): void {
+    if (!this.data.core) return;
+    const cell = this.layout.cellSize;
+    const shaftEnd = this.bodyLength - cell * this.layout.style.headLength * 0.55;
+    const at = this.path.pointAt(Math.max(0, shaftEnd) * 0.45, this.probeBuf);
+    this.fx.ring(at.x, at.y, palette().coreArrow, cell, 0.2, 2.6, 700);
+  }
+
+  /**
+   * The core: a small glowing orb on the body (behind the head, so the
+   * direction stays readable). A soft halo, a thin bright ring with a dark
+   * gap inside it, and a centre that brightens to near white, like a little
+   * reactor. Opaque layers pre-blended with the board colour, as the arrow
+   * glow is, and round at any zoom (see smoothDisc).
+   */
+  private drawCoreMarker(g: Phaser.GameObjects.Graphics, at: Point, color: number, well: number): void {
+    const p = palette();
+    const r = this.glyphSize(this.layout.cellSize * this.layout.style.markerSize * 1.7) * 0.53;
+    smoothDisc(g, at.x, at.y, r * 1.75, mixColors(well, color, Math.min(1, 0.2 * p.glow)));
+    smoothDisc(g, at.x, at.y, r * 1.38, mixColors(well, color, Math.min(1, 0.42 * p.glow)));
+    smoothDisc(g, at.x, at.y, r * 1.12, lighten(color, 0.25));
+    smoothDisc(g, at.x, at.y, r * 0.9, well);
+    smoothDisc(g, at.x, at.y, r * 0.66, color);
+    smoothDisc(g, at.x, at.y, r * 0.46, lighten(color, 0.45));
+    smoothDisc(g, at.x, at.y, r * 0.22, lighten(color, 0.85));
+  }
+
+  /**
+   * A marker's size in world pixels: `natural` (a share of the cell), but
+   * never smaller than about 13 CSS px on the fitted board, nor wider than
+   * the cell, so keys, padlocks and the core stay readable on dense boards
+   * (zooming in only makes them bigger).
+   */
+  private glyphSize(natural: number): number {
+    const floor = 13 * this.layout.pxPerCss;
+    return Math.min(this.layout.cellSize * 0.95, Math.max(natural, floor));
+  }
+
+  /** A bomb: a dark ball with a bright rim, a short fuse and a spark, wider than the body. */
+  private drawBomb(g: Phaser.GameObjects.Graphics, at: Point, color: number, well: number): void {
+    const s = this.glyphSize(this.layout.cellSize * this.layout.style.markerSize * 2.8);
+    const r = s * 0.36;
+    const cx = at.x - s * 0.04;
+    const cy = at.y + s * 0.06;
+    // A warm glow around it, so a bomb is spotted at a glance even on a dense board.
+    const p = palette();
+    smoothDisc(g, cx, cy, r * 2.1, mixColors(well, color, Math.min(1, 0.22 * p.glow)));
+    smoothDisc(g, cx, cy, r * 1.65, mixColors(well, color, Math.min(1, 0.45 * p.glow)));
+    smoothDisc(g, cx, cy, r * 1.25, color);
+    smoothDisc(g, cx, cy, r, mixColors(well, 0x000000, 0.35));
+    smoothDisc(g, cx - r * 0.35, cy - r * 0.35, r * 0.22, lighten(well, 0.35)); // shine
+    // Fuse from the top right, ending in a spark.
+    const fx = cx + r * 0.75;
+    const fy = cy - r * 0.75;
+    g.lineStyle(Math.max(1.5, s * 0.08), lighten(color, 0.3), 1);
+    g.lineBetween(cx + r * 0.5, cy - r * 0.5, fx, fy);
+    smoothDisc(g, fx, fy, s * 0.11, lighten(color, 0.75));
+  }
+
+  /** A padlock: a rounded body with a keyhole under a shackle arc, with a dark rim so it reads on any arrow. */
+  private drawPadlock(g: Phaser.GameObjects.Graphics, at: Point, color: number, rim: number): void {
+    const s = this.glyphSize(this.layout.cellSize * this.layout.style.markerSize * 2);
+    const w = s * 0.82;
+    const h = s * 0.62;
+    const bodyTop = at.y - h * 0.32;
+    const shackle = s * 0.26;
+    // Shackle: an arch above the body, a dark outline under the coloured line.
+    for (const [width, c] of [[s * 0.24, rim], [s * 0.12, color]] as const) {
+      g.lineStyle(width, c, 1);
+      g.beginPath();
+      g.arc(at.x, bodyTop, shackle, Math.PI, 0, false);
+      g.strokePath();
+    }
+    const pad = s * 0.07;
+    g.fillStyle(rim, 1);
+    g.fillRoundedRect(at.x - w / 2 - pad, bodyTop - pad, w + 2 * pad, h + 2 * pad, s * 0.14);
+    g.fillStyle(color, 1);
+    g.fillRoundedRect(at.x - w / 2, bodyTop, w, h, s * 0.1);
+    smoothDisc(g, at.x, bodyTop + h * 0.42, s * 0.09, rim);
+  }
+
+  /** A key: a ring bow on the left, a shaft with two teeth to the right, with a dark rim. */
+  private drawKey(g: Phaser.GameObjects.Graphics, at: Point, color: number, rim: number): void {
+    const s = this.glyphSize(this.layout.cellSize * this.layout.style.markerSize * 2);
+    const bowX = at.x - s * 0.28;
+    const shaftY = at.y;
+    const x2 = at.x + s * 0.48;
+    for (const [extra, c] of [[s * 0.07, rim], [0, color]] as const) {
+      g.fillStyle(c, 1);
+      g.fillRect(bowX, shaftY - s * 0.07 - extra, x2 - bowX + extra, s * 0.14 + 2 * extra);
+      g.fillRect(x2 - s * 0.12 - extra, shaftY, s * 0.12 + 2 * extra, s * 0.24 + extra);
+      g.fillRect(x2 - s * 0.34 - extra, shaftY, s * 0.1 + 2 * extra, s * 0.18 + extra);
+      smoothDisc(g, bowX, shaftY, s * 0.27 + extra, c);
+    }
+    smoothDisc(g, bowX, shaftY, s * 0.12, rim);
   }
 
   /** Short gaps across the body at regular spacing along the shaft (between path distances `from` and `to`). */
@@ -678,6 +1094,26 @@ function roundCorners(points: readonly Point[], r: number): Point[] {
 }
 
 /** A filled disc as a triangle fan (cheaper than Graphics.fillCircle, which tessellates 100 segments). */
+/**
+ * A filled circle whose number of sides grows with its size on screen (about
+ * one side per 2.5 px of edge, 20 to 72), so a large one never shows flat
+ * sides. For the few big round shapes; small dots use the cheaper `disc`.
+ */
+function smoothDisc(g: Phaser.GameObjects.Graphics, x: number, y: number, r: number, color: number): void {
+  const steps = Math.min(72, Math.max(20, Math.ceil((2 * Math.PI * r) / 2.5)));
+  g.fillStyle(color, 1);
+  let px = x + r;
+  let py = y;
+  for (let i = 1; i <= steps; i++) {
+    const a = (i / steps) * Math.PI * 2;
+    const nx = x + Math.cos(a) * r;
+    const ny = y + Math.sin(a) * r;
+    g.fillTriangle(x, y, px, py, nx, ny);
+    px = nx;
+    py = ny;
+  }
+}
+
 function disc(g: Phaser.GameObjects.Graphics, x: number, y: number, r: number, color: number): void {
   g.fillStyle(color, 1);
   for (let i = 0; i < DISC_STEPS; i++) {

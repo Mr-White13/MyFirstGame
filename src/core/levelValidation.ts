@@ -7,7 +7,7 @@ import { STARTING_LIVES, type LevelData } from './types';
 /** Throws a descriptive error if the level is malformed or cannot be solved. */
 export function validateLevel(level: LevelData): void {
   const ids = new Set<string>();
-  const grid = new Grid(level.rows, level.cols);
+  const grid = new Grid(level.rows, level.cols, level.fixtures);
   if (level.lives !== undefined && !(Number.isInteger(level.lives) && level.lives >= 1 && level.lives <= STARTING_LIVES)) {
     throw new Error(`Level ${level.id}: lives must be a whole number from 1 to ${STARTING_LIVES}`);
   }
@@ -36,11 +36,23 @@ export function validateLevel(level: LevelData): void {
     }
 
     // Its own exit line must not run back through its body.
-    if (exitRay(headOf(arrow), arrow.direction, level.rows, level.cols).some((c) => own.has(cellKey(c)))) {
+    if (exitRay(headOf(arrow), arrow.direction, level.rows, level.cols, (c) => grid.fixtureAt(c)).some((c) => own.has(cellKey(c)))) {
       throw new Error(`Arrow "${arrow.id}" points into its own body`);
     }
 
     grid.place(arrow); // throws on overlap or out-of-bounds cells
+  }
+
+  for (const arrow of level.arrows) {
+    if (arrow.lockedBy === undefined) continue;
+    if (arrow.lockedBy === arrow.id) throw new Error(`Arrow "${arrow.id}" is locked by itself`);
+    if (!ids.has(arrow.lockedBy)) throw new Error(`Arrow "${arrow.id}" is locked by a missing key "${arrow.lockedBy}"`);
+    // One glyph per arrow: a key is never locked itself (it would need both markers).
+    if (level.arrows.some((a) => a.id === arrow.lockedBy && a.lockedBy !== undefined)) throw new Error(`Key "${arrow.lockedBy}" is locked itself`);
+  }
+
+  if (level.arrows.filter((a) => a.core).length > 1) {
+    throw new Error(`Level ${level.id}: more than one Core Arrow`);
   }
 
   if (findSolution(level) === null) {

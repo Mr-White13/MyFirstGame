@@ -1,4 +1,5 @@
 import type { AdConfig } from './config';
+import type { InterstitialAdBackend } from './InterstitialAds';
 import type { ConsentState, RewardedAdBackend } from './RewardedAds';
 
 /** After the ad closes, a late reward callback is still accepted for this long. */
@@ -78,6 +79,52 @@ export function admobBackend(config: AdConfig): RewardedAdBackend {
       const { AdMob } = await plugin();
       await AdMob.showPrivacyOptionsForm();
       return consentState(await AdMob.requestConsentInfo());
+    },
+  };
+}
+
+/**
+ * Interstitials (between levels) through the same plugin. The SDK is started
+ * by the rewarded backend (initialize) once consent allows it; InterstitialAds
+ * only loads after that. Without an interstitial unit ID (production IDs
+ * from before interstitials existed) there are none: `supported` is false.
+ */
+export function admobInterstitialBackend(config: AdConfig): InterstitialAdBackend {
+  const plugin = () => import('@capacitor-community/admob');
+  const unitId = config.interstitialUnitId;
+  return {
+    supported: unitId !== undefined,
+
+    async load() {
+      const { AdMob } = await plugin();
+      await AdMob.prepareInterstitial({ adId: unitId!, isTesting: config.isTesting });
+    },
+
+    async show() {
+      const { AdMob, InterstitialAdPluginEvents } = await plugin();
+      const handles: { remove: () => Promise<void> }[] = [];
+      try {
+        await new Promise<void>((resolve, reject) => {
+          let settled = false;
+          const finish = (error?: unknown) => {
+            if (settled) return;
+            settled = true;
+            if (error) reject(error instanceof Error ? error : new Error(String(error)));
+            else resolve();
+          };
+          void Promise.all([
+            AdMob.addListener(InterstitialAdPluginEvents.Dismissed, () => finish()),
+            AdMob.addListener(InterstitialAdPluginEvents.FailedToShow, (error) => finish(new Error(error?.message ?? 'failed to show'))),
+          ])
+            .then((added) => {
+              handles.push(...added);
+              AdMob.showInterstitial().catch((error: unknown) => finish(error ?? new Error('failed to show')));
+            })
+            .catch((error: unknown) => finish(error));
+        });
+      } finally {
+        await Promise.all(handles.map((h) => h.remove().catch(() => undefined)));
+      }
     },
   };
 }

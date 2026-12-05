@@ -1,5 +1,8 @@
 import { arrow, DIRECTION_VECTORS } from '../core/Arrow';
-import type { ArrowData, Direction, LevelData } from '../core/types';
+import type { ArrowData, Direction, Fixture, LevelData } from '../core/types';
+
+/** Map tokens of the fixed board pieces (see LevelData.fixtures). */
+const FIXTURE_TOKENS = new Set(['#', '/', '\\']);
 
 const HEAD_MARKS: Readonly<Record<string, Direction>> = { '^': 'up', v: 'down', '<': 'left', '>': 'right' };
 /** An arrow label: one letter, optionally followed by one digit (a, B, a1, Z9…). */
@@ -22,6 +25,8 @@ export function arrowLabel(index: number): string {
  *
  * - One string per row, cells separated by whitespace.
  * - `.` is an empty cell.
+ * - `#` is a wall, `/` and `\` are mirrors (see LevelData.fixtures). In a
+ *   TypeScript string a `\` mirror is written `\\`.
  * - A label is a body cell of the arrow with that label (case-sensitive): a
  *   letter, or a letter and one digit (`a1`) for boards with more than 52 arrows.
  * - A label followed by `^ v < >` marks that arrow's head and direction.
@@ -39,7 +44,10 @@ export function arrowLabel(index: number): string {
  * `{ outline: true }` for a shaped board (see LevelData.outline),
  * `{ tier }` for a hard or very hard level (see LevelData.tier),
  * `{ lives: 1 }` for a one-life level (see LevelData.lives),
- * `{ curls: true }` for a level with spiral or hook arrows (see below).
+ * `{ curls: true }` for a level with spiral or hook arrows (see below),
+ * `{ core: 'k' }` to make the arrow labelled `k` the level's Core Arrow (see ArrowData.core),
+ * `{ locks: { b: 'k' } }` to lock the arrow labelled `b` with the key arrow `k` (see ArrowData.lockedBy),
+ * `{ bombs: ['c'] }` and `{ armored: ['d'] }` for bomb and armoured arrows (see ArrowData.bomb, armored).
  *
  * The body order (tail → head) is recovered by walking back from the head,
  * so every arrow must be a simple, unbranched chain. With `curls`, an arrow
@@ -53,7 +61,7 @@ export function arrowLabel(index: number): string {
 export function levelFromMap(
   id: number,
   map: readonly string[],
-  options: { revision?: number; name?: string; outline?: boolean; tier?: LevelData['tier']; lives?: number; curls?: boolean } = {},
+  options: { revision?: number; name?: string; outline?: boolean; tier?: LevelData['tier']; lives?: number; curls?: boolean; core?: string; locks?: Readonly<Record<string, string>>; bombs?: readonly string[]; armored?: readonly string[] } = {},
 ): LevelData {
   const grid = map.map((row) => row.trim().split(/\s+/));
   const rows = grid.length;
@@ -62,11 +70,16 @@ export function levelFromMap(
 
   const bodies = new Map<string, { row: number; col: number }[]>();
   const heads = new Map<string, { row: number; col: number; direction: Direction }>();
+  const fixtures: Fixture[] = [];
 
   grid.forEach((cells, row) => {
     if (cells.length !== cols) throw new Error(`Level ${id}: row ${row} has ${cells.length} cells, expected ${cols}`);
     cells.forEach((token, col) => {
       if (token === '.') return;
+      if (FIXTURE_TOKENS.has(token)) {
+        fixtures.push(token === '#' ? { kind: 'wall', cell: { row, col } } : { kind: 'mirror', cell: { row, col }, slope: token === '/' ? '/' : '\\' });
+        return;
+      }
       const match = TOKEN.exec(token);
       if (!match) throw new Error(`Level ${id}: invalid token "${token}" at ${row},${col}`);
       const [, letter, mark] = match;
@@ -84,7 +97,21 @@ export function levelFromMap(
   for (const [letter, cells] of bodies) {
     const head = heads.get(letter);
     if (!head) throw new Error(`Level ${id}: arrow "${letter}" has no head mark`);
-    arrows.push(traceArrow(id, letter, head, cells, options.curls === true));
+    const traced = traceArrow(id, letter, head, cells, options.curls === true);
+    arrows.push(letter === options.core ? { ...traced, core: true } : traced);
+  }
+  if (options.core !== undefined && !bodies.has(options.core)) throw new Error(`Level ${id}: no arrow "${options.core}" for the core`);
+  for (const [list, flag] of [[options.bombs, 'bomb'], [options.armored, 'armored']] as const) {
+    for (const label of list ?? []) {
+      const index = arrows.findIndex((a) => a.id === label);
+      if (index < 0) throw new Error(`Level ${id}: no arrow "${label}" to mark as ${flag}`);
+      arrows[index] = { ...arrows[index], [flag]: true };
+    }
+  }
+  for (const [lock, key] of Object.entries(options.locks ?? {})) {
+    const index = arrows.findIndex((a) => a.id === lock);
+    if (index < 0 || !bodies.has(key)) throw new Error(`Level ${id}: lock "${lock}" or key "${key}" is not an arrow`);
+    arrows[index] = { ...arrows[index], lockedBy: key };
   }
   // Stable order (by letter) keeps ids and the intro animation predictable.
   arrows.sort((a, b) => (a.id < b.id ? -1 : 1));
@@ -98,6 +125,7 @@ export function levelFromMap(
     rows,
     cols,
     arrows,
+    ...(fixtures.length > 0 ? { fixtures } : {}),
   };
 }
 
@@ -111,6 +139,7 @@ const MARK_FOR: Readonly<Record<Direction, string>> = { up: '^', down: 'v', left
 export function levelToMap(level: LevelData): string[] {
   if (level.arrows.length > MAX_MAP_ARROWS) throw new Error(`Level ${level.id}: too many arrows for a text map`);
   const grid: string[][] = Array.from({ length: level.rows }, () => Array.from({ length: level.cols }, () => '.'));
+  for (const f of level.fixtures ?? []) grid[f.cell.row][f.cell.col] = f.kind === 'wall' ? '#' : f.slope;
   level.arrows.forEach((a, i) => {
     const label = arrowLabel(i);
     a.cells.forEach((c, k) => {

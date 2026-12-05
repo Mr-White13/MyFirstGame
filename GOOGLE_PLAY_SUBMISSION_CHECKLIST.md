@@ -39,7 +39,7 @@ Related files: [GOOGLE_PLAY_RELEASE.md](GOOGLE_PLAY_RELEASE.md) (technical guide
 | 2 | ⛔ | **Identity verification** of the Play Console account | Google (pending) |
 | 3 | ⛔ | **Privacy policy hosted at a public HTTPS URL** | Fill the placeholders, host `release-assets/privacy-policy/index.html` (e.g. GitHub Pages, your site, Google Sites) |
 | 4 | ⛔ | **Legal / policy decisions** | Contact email, developer identity, target audience (13+ recommended), Data safety confirmations — see `PLAY_CONSOLE_DECLARATIONS.md` §9 |
-| 5 | ⛔ | **Ads decision for the public release** | Real AdMob IDs (AdMob account → `src/ads/adIds.json` → `npm run android:bundle:production-ads`) or ship test ads knowingly. Not needed for internal/closed testing |
+| 5 | 🟡 | **Ads for the public release** | Production AdMob IDs are in `src/ads/adIds.json`; store build = `npm run android:bundle:production-ads` (versionCode 4). Still manual: GDPR message in AdMob, test devices, app-ads.txt |
 | 6 | ⬜ | Physical-device test (section 7) | At least one real Android phone |
 
 ## 3. Create the upload key (you)

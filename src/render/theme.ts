@@ -33,6 +33,19 @@ export interface CanvasPalette {
   readonly chain: number;
   /** Energy Arrows' gold accent (core line and marker). Never red. */
   readonly energy: number;
+  /** The Core Arrow's colour (Levels 301+): differs from every resting arrow, red and gold. */
+  readonly coreArrow: number;
+  /** Walls and mirrors (Levels 321+): a cool, quiet tone that never reads as an arrow. */
+  readonly fixture: number;
+  /**
+   * Key/lock pair colours (Levels 341+): a key and the padlock it opens share
+   * one, the next pair takes the next. Never red, gold, magenta or the arrow colour.
+   */
+  readonly lockColors: readonly number[];
+  /** Bombs (Levels 361+): the fuse spark, the bomb's rim and its explosion. */
+  readonly bomb: number;
+  /** Armoured arrows: the steel of their plating and shield (never an arrow colour). */
+  readonly armor: number;
   /** Strength of the halo around arrows (1 = the original neon). */
   readonly glow: number;
   /** How far the arrow's core line is lightened towards white (the "neon tube"). */
@@ -52,6 +65,11 @@ const DARK: CanvasPalette = {
   success: 0x48f5a5,
   chain: 0xa855f7,
   energy: 0xffd23f,
+  coreArrow: 0xff5ce1,
+  fixture: 0xc9d4e8,
+  lockColors: [0xffc233, 0x8dff6a, 0xb68cff, 0xf2f5ff],
+  bomb: 0xff8a3d,
+  armor: 0xa3b3c9,
   glow: 1,
   core: 0.5,
 };
@@ -69,6 +87,11 @@ const LIGHT: CanvasPalette = {
   success: 0x0d8a55,
   chain: 0x7c3aed,
   energy: 0xa86f00,
+  coreArrow: 0xc0168f,
+  fixture: 0x4a5568,
+  lockColors: [0xa86a00, 0x2e8f1f, 0x6d3bd1, 0x2b3445],
+  bomb: 0xd25400,
+  armor: 0x7f8ea4,
   glow: 0.55,
   core: 0.32,
 };
@@ -91,6 +114,12 @@ const COLORFUL: CanvasPalette = {
   success: 0x48f5a5,
   chain: 0xd38bff,
   energy: 0xffd23f,
+  // white: magenta would sit among the pink resting arrows of this theme
+  coreArrow: 0xffffff,
+  fixture: 0xd9d3ff,
+  lockColors: [0xffc233, 0x8dff6a, 0xb68cff, 0xf2f5ff],
+  bomb: 0xff8a3d,
+  armor: 0xb2acd6,
   glow: 1,
   core: 0.5,
 };
@@ -107,6 +136,11 @@ export function palette(): CanvasPalette {
 /** Switches the board's palette. Views redraw themselves when told to (see GameScene.refreshTheme). */
 export function setPalette(id: ThemeId): void {
   active = PALETTES[id];
+}
+
+/** Colour of key/lock pair `pair` (0, 1, 2… in the level's key order). */
+export function lockColor(p: CanvasPalette, pair: number): number {
+  return p.lockColors[pair % p.lockColors.length];
 }
 
 /** Resting colour of the arrow at `index` in level order. */

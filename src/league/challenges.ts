@@ -26,20 +26,47 @@ export const MIN_CHALLENGE_ARROWS = 10;
  * 5: the same rule on the Step 14 full-coverage levels (levels 4–21).
  * 6: the same rule on the 100-level campaign (normal and hard levels small
  *    enough for a phone without zooming).
+ * 7: harder days (tester feedback: pool 6 was too easy). One challenge from
+ *    each of three bands, so the day ramps up: 1 from levels 33–100, 2 from
+ *    levels 101–300, 3 from levels 302–400 (walls, mirrors, locks, bombs and
+ *    armour; never a Core Arrow). Very hard levels (the giant boards) stay
+ *    out, and every challenge has the normal STARTING_LIVES (one-life levels
+ *    lose their `lives`): the layouts themselves are unchanged.
  *
  * Pools 1–5 draw from frozen copies of the layouts they were defined on
  * (levels/archive), never from the current levels, so a day that began
  * before a redesign keeps its exact layouts and Energy Arrow ids.
  */
 export interface ChallengePoolVersion {
+  /** Every layout this version can use (all bands together when `bands` is set). */
   readonly eligible: (level: LevelData) => boolean;
   /** Frozen layouts this version draws from, in id order; the current levels when absent. */
   readonly source?: readonly LevelData[];
+  /**
+   * One filter per challenge number (CHALLENGES_PER_DAY of them): challenge
+   * `n` is drawn from band `n - 1` only. Absent: three different layouts
+   * from the whole pool, in level order (pools 1–6).
+   */
+  readonly bands?: readonly ((level: LevelData) => boolean)[];
 }
 
 const atLeastTen = (l: LevelData) => l.arrows.length >= MIN_CHALLENGE_ARROWS;
-const phoneSized = (l: LevelData) => atLeastTen(l) && l.cols <= 11 && l.rows <= 15;
+/**
+ * Core Arrow levels and levels with walls, mirrors, locks, bombs or armour never become
+ * challenges: the core would end a challenge before its Energy Arrows could
+ * be collected, and keeping both out leaves every day's challenges exactly
+ * as they were before Levels 301+.
+ */
+const phoneSized = (l: LevelData) => atLeastTen(l) && l.cols <= 11 && l.rows <= 15 && !l.arrows.some((a) => a.core) && !l.fixtures?.length && !l.arrows.some((a) => a.lockedBy !== undefined || a.bomb || a.armored);
 const maxTwelve = (l: LevelData) => atLeastTen(l) && Math.max(l.rows, l.cols) <= 12;
+/** Pool 7: no Core Arrow (it would end a challenge before its Energy Arrows were collected) and no giant board. */
+const notCoreOrGiant = (l: LevelData) => l.tier !== 'very hard' && !l.arrows.some((a) => a.core);
+const HARD_BANDS: readonly ((level: LevelData) => boolean)[] = [
+  (l) => l.id >= 33 && l.id <= 100 && notCoreOrGiant(l),
+  (l) => l.id >= 101 && l.id <= 300 && notCoreOrGiant(l),
+  // 30+ arrows: leaves out the small boards that first teach each mechanic.
+  (l) => l.id >= 302 && l.id <= 400 && l.arrows.length >= 30 && notCoreOrGiant(l),
+];
 const byId = (a: LevelData, b: LevelData) => a.id - b.id;
 const REVISION_2 = [...REVISION_2_LAYOUTS.values()].sort(byId);
 
@@ -50,8 +77,9 @@ export const CHALLENGE_POOLS: Readonly<Record<number, ChallengePoolVersion>> = {
   4: { eligible: phoneSized, source: STEP_13_LEVELS },
   5: { eligible: phoneSized, source: STEP_14_LEVELS },
   6: { eligible: phoneSized },
+  7: { eligible: (l) => HARD_BANDS.some((band) => band(l)), bands: HARD_BANDS },
 };
-export const CURRENT_POOL = 6;
+export const CURRENT_POOL = 7;
 export const isPoolVersion = (v: unknown): v is number => typeof v === 'number' && v in CHALLENGE_POOLS;
 
 /** One of the day's three Daily League challenges. */
@@ -102,9 +130,16 @@ export function dailyChallenges(day: DayKey, levels: readonly LevelData[], poolV
   const pool = challengePool(levels, poolVersion);
   if (pool.length < CHALLENGES_PER_DAY) throw new Error(`Need ${CHALLENGES_PER_DAY} levels with ${MIN_CHALLENGE_ARROWS}+ arrows for daily challenges`);
   const random = createRandom(daySeed(day));
-  const picked = shuffled(pool, random)
-    .slice(0, CHALLENGES_PER_DAY)
-    .sort((a, b) => a.id - b.id);
+  const bands = (CHALLENGE_POOLS[poolVersion] ?? CHALLENGE_POOLS[CURRENT_POOL]).bands;
+  const picked = bands
+    ? bands.map((band) => {
+        const options = pool.filter(band);
+        if (options.length === 0) throw new Error(`Daily challenge pool ${poolVersion} has an empty band`);
+        return options[Math.floor(random() * options.length)];
+      })
+    : shuffled(pool, random)
+        .slice(0, CHALLENGES_PER_DAY)
+        .sort((a, b) => a.id - b.id);
   return picked.map((source, index) => {
     const energy = shuffled(
       source.arrows.map((a) => a.id),
@@ -118,9 +153,15 @@ export function dailyChallenges(day: DayKey, levels: readonly LevelData[], poolV
       number,
       sourceLevelId: source.id,
       energyArrowIds: source.arrows.filter((a) => marked.has(a.id)).map((a) => a.id), // in level order
-      level: { ...source, arrows: source.arrows.map((a) => (marked.has(a.id) ? { ...a, energy: true } : a)) },
+      level: challengeLevel(source, marked),
     };
   });
+}
+
+/** The playable challenge: the source layout with its Energy Arrows marked, and always the normal lives. */
+function challengeLevel(source: LevelData, energy: ReadonlySet<string>): LevelData {
+  const { lives: _oneLife, ...rest } = source;
+  return { ...rest, arrows: source.arrows.map((a) => (energy.has(a.id) ? { ...a, energy: true } : a)) };
 }
 
 /** Unique per Energy Arrow per challenge per day: the key that makes each point collectible once. */

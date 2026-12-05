@@ -1,0 +1,35 @@
+import { levelFromMap } from './levelMap';
+
+/** Level 387 — World 4, hard mirror level, full board around walls and mirrors, long arrows, generated from tools/level-plan.json (seed 33907, attempt 7), score 80 (Very hard). */
+export default levelFromMap(
+  387,
+  [
+    'E   E   E   E   E   E   I   I   I   I   I   M   M   M   M   M   A^  C<  C',
+    'Ev  S   S   S   G^  I<  I   K^  M<  M   M   M   O   O   O>  Q^  A   C   C',
+    'S<  S   S   S   G   U<  U   K   W<  W   W   W   O   a0  a0  Q   A   C   g0',
+    'h0  h0  h0  h0  G   Y^  U   K   K   K   K   W   O   a0  a0  Q   A   A   g0',
+    'h0  Z   Z>  h0  G   Y   U   d0  d0  d0  K   W   O   a0  a0> Q   /   A   g0',
+    'h0  Z   b0^ h0  G   Y   U   d0  c0^ d0  K   K   K   K   d0^ Q   e0  e0  g0',
+    'h0  Z   b0  h0  G   Y   Y   d0  c0  d0  d0  d0  d0  d0  d0  Q   Q   e0v g0',
+    'h0  Z   h0  h0  f0  f0  f0  f0> c0  o   o   o   o   o   o   o   o   o   g0v',
+    'h0v \\   i0^ i   f0  j0  j0> k0^ c0  \\   c   c   c   c   c   #   #   o   o',
+    't   l0^ i0  i   i   i   \\   k0  c0  c   c   f   f   f   g   g   g   g   o',
+    't   l0  i0  i   i   i   a^  k0  b^  cv  b   f   d^  f   f   /   e   g   o',
+    't   t   i0  i   i   i   a   k0  b   b   b   f   d   d   f   e<  e   g   o',
+    's   t   i0  i   i   i   a   k0  k   k   k   k   k   k   f   f   f>  gv  o',
+    's   t   i0  i   i   i   a   a   k   h<  h   h   /   k   k   k   k   o   o',
+    's   t   i0  i<  i   i   j^  a   kv  \\   J   h   o   o   o   o   o   o   l',
+    's   t   i0  i0  j   j   j   a   J   J   J   h   o   l<  l   l   l   l   l',
+    's   t   t   i0  j   m^  a   a   J   n<  n   h   ov  z   p<  p   p   p   w',
+    's   q^  t   i0  m   m   #   #   J   J   h   h   z   z   v   v   B   B   w',
+    's   q   t   i0  m   i0  i0  i0  H   J   h   z   z   r<  r   v   B   B   w',
+    'sv  t<  t   i0  m   i0  x   i0  H   J   h   z   \\   u   u>  vv  B   B   wv',
+    'T   T   T   i0  i0  i0  xv  i0  H   J   h   z   B   B   B   B   B   D   D',
+    'T   y^  T   T   T   T   T   T   H   J   h   zv  Bv  D<  D   D   D   D   L',
+    'T   y   F^  H<  H   H   H   H   H   Jv  h   h   h   L<  L   L   L   L   L',
+    'T   y   F   F   N   N   y   y   y   y   y   y   h   /   X   X   X   X   X',
+    'T   y   \\   F   #   Nv  y   V   V   V   P   P   h   P^  X   R   R   R>  X',
+    'Tv  y   y   y   y   y   y   Vv  V   V   P   P   P   P   Xv  R   X   X   X',
+  ],
+  { revision: 1, tier: 'hard', curls: true },
+);

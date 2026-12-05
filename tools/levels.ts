@@ -19,23 +19,37 @@
  *   --id N                         level id for the output (default next free id)
  *   --out PATH                     also write the first level to a .ts file (never overwrites)
  *
- *   npm run levels:plan -- [--plan tools/level-plan.json] [--force] [--only N[,N…]]
+ *   npm run levels:plan -- [--plan tools/level-plan.json] [--force] [--only N[,N…]] [--workers N]
  *     generates every level listed in a plan file, in order, each avoiding
  *     near-duplicates of all levels before it, and writes src/levels/levelNN.ts.
  *     Existing files are kept unless --force; --only limits the run to some ids.
+ *     Levels 1–300 are released and never regenerated, even with --force.
+ *     An entry's `ci: [min, max]` keeps only levels inside that Complexity
+ *     Index range (src/core/complexity.ts, docs/complexity-curve.md).
  *     Each entry may list several seeds: the first that produces an acceptable
  *     level (score, free arrows, depth, density, empty area) wins (reproducible).
  *     Entries give `rows` and `cols` (or `size` for a square board).
+ *     --workers N tries up to N seeds of a level at once in child processes
+ *     and keeps the first seed in plan order that works: the same result as
+ *     trying them one by one, only sooner.
  */
+import { spawn, type ChildProcess } from 'node:child_process';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { analyzeDifficulty, dependencyGraph, type DifficultyReport } from '../src/core/difficulty';
 import { validateLevel } from '../src/core/levelValidation';
-import type { LevelData } from '../src/core/types';
+import { headOf } from '../src/core/Arrow';
+import { Grid } from '../src/core/Grid';
+import { traceExit } from '../src/core/PathChecker';
+import { createRandom, mixSeed, randomInt } from '../src/core/random';
+import type { Fixture, LevelData } from '../src/core/types';
 import { fillLevel } from '../src/levelgen/fillLevel';
 import { generateLevel, isSelfTouching, layoutSimilarity } from '../src/levelgen/generateLevel';
 import { LEVELS } from '../src/levels';
-import { levelToMap } from '../src/levels/levelMap';
+import { arrowLabel, levelToMap } from '../src/levels/levelMap';
+import { analyzeCore, withArmor, withBombs, withCore, withLocks } from '../src/core/solver';
+import { RELEASED_LEVELS, complexityIndex, complexityTarget } from '../src/core/complexity';
 import { shapeMask } from './shapes';
 
 type Args = Record<string, string | true>;
@@ -94,6 +108,7 @@ function summaryRow(level: LevelData, r: DifficultyReport): (string | number)[] 
     fixed(r.estimated.wrongTapsPerMove),
     r.score,
     r.category,
+    complexityIndex(level, r).value.toFixed(1),
     r.lives ? pct(r.lives.random.winRate) : '–',
     r.lives ? pct(r.lives.nearSighted.winRate) : '–',
     r.lives ? fixed(r.lives.random.averageChainClears) : '–',
@@ -103,9 +118,22 @@ function summaryRow(level: LevelData, r: DifficultyReport): (string | number)[] 
 }
 
 const SUMMARY_HEADERS = [
-  '#', 'grid', 'arrows', 'fill', 'len', 'gap', 'free', 'blocked', 'depth', 'links', 'far', 'wrong/move', 'score', 'category',
+  '#', 'grid', 'arrows', 'fill', 'len', 'gap', 'free', 'blocked', 'depth', 'links', 'far', 'wrong/move', 'score', 'category', 'CI',
   'win rand', 'win near', 'chain', 'decoys', 'risk',
 ];
+
+/** The Complexity Index part of `levels:analyze -- --level N`, with the planned target for Levels 401–1000. */
+function complexityLines(level: LevelData, r: DifficultyReport): string[] {
+  const ci = complexityIndex(level, r);
+  const target = complexityTarget(level.id);
+  return [
+    `Complexity Index ${ci.value.toFixed(1)} (${ci.mechanicKinds} mechanic kind(s), ${ci.specialPieces} special piece(s))`,
+    ...ci.components.map((c) => `  ${c.name.padEnd(13)} ${fixed(c.value)} × ${c.weight}`),
+    target
+      ? `  target for this chapter: average ${target.average}, breathers from ${target.floor}, bosses up to ${target.ceiling}`
+      : '  no planned target (Levels 1–400 are measured, not planned)',
+  ];
+}
 
 function details(level: LevelData, r: DifficultyReport): string {
   const e = r.exact;
@@ -134,6 +162,7 @@ function details(level: LevelData, r: DifficultyReport): string {
     `  wrong taps per move ${fixed(s.wrongTapsPerMove)}`,
     'Score components (search model)',
     ...r.components.map((c) => `  ${c.name.padEnd(13)} ${fixed(c.value)} × ${c.weight}`),
+    ...complexityLines(level, r),
     ...(r.lives
       ? [
           'Lives model (simulated strategies, 3 lives, fixed seed)',
@@ -154,14 +183,18 @@ function analyze(args: Args): void {
     return;
   }
   if (args.json) {
-    const data = LEVELS.map((l) => ({ id: l.id, rows: l.rows, cols: l.cols, ...analyzeDifficulty(l) }));
+    const data = LEVELS.map((l) => {
+      const report = analyzeDifficulty(l);
+      return { id: l.id, rows: l.rows, cols: l.cols, ...report, complexity: complexityIndex(l, report) };
+    });
     console.log(JSON.stringify(data, null, 2));
     return;
   }
   const rows = LEVELS.map((l) => summaryRow(l, analyzeDifficulty(l)));
   console.log(table(SUMMARY_HEADERS, rows));
   console.log('\nLayout: fill = share of cells covered by arrows; len = mean arrow length; gap = side of the largest empty square.');
-  console.log('Search model: links = blocking relations; far = blockers 3+ cells away; wrong/move = blocked taps per move by a random tapper; score/category = 0–100 search score.');
+  console.log('Search model: links = blocking relations; far = blockers 3+ cells away; wrong/move = blocked taps per move by a random tapper; score/category = 0–100 search score;');
+  console.log('  CI = Complexity Index (0–100): search, depth, arrow count, mechanics and one-life pressure (docs/complexity-curve.md).');
   console.log('Lives model: win rand / win near = share of simulated runs finishing within 3 lives (random / near-sighted tapper);');
   console.log('  chain = arrows cleared by chain reactions per random run; decoys = arrows that look free but are blocked; risk = 0–100 failure risk.');
   console.log('All figures are heuristic estimates from simulated strategies, not measurements of human players.');
@@ -202,7 +235,42 @@ interface FileOptions {
   readonly lives?: number;
   /** The level has spiral or hook arrows (see levelFromMap). */
   readonly curls?: boolean;
+  /** Map label of the Core Arrow (see levelFromMap). */
+  readonly core?: string;
+  /** Locks, lock label → key label (see levelFromMap). */
+  readonly locks?: Readonly<Record<string, string>>;
+  /** Map labels of bomb and armoured arrows (see levelFromMap). */
+  readonly bombs?: readonly string[];
+  readonly armored?: readonly string[];
 }
+
+/** ", core route N/M (P%)" for a Core Arrow level, else empty. */
+function coreNote(level: LevelData): string {
+  const core = analyzeCore(level);
+  return core ? `, core route ${core.required}/${level.arrows.length - 1} (${Math.round(core.buried * 100)}%)` : '';
+}
+
+/** The level's locks as map labels (lock → key), as levelToMap labels the arrows; undefined without locks. */
+function lockLabels(level: LevelData): Record<string, string> | undefined {
+  const label = new Map(level.arrows.map((a, i) => [a.id, arrowLabel(i)] as const));
+  const locks = level.arrows.filter((a) => a.lockedBy !== undefined).map((a) => [label.get(a.id)!, label.get(a.lockedBy!)!] as const);
+  return locks.length > 0 ? Object.fromEntries(locks) : undefined;
+}
+
+/** Map labels (as levelToMap labels the arrows) of the arrows with `flag` set; undefined if none. */
+function flaggedLabels(level: LevelData, flag: 'bomb' | 'armored'): string[] | undefined {
+  const labels = level.arrows.flatMap((a, i) => (a[flag] ? [arrowLabel(i)] : []));
+  return labels.length > 0 ? labels : undefined;
+}
+
+/** The map label levelToMap gives the level's Core Arrow, if it has one. */
+function coreLabel(level: LevelData): string | undefined {
+  const index = level.arrows.findIndex((a) => a.core);
+  return index < 0 ? undefined : arrowLabel(index);
+}
+
+/** A map row inside a single-quoted TypeScript string: a `\` mirror is written `\\`. */
+const quoted = (row: string): string => row.replace(/\\/g, '\\\\');
 
 function levelFile(level: LevelData, note: string, o: FileOptions = {}): string {
   const options = [
@@ -212,12 +280,16 @@ function levelFile(level: LevelData, note: string, o: FileOptions = {}): string 
     o.tier === undefined ? '' : `tier: '${o.tier}'`,
     o.lives === undefined ? '' : `lives: ${o.lives}`,
     o.curls ? 'curls: true' : '',
+    o.core === undefined ? '' : `core: '${o.core}'`,
+    o.bombs === undefined ? '' : `bombs: [${o.bombs.map((b) => `'${b}'`).join(', ')}]`,
+    o.armored === undefined ? '' : `armored: [${o.armored.map((b) => `'${b}'`).join(', ')}]`,
+    o.locks === undefined ? '' : `locks: { ${Object.entries(o.locks).map(([lock, key]) => `${lock}: '${key}'`).join(', ')} }`,
   ].filter(Boolean);
   if (options.length === 0) {
-    const rows = levelToMap(level).map((row) => `  '${row}',`);
+    const rows = levelToMap(level).map((row) => `  '${quoted(row)}',`);
     return [`import { levelFromMap } from './levelMap';`, ``, `/** Level ${level.id} — ${note} */`, `export default levelFromMap(${level.id}, [`, ...rows, `]);`, ``].join('\n');
   }
-  const rows = levelToMap(level).map((row) => `    '${row}',`);
+  const rows = levelToMap(level).map((row) => `    '${quoted(row)}',`);
   return [
     `import { levelFromMap } from './levelMap';`,
     ``,
@@ -341,58 +413,121 @@ interface PlanEntry {
   readonly revision?: number;
   /** Lives at the start, written into the file (see LevelData.lives): 1 for a one-life level. */
   readonly lives?: number;
+  /**
+   * A Core Arrow level: after generating, the arrow whose route (arrows that
+   * must leave before it can) is closest to the middle of this range, as a
+   * share of the other arrows, becomes the core (see solver withCore). A seed
+   * whose level has no arrow in the range is skipped.
+   */
+  readonly core?: readonly [number, number];
+  /** Mirrors placed at random from the seed (see planFixtures). */
+  readonly mirrors?: number;
+  /** Wall bars (1–3 cells each) placed at random from the seed. */
+  readonly walls?: number;
+  /** Lowest share of arrows whose way out a mirror turns; seeds below it are skipped. */
+  readonly minTurnedShare?: number;
+  /** Lock pairs added after generating (see solver withLocks); seeds where they don't fit are skipped. */
+  readonly locks?: number;
+  /** Bomb arrows marked after generating (see solver withBombs). */
+  readonly bombs?: number;
+  /** Armoured arrows marked after generating (see solver withArmor). */
+  readonly armor?: number;
+  /**
+   * Accepted Complexity Index range (src/core/complexity.ts), measured on the
+   * finished level (mechanics and lives included); seeds outside it are
+   * skipped. complexityTarget gives the planned curve for Levels 401–1000.
+   */
+  readonly ci?: readonly [number, number];
   readonly note?: string;
 }
 
-/** Generates a series of permanent levels from a plan file (offline; review the output before shipping). */
-function plan(args: Args): void {
-  const file = path.resolve(typeof args.plan === 'string' ? args.plan : 'tools/level-plan.json');
-  const entries = JSON.parse(fs.readFileSync(file, 'utf8')) as PlanEntry[];
-  const force = args.force === true;
-  const only = typeof args.only === 'string' ? new Set(args.only.split(',').map(Number)) : null;
-  const known: LevelData[] = [...LEVELS];
-  for (const entry of entries) {
-    if (only && !only.has(entry.id)) continue;
-    const rows = entry.rows ?? entry.size ?? fail(`Level ${entry.id}: no rows/size`);
-    const cols = entry.cols ?? entry.size ?? fail(`Level ${entry.id}: no cols/size`);
-    const target = path.resolve('src/levels', `level${String(entry.id).padStart(2, '0')}.ts`);
-    const existing = LEVELS.find((l) => l.id === entry.id);
-    if (existing && !force) {
-      console.log(`Level ${entry.id}: already in the game, skipped`);
-      continue;
+type Made = { level: LevelData; report: DifficultyReport; seed: number; attempt: number };
+
+function entrySize(entry: PlanEntry): { rows: number; cols: number } {
+  const rows = entry.rows ?? entry.size ?? fail(`Level ${entry.id}: no rows/size`);
+  const cols = entry.cols ?? entry.size ?? fail(`Level ${entry.id}: no cols/size`);
+  return { rows, cols };
+}
+
+/**
+ * The walls and mirrors for one seed of a plan entry (none unless it asks
+ * for `walls` or `mirrors`). Placed at random from the seed, inside the
+ * board's border and the shape, never next to another piece: mirrors one
+ * cell each with a random slope, walls as short bars of 1–3 cells.
+ */
+function planFixtures(entry: PlanEntry, rows: number, cols: number, seed: number): Fixture[] | undefined {
+  if (!entry.walls && !entry.mirrors) return undefined;
+  const random = createRandom(mixSeed(seed, 0xf1c7));
+  const mask = entry.shape === undefined ? undefined : shapeMask(entry.shape, rows, cols);
+  const out: Fixture[] = [];
+  const taken = new Set<string>();
+  const inside = (r: number, c: number) => r >= 1 && r < rows - 1 && c >= 1 && c < cols - 1 && (!mask || mask[r][c] === '#');
+  const crowded = (r: number, c: number) => {
+    for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) if (taken.has(`${r + dr},${c + dc}`)) return true;
+    return false;
+  };
+  for (let i = 0; i < (entry.mirrors ?? 0); i++) {
+    for (let tries = 0; tries < 400; tries++) {
+      const r = randomInt(random, 1, rows - 2);
+      const c = randomInt(random, 1, cols - 2);
+      if (!inside(r, c) || crowded(r, c)) continue;
+      out.push({ kind: 'mirror', cell: { row: r, col: c }, slope: random() < 0.5 ? '/' : '\\' });
+      taken.add(`${r},${c}`);
+      break;
     }
-    const started = Date.now();
-    let made: { level: LevelData; report: DifficultyReport; seed: number; attempt: number } | null = null;
-    for (const seed of entry.seeds) {
-      const result = entry.fill
-        ? fillLevel({
-            rows,
-            cols,
-            minScore: entry.score[0],
-            maxScore: entry.score[1],
-            seed,
-            id: entry.id,
-            depth: entry.depth,
-            maxInitialFree: entry.maxFree,
-            minLength: entry.minLength,
-            maxLength: entry.length,
-            maxTurns: entry.turns,
-            turnChance: entry.bend,
-            minCoverage: entry.minCoverage,
-            minMeanLength: entry.minMeanLength,
-            maxShortShare: entry.maxShortShare,
-            maxStraight: entry.maxStraight,
-            attempts: entry.attempts,
-            repairRounds: entry.repairRounds,
-            deepenSteps: entry.deepen,
-            refineSteps: entry.refineSteps,
-            curlChance: entry.curl,
-            maxFreeShare: entry.maxFreeShare,
-            minLongRangeShare: entry.minLongRange,
-            mask: entry.shape === undefined ? undefined : shapeMask(entry.shape, rows, cols),
-            avoid: known.filter((l) => l.id !== entry.id),
-          })
-        : generateLevel({
+  }
+  for (let i = 0; i < (entry.walls ?? 0); i++) {
+    for (let tries = 0; tries < 400; tries++) {
+      const length = randomInt(random, 1, 3);
+      const across = random() < 0.5;
+      const r = randomInt(random, 1, rows - 2);
+      const c = randomInt(random, 1, cols - 2);
+      const cells = Array.from({ length }, (_, k) => (across ? { row: r, col: c + k } : { row: r + k, col: c }));
+      if (!cells.every((x) => inside(x.row, x.col) && !crowded(x.row, x.col))) continue;
+      for (const cell of cells) {
+        out.push({ kind: 'wall', cell });
+        taken.add(`${cell.row},${cell.col}`);
+      }
+      break;
+    }
+  }
+  return out;
+}
+
+/** One seed of one plan entry: the level it makes, or why it made none. */
+function trySeed(entry: PlanEntry, seed: number, known: readonly LevelData[]): Made | string {
+  const { rows, cols } = entrySize(entry);
+  const avoid = known.filter((l) => l.id !== entry.id);
+  const result = entry.fill
+    ? fillLevel({
+        rows,
+        cols,
+        minScore: entry.score[0],
+        maxScore: entry.score[1],
+        seed,
+        id: entry.id,
+        depth: entry.depth,
+        maxInitialFree: entry.maxFree,
+        minLength: entry.minLength,
+        maxLength: entry.length,
+        maxTurns: entry.turns,
+        turnChance: entry.bend,
+        minCoverage: entry.minCoverage,
+        minMeanLength: entry.minMeanLength,
+        maxShortShare: entry.maxShortShare,
+        maxStraight: entry.maxStraight,
+        attempts: entry.attempts,
+        repairRounds: entry.repairRounds,
+        deepenSteps: entry.deepen,
+        refineSteps: entry.refineSteps,
+        curlChance: entry.curl,
+        maxFreeShare: entry.maxFreeShare,
+        minLongRangeShare: entry.minLongRange,
+        mask: entry.shape === undefined ? undefined : shapeMask(entry.shape, rows, cols),
+        fixtures: planFixtures(entry, rows, cols, seed),
+        avoid,
+      })
+    : generateLevel({
         rows,
         cols,
         minScore: entry.score[0],
@@ -405,23 +540,155 @@ function plan(args: Args): void {
         turnChance: entry.bend ?? 0.35,
         attempts: 120,
         workBudget: 900,
-        avoid: known.filter((l) => l.id !== entry.id),
+        avoid,
         maxInitialFree: entry.maxFree,
         minLength: entry.minLength,
         lengthWeight: entry.lengthWeight,
         minDensity: entry.minDensity,
         maxEmptySquare: entry.maxEmptySquare,
       });
-      const depth = result.ok ? result.report.exact.depth : 0;
-      if (result.ok && entry.depth && (depth < entry.depth[0] || depth > entry.depth[1])) {
-        console.log(`Level ${entry.id}: seed ${seed} depth ${depth} outside ${entry.depth.join('–')}`);
-        continue;
+  if (!result.ok) return `failed (${result.reason.split('. Try')[0]})`;
+  const depth = result.report.exact.depth;
+  if (entry.depth && (depth < entry.depth[0] || depth > entry.depth[1])) return `depth ${depth} outside ${entry.depth.join('–')}`;
+  if (entry.minTurnedShare !== undefined) {
+    const share = turnedShare(result.level);
+    if (share < entry.minTurnedShare) return `only ${Math.round(share * 100)}% of arrows turned by a mirror (wanted ${Math.round(entry.minTurnedShare * 100)}%)`;
+  }
+  let level = result.level;
+  if (entry.locks) {
+    const locked = withLocks(level, entry.locks, createRandom(mixSeed(seed, 0x10c5)));
+    if (!locked) return `has no room for ${entry.locks} lock pairs`;
+    level = locked;
+  }
+  // The core first, so bombs can keep away from it (a blast would win the level at once).
+  if (entry.core) {
+    const cored = withCore(level, entry.core[0], entry.core[1]);
+    if (!cored) return `has no arrow buried ${entry.core.join('–')}`;
+    level = cored;
+  }
+  if (entry.bombs) level = withBombs(level, entry.bombs, createRandom(mixSeed(seed, 0xb0b)));
+  if (entry.armor) level = withArmor(level, entry.armor, createRandom(mixSeed(seed, 0xa4a)));
+  // Locks change the solve: measure the level as it will be played.
+  const report = entry.locks || entry.bombs ? analyzeDifficulty(level, { lives: false }) : result.report;
+  if (entry.ci) {
+    // Measured as it will be played: the entry's lives are written into the file later.
+    const ci = complexityIndex({ ...level, lives: entry.lives }, report).value;
+    if (ci < entry.ci[0] || ci > entry.ci[1]) return `CI ${ci.toFixed(1)} outside ${entry.ci.join('–')}`;
+  }
+  return { level, report, seed, attempt: result.attempt };
+}
+
+/** Share of a level's arrows whose way out is turned by at least one mirror. */
+function turnedShare(level: LevelData): number {
+  if (!level.fixtures?.length || level.arrows.length === 0) return 0;
+  const grid = new Grid(level.rows, level.cols, level.fixtures);
+  const turned = level.arrows.filter((a) => traceExit(headOf(a), a.direction, level.rows, level.cols, (c) => grid.fixtureAt(c)).turns.length > 0);
+  return turned.length / level.arrows.length;
+}
+
+/** Child process for --workers: one seed of one entry, result written as JSON. */
+function seedWorker(args: Args): void {
+  const file = path.resolve(String(args.plan));
+  const entries = JSON.parse(fs.readFileSync(file, 'utf8')) as PlanEntry[];
+  const entry = entries.find((e) => e.id === Number(args.id)) ?? fail(`no plan entry ${String(args.id)}`);
+  const extra = typeof args.known === 'string' && fs.existsSync(args.known) ? (JSON.parse(fs.readFileSync(args.known, 'utf8')) as LevelData[]) : [];
+  const known = [...LEVELS.filter((l) => !extra.some((x) => x.id === l.id)), ...extra];
+  const result = trySeed(entry, Number(args.seed), known);
+  fs.writeFileSync(String(args.out), JSON.stringify(result));
+}
+
+/**
+ * Runs an entry's seeds in up to `workers` child processes at once and keeps
+ * the first seed in plan order that makes a level, so the result is the same
+ * as trying them one after another, only sooner.
+ */
+async function seedsInParallel(entry: PlanEntry, file: string, known: readonly LevelData[], workers: number): Promise<Made | null> {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), `level${entry.id}-`));
+  const knownFile = path.join(dir, 'known.json');
+  fs.writeFileSync(knownFile, JSON.stringify(known.filter((l) => !LEVELS.includes(l))));
+  const results: (Made | string | undefined)[] = entry.seeds.map(() => undefined);
+  const running = new Map<number, ChildProcess>();
+  let next = 0;
+  let logged = 0;
+  try {
+    return await new Promise<Made | null>((resolve, reject) => {
+      const settle = (): boolean => {
+        // Report finished failures in seed order; stop at the first success with no unfinished seed before it.
+        while (logged < results.length && results[logged] !== undefined) {
+          const r = results[logged]!;
+          if (typeof r !== 'string') {
+            running.forEach((child) => child.kill());
+            resolve(r);
+            return true;
+          }
+          console.log(`Level ${entry.id}: seed ${entry.seeds[logged]} ${r}`);
+          logged++;
+        }
+        if (logged === results.length) {
+          resolve(null);
+          return true;
+        }
+        return false;
+      };
+      const launch = (): void => {
+        while (running.size < workers && next < entry.seeds.length) {
+          const index = next++;
+          const out = path.join(dir, `seed-${index}.json`);
+          const child = spawn(process.execPath, [process.argv[1], 'seed', '--plan', file, '--id', String(entry.id), '--seed', String(entry.seeds[index]), '--out', out, '--known', knownFile], { stdio: 'inherit' });
+          running.set(index, child);
+          child.on('error', reject);
+          child.on('exit', () => {
+            running.delete(index);
+            if (!fs.existsSync(out)) {
+              results[index] = results[index] ?? 'stopped';
+            } else {
+              results[index] = JSON.parse(fs.readFileSync(out, 'utf8')) as Made | string;
+            }
+            if (!settle()) launch();
+          });
+        }
+      };
+      launch();
+    });
+  } finally {
+    running.forEach((child) => child.kill());
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+}
+
+/** Generates a series of permanent levels from a plan file (offline; review the output before shipping). */
+async function plan(args: Args): Promise<void> {
+  const file = path.resolve(typeof args.plan === 'string' ? args.plan : 'tools/level-plan.json');
+  const entries = JSON.parse(fs.readFileSync(file, 'utf8')) as PlanEntry[];
+  const force = args.force === true;
+  const workers = num(args, 'workers', 1);
+  const only = typeof args.only === 'string' ? new Set(args.only.split(',').map(Number)) : null;
+  const known: LevelData[] = [...LEVELS];
+  for (const entry of entries) {
+    if (only && !only.has(entry.id)) continue;
+    const { rows, cols } = entrySize(entry);
+    const target = path.resolve('src/levels', `level${String(entry.id).padStart(2, '0')}.ts`);
+    const existing = LEVELS.find((l) => l.id === entry.id);
+    if (entry.id <= RELEASED_LEVELS && (force || !existing)) {
+      fail(`Level ${entry.id}: Levels 1–${RELEASED_LEVELS} are released (saved progress is stored by level number) and are never regenerated`);
+    }
+    if (existing && !force) {
+      console.log(`Level ${entry.id}: already in the game, skipped`);
+      continue;
+    }
+    const started = Date.now();
+    let made: Made | null = null;
+    if (workers > 1) {
+      made = await seedsInParallel(entry, file, known, workers);
+    } else {
+      for (const seed of entry.seeds) {
+        const result = trySeed(entry, seed, known);
+        if (typeof result !== 'string') {
+          made = result;
+          break;
+        }
+        console.log(`Level ${entry.id}: seed ${seed} ${result}`);
       }
-      if (result.ok) {
-        made = { level: result.level, report: result.report, seed, attempt: result.attempt };
-        break;
-      }
-      console.log(`Level ${entry.id}: seed ${seed} failed (${result.reason.split('. Try')[0]})`);
     }
     if (!made) fail(`Level ${entry.id}: no seed produced a level; adjust the plan`);
     const { level, report, seed, attempt } = made;
@@ -430,9 +697,10 @@ function plan(args: Args): void {
     known.push(level);
     const note = `${entry.note ? `${entry.note}, ` : ''}generated from tools/level-plan.json (seed ${seed}, attempt ${attempt}), score ${report.score} (${report.category}).`;
     if (fs.existsSync(target) && !force) fail(`${target} already exists; use --force to replace it`);
-    fs.writeFileSync(target, levelFile(level, note, { revision: entry.revision, name: entry.name, outline: entry.shape !== undefined, tier: entry.tier, lives: entry.lives, curls: level.arrows.some((a) => isSelfTouching(a.cells)) }));
+    fs.writeFileSync(target, levelFile(level, note, { revision: entry.revision, name: entry.name, outline: entry.shape !== undefined, tier: entry.tier, lives: entry.lives, curls: level.arrows.some((a) => isSelfTouching(a.cells)), core: coreLabel(level), locks: lockLabels(level), bombs: flaggedLabels(level, 'bomb'), armored: flaggedLabels(level, 'armored') }));
+    const turned = level.fixtures?.length ? `, ${level.fixtures.length} fixtures, ${Math.round(turnedShare(level) * 100)}% of arrows turned` : '';
     console.log(
-      `Level ${entry.id}: ${rows}×${cols}, ${level.arrows.length} arrows, score ${report.score}, depth ${report.exact.depth}, free ${report.exact.initialFree}, density ${Math.round(report.exact.density * 100)}%, mean length ${report.exact.meanLength.toFixed(1)}, empty square ${report.exact.largestEmptySquare} (${((Date.now() - started) / 1000).toFixed(1)} s) → ${path.relative(process.cwd(), target)}`,
+      `Level ${entry.id}: ${rows}×${cols}, ${level.arrows.length} arrows, score ${report.score}, CI ${complexityIndex(level, report).value.toFixed(1)}, depth ${report.exact.depth}, free ${report.exact.initialFree}, density ${Math.round(report.exact.density * 100)}%, mean length ${report.exact.meanLength.toFixed(1)}, empty square ${report.exact.largestEmptySquare}${coreNote(level)}${turned} (${((Date.now() - started) / 1000).toFixed(1)} s) → ${path.relative(process.cwd(), target)}`,
     );
   }
 }
@@ -450,7 +718,10 @@ switch (command) {
     generate(args);
     break;
   case 'plan':
-    plan(args);
+    void plan(args);
+    break;
+  case 'seed': // a child of `plan --workers N`
+    seedWorker(args);
     break;
   default:
     console.log('Usage: levels <analyze|validate|generate|plan> [options]   (see tools/levels.ts for options)');

@@ -1,0 +1,35 @@
+import { levelFromMap } from './levelMap';
+
+/** Level 373 — World 4, lock special: a large board, full board, long arrows, padlocked arrows freed by their keys, generated from tools/level-plan.json (seed 35600, attempt 7), score 82 (Very hard). */
+export default levelFromMap(
+  373,
+  [
+    'A^  C<  C   C   C   C   C   E<  E   G   G   G   G   G   G>  I   I   I   I>',
+    'A   K<  K   K   K   K   C   C   E   G   M<  M   k0  k0  k0  k0  k0  k0  O^',
+    'A   Y   Y   Y   Q^  K   a0  E   E   G   G   M   k0  S<  S   U   U>  k0  O',
+    'A   Y   Q   Q   Q   K   a0  M   M   M   M   M   k0  c0  S   U   W^  k0  O',
+    'A   Y   Y   Y>  a0^ K   a0  M   k0  k0  k0  k0  k0  c0  c0> U   W   W   O',
+    'A   A   A   A   a0  a0  a0  M   k0  e0< e0  e0  e0  e0  e0  U   U   U   O',
+    'g0< g0  g0  A   A   i0^ k0< k0  k0  s0  s0  s0  s0  s0  e0  O   O   O   O',
+    'm0^ o0^ g0  g0  A   i0  q0^ r0^ s0< s0  r0  r0  r0  t0< t0  O   u0< u0  u0',
+    'm0  o0  a^  b^  A   i0  q0  r0  r0  r0  r0  c^  r0  r0  t0  O   d   d>  u0',
+    'm0  o0  a   b   A   i0  q0  c   c   c   c   c   e^  O   t0  O   d   u0  u0',
+    'm0  o0  a   b   A   i0  q0  k   k   k   k   k   e   O   f^  O   d   d   g^',
+    'h^  o0  a   b   b   i0  i^  s   s   s   j^  kv  e   O   f   O   O   d   g',
+    'h   o0  o   o   i   i   i   s   l   l>  j   t   e   O   f   f   O   g   g',
+    'h   o0  o0  o   i   s   s   s   l   m^  j   t   e   O   O   O   O   g   n^',
+    'h   o<  o   o   i   s   p<  p   l   m   j   t   e   n   n   n   n   g   n',
+    'h   h   h   q^  i   s   s   p   p   m   m   t   t   n   r<  r   n   n   n',
+    'q   q   q   q   i   i   s   s   s   s   s   s>  tv  n   n   n   h0  h0  u^',
+    'q   v<  v   v   w<  w   w   w   w   p0  x<  x   x   x   x   x   h0  y^  u',
+    'q   z^  B^  v   F   F   F   F   L   p0  D<  D   D   D   D   x   h0  y   u',
+    'q   z   B   v   J   J   J   Fv  L   p0  H<  H   H   H   D   x   h0  y   u',
+    'q   z   z   z   Jv  L<  L   L   L   p0  p0  p0  p0  H   D   x   h0  u   u',
+    'q   q   q   q   q   q   T   T   T   T   T   T   p0  H   N^  x   h0  h0  P^',
+    'R^  T<  T   T   T   T   T   Z   V^  b0  X^  T   p0  H   N   x   N   h0  P',
+    'R   n0  n0  n0  n0  n0  n0  Zv  V   b0v X   T   p0  H   N   N   N   h0  P',
+    'R   n0  d0^ f0^ j0  l0  n0  n0  n0  n0  n0  T   p0  H   h0< h0  h0  h0  P',
+    'R   n0  d0  f0  j0v l0  l0  l0  l0  l0> n0v T   p0  p0  p0  p0  p0  p0> P',
+  ],
+  { revision: 1, tier: 'hard', locks: { b: 'p0', e0: 's', n0: 'x', o: 'u' } },
+);

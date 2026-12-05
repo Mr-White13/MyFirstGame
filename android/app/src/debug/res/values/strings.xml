@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8'?>
+<!-- Debug (testing) builds only: a different name on the phone, so they are not mistaken for the Google Play game. -->
+<resources>
+    <string name="app_name">NEON TEST</string>
+    <string name="title_activity_main">NEON TEST</string>
+</resources>

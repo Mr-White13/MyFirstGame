@@ -138,6 +138,8 @@ export default defineMessages({
     settingsPrivacyText:
       "No account. Your profile, progress, statistics, settings and Energy Credits are stored only on this device; the game itself never sends them anywhere. In the Android app you can choose to watch rewarded ads (Google AdMob) for credits. Ads are only shown when you tap to watch one, and only if your consent choices allow ads. Google's ad SDK then collects device and usage data (such as the advertising ID, IP address and ad interactions) as described in Google's privacy policy. The browser version has no ads.",
     settingsAdPrivacy: 'Privacy options (ads)',
+    settingsArrowGuide: 'Special arrows',
+    settingsArrowGuideHint: 'How the Core Arrow, mirrors, locks, bombs and shields work',
     settingsReset: 'Reset settings',
     // Shop
     shopCreditsAria: 'Your Energy Credits',
@@ -337,6 +339,8 @@ export default defineMessages({
     settingsPrivacyText:
       'Sin cuenta. Tu perfil, progreso, estadísticas, ajustes y Créditos de Energía se guardan solo en este dispositivo; el juego nunca los envía a ningún sitio. En la app de Android puedes elegir ver anuncios con recompensa (Google AdMob) para conseguir créditos. Los anuncios solo se muestran cuando tocas para ver uno, y solo si tus opciones de consentimiento lo permiten. Entonces el SDK de anuncios de Google recopila datos del dispositivo y de uso (como el ID de publicidad, la dirección IP y las interacciones con anuncios), tal como se describe en la política de privacidad de Google. La versión para navegador no tiene anuncios.',
     settingsAdPrivacy: 'Privacidad (anuncios)',
+    settingsArrowGuide: 'Flechas especiales',
+    settingsArrowGuideHint: 'Cómo funcionan la flecha núcleo, los espejos, los candados, las bombas y los escudos',
     settingsReset: 'Restablecer ajustes',
     // Shop
     shopCreditsAria: 'Tus Créditos de Energía',
@@ -536,6 +540,8 @@ export default defineMessages({
     settingsPrivacyText:
       'Fără cont. Profilul, progresul, statisticile, setările și Creditele de Energie sunt stocate doar pe acest dispozitiv; jocul în sine nu le trimite nicăieri. În aplicația Android poți alege să urmărești reclame cu recompensă (Google AdMob) pentru credite. Reclamele apar doar când atingi pentru a urmări una și doar dacă opțiunile tale de consimțământ permit reclame. SDK-ul de reclame Google colectează apoi date despre dispozitiv și utilizare (cum ar fi ID-ul de publicitate, adresa IP și interacțiunile cu reclamele), așa cum este descris în politica de confidențialitate Google. Versiunea pentru browser nu are reclame.',
     settingsAdPrivacy: 'Confidențialitate (reclame)',
+    settingsArrowGuide: 'Săgeți speciale',
+    settingsArrowGuideHint: 'Cum funcționează săgeata-nucleu, oglinzile, lacătele, bombele și scuturile',
     settingsReset: 'Resetează setările',
     // Shop
     shopCreditsAria: 'Creditele tale de Energie',

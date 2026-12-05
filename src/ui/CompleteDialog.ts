@@ -11,6 +11,10 @@ export interface CompletionSummary {
   readonly directClears: number;
   readonly autoClears: number;
   readonly bonusClears: number;
+  /** Arrows that left together with the Core Arrow. Missing = 0. */
+  readonly coreClears?: number;
+  /** Arrows destroyed by bombs. Missing = 0. */
+  readonly blastClears?: number;
   readonly mistakes: number;
   /** Active play time of this run. */
   readonly timeMs: number;
@@ -112,10 +116,14 @@ export class CompleteDialog {
 
     this.time.textContent = formatPrecise(summary.timeMs);
     this.bestTime.textContent = formatPrecise(summary.bestTimeMs);
-    this.arrows.textContent = String(summary.directClears + summary.autoClears + summary.bonusClears);
+    const coreClears = summary.coreClears ?? 0;
+    const blastClears = summary.blastClears ?? 0;
+    this.arrows.textContent = String(summary.directClears + summary.autoClears + summary.bonusClears + coreClears + blastClears);
     const extras = [
       summary.autoClears > 0 ? t('game.byChain', { count: summary.autoClears }) : '',
       summary.bonusClears > 0 ? t('game.byCascade', { count: summary.bonusClears }) : '',
+      coreClears > 0 ? t('game.byCore', { count: coreClears }) : '',
+      blastClears > 0 ? t('game.byBomb', { count: blastClears }) : '',
     ].filter(Boolean);
     this.chain.textContent = extras.length > 0 ? ` · ${extras.join(' · ')}` : '';
     this.mistakes.textContent = String(summary.mistakes);

@@ -3,6 +3,7 @@ import type { GameState, RunEvent } from '../core/GameState';
 import { ArrowView } from '../render/ArrowView';
 import { GestureTracker, type GestureEvent } from '../render/gestures';
 import { chooseArrow, hitOptions } from '../render/hitTest';
+import { iceHoldProgress } from '../core/iceHold';
 import { BoardViewport, maxZoomFor } from '../render/viewport';
 import { BoardRenderer } from '../render/BoardRenderer';
 import { FxLayer } from '../render/FxLayer';
@@ -58,7 +59,15 @@ const WIN_DIALOG_DELAY = 600;
 /** Pause between the failure effect starting and the Game Over dialog. */
 const FAIL_DIALOG_DELAY = 550;
 /** Streak-bonus arrows start leaving this far apart, all flying at once. */
+/** From a bomb starting to leave to the arrows around it shattering. */
+const BLAST_DELAY_MS = 60;
 const BONUS_STAGGER_MS = 90;
+/** When the Core Arrow pulses after its level starts (ms). */
+const CORE_PULSE_MS = [550, 950] as const;
+/** The Core Arrow's collapse: every remaining arrow leaves within about this long, however many there are. */
+const COLLAPSE_SPREAD_MS = 900;
+/** ...and at most this far apart, so a few arrows still read as a quick burst. */
+const COLLAPSE_STAGGER_MS = 45;
 /** The arrows' intro is spread over at most this long, whatever their number. */
 const INTRO_SPREAD_MS = 280;
 /** While a Hint waits to be tapped, a ring marks its arrow's tip this often. */
@@ -117,6 +126,8 @@ export class GameScene extends Phaser.Scene {
   /** One step per arrow at a time: a newer step on the same arrow settles the one it interrupts. */
   private readonly owners = new StepOwners<ArrowView>();
   private pressed?: ArrowView;
+  /** Hold to break the ice: an armoured arrow (armour whole) being held, since `start` (scene time). */
+  private hold: { view: ArrowView; start: number; step: number } | null = null;
   /** Set once the win or Game Over sequence has started; no more input after that. */
   private ended = false;
   private endTimer?: Phaser.Time.TimerEvent;
@@ -147,6 +158,7 @@ export class GameScene extends Phaser.Scene {
     this.layout = this.computeLayout();
     this.board = new BoardRenderer(this);
     this.board.setOutline(this.outline);
+    this.board.setFixtures(this.state.fixtures);
     this.board.setLayout(this.layout);
     this.arrowLayer = this.add.container(0, 0).setDepth(1);
     this.staticLayer = new StaticArrowLayer(this, this.arrowLayer);
@@ -175,6 +187,7 @@ export class GameScene extends Phaser.Scene {
   }
 
   update(time: number, delta: number): void {
+    this.stepHold(time);
     this.fx.update(delta);
     this.staticLayer.update(this.views, time);
   }
@@ -213,6 +226,7 @@ export class GameScene extends Phaser.Scene {
     this.powerUpNext = level.tier === 'very hard';
     this.outline = level.outline ? new Set(level.arrows.flatMap((a) => a.cells.map((c) => `${c.row},${c.col}`))) : null;
     this.board?.setOutline(this.outline);
+    this.board?.setFixtures(level.fixtures ?? []);
     this.rebuild(false);
   }
 
@@ -228,6 +242,7 @@ export class GameScene extends Phaser.Scene {
     this.powerUpNext = false; // a resumed level just fades its arrows back in
     this.outline = level.outline ? new Set(level.arrows.flatMap((a) => a.cells.map((c) => `${c.row},${c.col}`))) : null;
     this.board?.setOutline(this.outline);
+    this.board?.setFixtures(level.fixtures ?? []);
     this.rebuild(false);
     return playing;
   }
@@ -389,13 +404,27 @@ export class GameScene extends Phaser.Scene {
     this.powerUpNext = false;
     const stagger = Math.min(30, INTRO_SPREAD_MS / Math.max(1, arrows.length));
     arrows.forEach((data, index) => {
-      const view = new ArrowView(this, data, this.layout, this.arrowLayer, this.fx, index, this.staticLayer);
+      const turns = this.state.fixtures.length > 0 ? this.state.exitTrace(data).turns : [];
+      const view = new ArrowView(this, data, this.layout, this.arrowLayer, this.fx, index, this.staticLayer, turns);
       view.setActivated(this.state.isActivated(data.id));
       this.views.set(data.id, view);
       if (wave) view.playPowerUp(wave.delays[index]);
       else view.playIntro(60 + index * stagger);
     });
     if (wave) this.playWaveFront(wave.reach);
+    // Locks and keys: a key and its padlocks share a colour; a padlock shows only while its key is here.
+    const pairs = this.state.lockPairs();
+    for (const view of this.views.values()) {
+      if (this.state.isCracked(view.data.id)) view.crack(false);
+      const key = view.data.lockedBy;
+      if (key !== undefined && this.state.has(key)) view.setLock({ role: 'lock', pair: pairs.get(key)! });
+      else if (pairs.has(view.data.id)) view.setLock({ role: 'key', pair: pairs.get(view.data.id)! });
+    }
+    // Core levels: the core sends out two rings once the arrows have come in.
+    const core = this.state.coreId ? this.views.get(this.state.coreId) : undefined;
+    if (core && !reducedMotion()) {
+      for (const ms of CORE_PULSE_MS) this.time.delayedCall(ms, () => this.views.get(core.data.id) === core && core.pulseCore());
+    }
   }
 
   /** The power-up wave's front: a ring spreading from the grid centre, lighting the arrows as it passes. */
@@ -465,11 +494,23 @@ export class GameScene extends Phaser.Scene {
     if (!view) return;
     this.pressed = view;
     view.setPressed(true);
+    // Armour: hold to break the ice (a tap alone does nothing).
+    const id = view.data.id;
+    if (view.data.armored && !this.state.isCracked(id)) {
+      this.hold = { view, start: this.time.now, step: 0 };
+      this.options.onFeedback?.({ type: 'crackTick', step: 0 });
+    }
   }
 
   private release(x: number, y: number): void {
     const view = this.pressed;
     if (!view) return;
+    if (this.hold?.view === view) {
+      // Let go before the ice broke: nothing happens, and the HUD explains the hold.
+      this.releasePress();
+      this.options.onFeedback?.({ type: 'holdTooShort' });
+      return;
+    }
     this.releasePress();
     // Finished or stale taps never reach GameState, so they can't cost a life. Animations
     // still playing don't block: the rules already know the board as it is now.
@@ -480,8 +521,49 @@ export class GameScene extends Phaser.Scene {
   }
 
   private releasePress(): void {
+    this.cancelHold();
     this.pressed?.setPressed(false);
     this.pressed = undefined;
+  }
+
+  /** Ends a hold that didn't break the ice: the cracks go away. */
+  private cancelHold(): void {
+    if (!this.hold) return;
+    this.hold.view.setIceCrack(0);
+    this.hold = null;
+  }
+
+  /** Each frame of a hold: the ice cracks step by step, then shatters and the arrow is played. */
+  private stepHold(now: number): void {
+    const hold = this.hold;
+    if (!hold) return;
+    const { view } = hold;
+    if (this.ended || !this.state.isPlaying || !this.views.has(view.data.id) || !this.state.has(view.data.id) || this.state.isCracked(view.data.id)) {
+      this.releasePress();
+      return;
+    }
+    const { progress, step, done } = iceHoldProgress(now - hold.start);
+    const newStep = step > hold.step;
+    if (newStep && !done) this.options.onFeedback?.({ type: 'crackTick', step });
+    hold.step = step;
+    if (!done) {
+      view.setIceCrack(progress, newStep);
+      return;
+    }
+    // The ice breaks: the crack and the move together (a blocked arrow costs a life, as a tap would).
+    this.hold = null;
+    this.pressed = undefined;
+    view.setPressed(false);
+    view.setIceCrack(0);
+    const result = this.state.tryMove(view.data.id);
+    if (result.kind === 'cracked') {
+      this.options.onFeedback?.({ type: 'iceBreak' });
+      view.shatterIce();
+      this.attemptMove(view);
+      return;
+    }
+    const steps = this.stepsFor(view, result);
+    if (steps.length > 0) this.sequencer.run(steps, () => this.afterSequence());
   }
 
   private cancelGestures(): void {
@@ -508,7 +590,8 @@ export class GameScene extends Phaser.Scene {
     const owner = cell ? this.state.arrowIdAt(cell.row, cell.col) : undefined;
     // Arrows the rules have already removed (a chain step still waiting its turn) can't be picked.
     const hits = [...this.views.values()].filter((v) => this.state.has(v.data.id)).map((v) => ({ id: v.data.id, distance: v.distanceTo(x, y) }));
-    const id = chooseArrow(owner, hits, this.hitOptions());
+    const onFixture = cell !== undefined && cell !== null && this.state.fixtureAt(cell.row, cell.col) !== undefined;
+    const id = chooseArrow(owner, hits, this.hitOptions(), onFixture);
     return id === undefined ? undefined : this.views.get(id);
   }
 
@@ -530,22 +613,50 @@ export class GameScene extends Phaser.Scene {
   private stepsFor(view: ArrowView, result: MoveResult): SequenceStep[] {
     switch (result.kind) {
       case 'cleared': {
-        const steps: SequenceStep[] = [this.exitStep(view, {}, { type: 'release' })];
+        // Bomb blasts: the destroyed arrows shatter where they are, almost together,
+        // the moment the first bomb of this move goes off (as it starts to leave),
+        // so the explosion and the damage are seen as one event.
+        const shattered = result.blast.flatMap((removal, index) => {
+          const victim = this.views.get(removal.arrowId);
+          return victim ? [this.shatterStep(victim, index === 0)] : [];
+        });
+        let blastStep = shattered.length > 0 ? this.sequencer.together(shattered, 30, (start, ms) => this.time.delayedCall(ms, start)) : null;
+        /** `step` (an arrow leaving), joined by the blast if `leaving` is the first bomb to go. */
+        const withBlast = (leaving: ArrowView, step: SequenceStep): SequenceStep => {
+          if (!blastStep || !leaving.data.bomb) return step;
+          const joined = this.sequencer.together([step, blastStep], BLAST_DELAY_MS, (start, ms) => this.time.delayedCall(ms, start));
+          blastStep = null;
+          return joined;
+        };
+        const steps: SequenceStep[] = [withBlast(view, this.exitStep(view, {}, { type: 'release' }))];
         result.chain.forEach((removal, index) => {
           const released = this.views.get(removal.arrowId);
-          if (released) steps.push(this.exitStep(released, { auto: true }, { type: 'chain', index }));
+          if (released) steps.push(withBlast(released, this.exitStep(released, { auto: true }, { type: 'chain', index })));
         });
         // Then the streak bonus: its arrows fly off together, slightly staggered,
         // with the same path-following exit as a tapped arrow. Then red arrows it freed.
         const bonus = result.bonus.flatMap((removal, index) => {
           const swept = this.views.get(removal.arrowId);
-          return swept ? [this.exitStep(swept, { bonus: true }, { type: 'bonus', index })] : [];
+          return swept ? [withBlast(swept, this.exitStep(swept, { bonus: true }, { type: 'bonus', index }))] : [];
         });
         if (bonus.length > 0) steps.push(this.sequencer.together(bonus, BONUS_STAGGER_MS, (start, ms) => this.time.delayedCall(ms, start)));
         result.bonusChain.forEach((removal, index) => {
           const released = this.views.get(removal.arrowId);
-          if (released) steps.push(this.exitStep(released, { auto: true }, { type: 'chain', index: result.chain.length + index }));
+          if (released) steps.push(withBlast(released, this.exitStep(released, { auto: true }, { type: 'chain', index: result.chain.length + index })));
         });
+        // Not set off by an arrow seen leaving (a bomb swept by the collapse): after the rest.
+        if (blastStep) steps.push(blastStep);
+        // The Core Arrow left: everything still on the board leaves with it, all together
+        // (one sound for the whole burst, like the start of a bonus).
+        const collapse = result.collapse.flatMap((removal, index) => {
+          const swept = this.views.get(removal.arrowId);
+          // Index 1: the bonus sound, without the first-bonus tip (that tip explains the streak).
+          return swept ? [this.exitStep(swept, { collapse: true }, index === 0 ? { type: 'bonus', index: 1 } : null)] : [];
+        });
+        if (collapse.length > 0) {
+          const stagger = Math.min(COLLAPSE_STAGGER_MS, COLLAPSE_SPREAD_MS / collapse.length);
+          steps.push(this.sequencer.together(collapse, stagger, (start, ms) => this.time.delayedCall(ms, start)));
+        }
         return steps;
       }
 
@@ -563,7 +674,9 @@ export class GameScene extends Phaser.Scene {
         // Slide until the tip meets the edge of the blocker's cell: the free
         // cells ahead plus the gap between the resting tip and its cell edge.
         const cell = this.layout.cellSize;
-        const travel = result.freePath.length * cell + (0.5 - this.layout.style.tipOffset) * cell;
+        // A locked arrow doesn't move towards its key (often far away): it bumps in place.
+        const locked = view.data.lockedBy === result.blockerId;
+        const travel = locked ? 0 : result.freePath.length * cell + (0.5 - this.layout.style.tipOffset) * cell;
         return [
           this.viewStep(view, (done) =>
             view.playBlocked(
@@ -581,20 +694,45 @@ export class GameScene extends Phaser.Scene {
         ];
       }
 
+      case 'cracked':
+        // Armour: a nudge and the sleeve cracks off; nothing leaves, no life lost.
+        return [
+          this.viewStep(view, (done) => {
+            this.options.onFeedback?.({ type: 'blocked', lifeLost: false });
+            view.playCrack(done);
+          }),
+        ];
+
       case 'ignored':
         return [];
     }
   }
 
   /** An arrow leaving the board; the step hands over once its tail is off the grid. */
-  private exitStep(view: ArrowView, kind: { auto?: boolean; bonus?: boolean }, feedback: FeedbackEvent): SequenceStep {
+  private exitStep(view: ArrowView, kind: { auto?: boolean; bonus?: boolean; collapse?: boolean }, feedback: FeedbackEvent | null): SequenceStep {
     return this.viewStep(view, (done) => {
-      this.options.onFeedback?.(feedback);
+      if (feedback) this.options.onFeedback?.(feedback);
       if (this.pressed === view) this.pressed = undefined; // it may be highlighted while waiting for its turn
       if (this.hinted === view.data.id) this.hinted = null; // the hint is used up
       this.views.delete(view.data.id);
       this.leaving.add(view);
+      // A key on its way out opens its padlocks.
+      for (const other of this.views.values()) if (other.data.lockedBy === view.data.id) other.unlock();
       view.playExit({ onLeftBoard: done, onComplete: () => this.leaving.delete(view) }, kind);
+    });
+  }
+
+  /** An arrow destroyed by a bomb: it shatters in place; the step hands over at once. */
+  private shatterStep(view: ArrowView, sound: boolean): SequenceStep {
+    return this.viewStep(view, (done) => {
+      if (sound) this.options.onFeedback?.({ type: 'bonus', index: 1 });
+      if (this.pressed === view) this.pressed = undefined;
+      if (this.hinted === view.data.id) this.hinted = null;
+      this.views.delete(view.data.id);
+      this.leaving.add(view);
+      for (const other of this.views.values()) if (other.data.lockedBy === view.data.id) other.unlock();
+      view.playShatter(() => this.leaving.delete(view));
+      done();
     });
   }
 

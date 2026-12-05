@@ -41,7 +41,8 @@ function season() {
       });
       const order = findSolution(challenge.level)!;
       const taps = challenge.number <= finished ? order : order.slice(0, Math.ceil(order.length / 2));
-      for (const id of taps) if (state.has(id)) state.tryMove(id, 0);
+      // An armoured arrow takes two taps (the first cracks it); the solver lists it once.
+      for (const id of taps) if (state.has(id) && state.tryMove(id, 0).kind === 'cracked') state.tryMove(id, 0);
       if (state.isWon) results.push(`done:${league.complete(day, challenge)}`);
     }
     const { history, ...saved } = JSON.parse(store.data.get('neon-escape.league')!);

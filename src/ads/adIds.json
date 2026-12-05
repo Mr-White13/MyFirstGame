@@ -1,8 +1,13 @@
 {
   "test": {
     "appId": "ca-app-pub-3940256099942544~3347511713",
-    "rewardedUnitId": "ca-app-pub-3940256099942544/5224354917"
+    "rewardedUnitId": "ca-app-pub-3940256099942544/5224354917",
+    "interstitialUnitId": "ca-app-pub-3940256099942544/1033173712"
   },
-  "production": null,
+  "production": {
+    "appId": "ca-app-pub-5310169734054057~8589723768",
+    "rewardedUnitId": "ca-app-pub-5310169734054057/3513364748",
+    "interstitialUnitId": "ca-app-pub-5310169734054057/2806787732"
+  },
   "testDeviceIds": []
 }

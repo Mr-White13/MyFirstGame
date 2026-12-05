@@ -30,6 +30,11 @@ const CHAPTER_NAME_KEYS = [
   'home.chapterName13',
   'home.chapterName14',
   'home.chapterName15',
+  'home.chapterName16',
+  'home.chapterName17',
+  'home.chapterName18',
+  'home.chapterName19',
+  'home.chapterName20',
 ] as const satisfies readonly MessageKey[];
 
 /** Chapter names in English (the source text), in order. Shown text goes through chapterName / chapterTitle. */

@@ -19,6 +19,10 @@ export interface AttemptSummary {
   readonly autoClears: number;
   /** Normal arrows cleared by streak bonuses. */
   readonly bonusClears: number;
+  /** Arrows that left together with the Core Arrow. Optional so summaries built elsewhere (tests, replays) needn't list it; missing = 0. */
+  readonly coreClears?: number;
+  /** Arrows destroyed by bombs. Optional like coreClears; missing = 0. */
+  readonly blastClears?: number;
   /** Most arrows one chain reaction released in this attempt. */
   readonly longestChain: number;
   readonly mistakes: number;
@@ -156,6 +160,8 @@ export class AttemptTracker {
       directClears: snapshot.directClears,
       autoClears: snapshot.autoClears,
       bonusClears: snapshot.bonusClears,
+      coreClears: snapshot.coreClears,
+      blastClears: snapshot.blastClears,
       longestChain: snapshot.longestChain,
       mistakes: snapshot.mistakes,
       boosters: this.boosters,

@@ -55,10 +55,11 @@ describe('Daily League pool 5 (archived in Step 14)', () => {
     }
   });
 
-  it('pool 5 draws from its frozen archive, and pool 6 is the live pool', () => {
-    expect(Object.keys(CHALLENGE_POOLS).map(Number)).toEqual([1, 2, 3, 4, 5, 6]);
+  it('pool 5 draws from its frozen archive, and pool 7 (the harder days) is the live pool', () => {
+    expect(Object.keys(CHALLENGE_POOLS).map(Number)).toEqual([1, 2, 3, 4, 5, 6, 7]);
     expect(CHALLENGE_POOLS[5].source).toBe(STEP_14_LEVELS);
-    expect(CURRENT_POOL).toBe(6);
+    expect(CURRENT_POOL).toBe(7);
     expect(CHALLENGE_POOLS[6].source).toBeUndefined();
+    expect(CHALLENGE_POOLS[7].source).toBeUndefined();
   });
 });

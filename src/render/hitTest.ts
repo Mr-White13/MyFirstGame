@@ -11,6 +11,9 @@
  *    arrow (which can cost a life). The player can tap again or zoom in.
  * 3. A tap far from every line (the outer corner of a large cell) selects
  *    the arrow occupying that cell, if any.
+ * 4. A tap on a wall's or mirror's cell selects nothing, however near an
+ *    arrow's line it is: the player aimed at the piece, and moving the
+ *    arrow next to it could cost a life.
  *
  * The tolerance has a minimum size on screen (about a fingertip), so thin
  * arrows on large boards stay as easy to hit as thick ones.
@@ -52,7 +55,8 @@ export function hitOptions(cellPx: number, pxPerCss: number, zoom = 1): HitOptio
   };
 }
 
-export function chooseArrow(cellOwner: string | undefined, hits: readonly ArrowHit[], options: HitOptions): string | undefined {
+export function chooseArrow(cellOwner: string | undefined, hits: readonly ArrowHit[], options: HitOptions, onFixture = false): string | undefined {
+  if (onFixture) return undefined;
   const near = hits.filter((h) => h.distance <= options.tolerance).sort((a, b) => a.distance - b.distance || (a.id < b.id ? -1 : 1));
   if (near.length === 0) return cellOwner;
   if (near.length > 1 && near[1].distance - near[0].distance < options.margin) return undefined; // too close to call

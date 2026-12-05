@@ -612,6 +612,15 @@
               </span>
               <input type="checkbox" class="switch" role="switch" id="set-recap" />
             </label>
+            <div class="setting">
+              <span class="setting__text">
+                <span class="setting__label" data-i18n="html.settingsArrowGuide">Special arrows</span>
+                <span class="setting__hint" data-i18n="html.settingsArrowGuideHint">How the Core Arrow, mirrors, locks, bombs and shields work</span>
+              </span>
+              <button type="button" class="btn btn--ghost btn--small" id="btn-arrow-guide" aria-label="Special arrows" data-i18n-aria="html.settingsArrowGuide">
+                <svg class="icon" aria-hidden="true"><use href="#icon-info" /></svg>
+              </button>
+            </div>
           </section>
 
           <section class="settings-group surface" aria-labelledby="settings-about">
@@ -945,6 +954,8 @@
         <div class="card card--warning" id="confirm-card">
           <h2 class="card__title card__title--warning" id="confirm-title">Leave level?</h2>
           <p class="card__detail" id="confirm-text">Your moves on this attempt will be lost. Saved progress is kept.</p>
+          <!-- Optional picture list (ConfirmQuestion.items): a symbol and its explanation per row. -->
+          <ul class="card__items" id="confirm-items" hidden></ul>
           <div class="card__row">
             <button type="button" class="btn btn--ghost btn--small" id="btn-confirm-cancel">Keep playing</button>
             <button type="button" class="btn btn--warning btn--small" id="btn-confirm-ok">Leave</button>

@@ -16,7 +16,7 @@ import type { BoosterBarView } from '../ui/BoosterBar';
 
 /** What the controller needs, as small interfaces (tests pass plain objects). */
 export interface BoosterDeps {
-  readonly state: Pick<GameState, 'isPlaying' | 'escapableArrows' | 'getArrows' | 'blockerOf'>;
+  readonly state: Pick<GameState, 'isPlaying' | 'escapableArrows' | 'getArrows' | 'blockerOf'> & Partial<Pick<GameState, 'coreRoute' | 'coreId'>>;
   readonly scene: {
     readonly hintShowing: boolean;
     readonly revealShowing: boolean;

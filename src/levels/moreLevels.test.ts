@@ -60,8 +60,8 @@ describe('chapters 6–10: rhythm', () => {
     expect(NEW.filter((l) => l.lives !== undefined).map((l) => [l.id, l.lives])).toEqual([105, 125, 145, 165, 185].map((id) => [id, 1]));
   });
 
-  it('keep every new level out of the Daily League pool', () => {
-    expect(challengePool(LEVELS).filter((l) => l.id > 100 && l.id <= 200)).toEqual([]);
+  it('keep every new level out of pool 6 (pool 7, the harder days, uses them on purpose)', () => {
+    expect(challengePool(LEVELS, 6).filter((l) => l.id > 100 && l.id <= 200)).toEqual([]);
   });
 });
 

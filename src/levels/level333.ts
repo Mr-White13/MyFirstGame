@@ -1,0 +1,35 @@
+import { levelFromMap } from './levelMap';
+
+/** Level 333 — World 4, lock special: a large board, full board, long arrows, padlocked arrows freed by their keys, generated from tools/level-plan.json (seed 34700, attempt 0), score 80 (Very hard). */
+export default levelFromMap(
+  333,
+  [
+    'E   E   E   E   E   E   S   S   A   A   A   A   A   A   A   A>  P   C^  O',
+    'E   R   R   R   R   E   E>  S   G   G   G   G   G   G   G^  I^  P   C   O',
+    'E   J<  J   J   R   S   S   S   K<  K   K   K   K   G   G   I   P   C   O',
+    'E   L<  L   J   R   S   N   M^  N   N   N   N>  K   G   G   I   P   C   Ov',
+    'E   J   J   J   R   S   N   M   N   G   G   G   G   G   G   I   Pv  C   V',
+    'E   E   E   E   R   S   N   N   N   G   G   G   G   G   G   I   C   C   V',
+    'Q^  R<  R   R   R   S   S   S   S   S   S>  I   I   I   I   I   C   T^  V',
+    'Q   d0  d0  d0  d0  d0  d0  a   a   U   U   U   U   U   U>  k   C   T   Vv',
+    'Q   d0  W^  a0  a0  a0  d0  X^  a   a   a   a   a   a   k   k   C   T   T',
+    'Q   d0  W   a0  Q   a0  d0  X   Y<  Y   Y   Y   Y   a   k   Z   Z   Z>  T',
+    'Q   a0< a0  a0  Q   a0  d0  X   b0  b0  b0  b0> Y   a   k   i   i   T   T',
+    'Q   Q   Q   Q   Q   a0  d0  X   X   X   X   X   X   a   k   i   b   T   .',
+    'j   c0^ f   f   f   a0  d0  d0  d0  d0  d0> o   X   av  k   i   bv  T   T',
+    'j   c0  f   c0  f   c   c   c   c   c>  d^  o   X   k   k   i   i   i   i',
+    'j   c0  f   c0  f   c   d   d   d   d   d   o   X   k   g   g   g   e^  i',
+    'j   c0  fv  c0  f   c   o   o   o   o   o   o   X   k   g   e   gv  e   i',
+    'j   c0  c0  c0  f   h^  o   X   X   X   X   X   X   k   k   e   e   e   iv',
+    'j   j   j   j   j>  h   o   X   s   s   s   s   s   s   kv  s   s   s   s',
+    'n   n   n   n   h   h   o   X   X   X   l^  p   p   s   s   s   z   z   s',
+    'n   m<  m   nv  h   h   o   l   l   l   l   p   r   r   r   r   r   z   s',
+    'B   B   B   o<  o   o   o   l   p^  q   q>  p   rv  r   r   r   r   z   s',
+    'B   B   B   l   l   l   l   l   p   p   p   p   z   z   z   z   z   z   sv',
+    'B   B   v   l   t^  u<  u   v   v   v   v>  z   z   w   w   w   w   w   w',
+    'B   B   v   l   t   t   t   v   D   D   D   z   H   wv  y   x   x>  y^  w',
+    'B   B   v   l   l   l   t   v   D   F   F   zv  H   H   y   y   y   y   w',
+    'Bv  B   v   v   v   v   v   v   D   D>  F   F   F>  H   H   H   H   H   H>',
+  ],
+  { revision: 1, tier: 'hard', curls: true, locks: { D: 'X', a: 'R', k: 'a0', o: 'N' } },
+);

@@ -13,6 +13,14 @@
 /* Dark Neon (default) */
 :root {
   --bg: #101522;
+  /* Board pieces as the canvas draws them (render/theme.ts fixture, coreArrow). */
+  --fixture: #c9d4e8;
+  --core-arrow: #ff5ce1;
+  --lock-color: #ffc233;
+  --bomb: #ff8a3d;
+  --armor: #a3b3c9;
+  --armor-edge: #4b5465;
+  --armor-light: #e4e9f1;
   --surface: #171f30;
   --surface-rgb: 23 31 48;
   --surface-raised: #1c2539;
@@ -73,6 +81,13 @@
 /* Light: comfortable daytime contrast. Accents are deepened so text and icons
    on white meet WCAG AA, glows are toned down, solid buttons get white text. */
 :root[data-theme='light'] {
+  --fixture: #4a5568;
+  --core-arrow: #c0168f;
+  --lock-color: #a86a00;
+  --bomb: #d25400;
+  --armor: #7f8ea4;
+  --armor-edge: #bfc8d5;
+  --armor-light: #c5ceda;
   --bg: #e9eef6;
   --surface: #ffffff;
   --surface-rgb: 255 255 255;
@@ -113,6 +128,12 @@
 
 /* Colorful: the dark look with a wider coordinated neon palette. */
 :root[data-theme='colorful'] {
+  --fixture: #d9d3ff;
+  --armor: #b2acd6;
+  --armor-edge: #534e6c;
+  --armor-light: #e2dff2;
+  --core-arrow: #ffffff;
+  --lock-color: #ffc233;
   --bg: #130f26;
   --surface: #1d1836;
   --surface-rgb: 29 24 54;
@@ -5500,4 +5521,145 @@ body.is-navigating #app {
   fill: currentColor;
   stroke: currentColor;
   stroke-width: 1.2;
+}
+
+/* New-mechanic intros (ConfirmQuestion.items): a symbol beside each explanation. */
+.card__items {
+  list-style: none;
+  margin: -4px 0 18px;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+  text-align: left;
+}
+
+.card__items[hidden] {
+  display: none;
+}
+
+.card__item {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  gap: 12px;
+  align-items: center;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: rgb(var(--surface-rgb) / 0.6);
+  border: 1px solid var(--line);
+  font-size: 0.88rem;
+  line-height: 1.4;
+  color: var(--text);
+}
+
+.card__icon .icon-arrow {
+  stroke: var(--cyan);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0 3px rgb(var(--cyan-rgb) / 0.6));
+}
+
+.card__icon .icon-arrow-head {
+  fill: var(--cyan);
+}
+
+.card__icon .icon-mirror {
+  stroke: var(--fixture);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+
+.card__icon .icon-wall {
+  fill: rgb(var(--muted-rgb) / 0.22);
+  stroke: var(--fixture);
+  stroke-width: 2.5;
+}
+
+.card__icon--core .icon-arrow {
+  stroke: var(--core-arrow);
+  filter: drop-shadow(0 0 3px var(--core-arrow));
+}
+
+.card__icon--core .icon-arrow-head,
+.card__icon .icon-core-ring {
+  fill: var(--core-arrow);
+}
+
+.card__icon .icon-core-dot {
+  fill: var(--bg);
+}
+
+.card__icon .icon-key {
+  fill: var(--lock-color);
+}
+
+.card__icon .icon-shackle {
+  stroke: var(--lock-color);
+  stroke-width: 4;
+}
+
+.card__icon .icon-bomb {
+  fill: #1a1d26;
+  stroke: var(--bomb);
+  stroke-width: 2.5;
+}
+
+.card__icon .icon-blast {
+  fill: none;
+  stroke: var(--bomb);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 3;
+  opacity: 0.8;
+}
+
+.card__icon .icon-fuse {
+  stroke: var(--bomb);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+}
+
+.card__icon .icon-spark {
+  fill: #fff3c4;
+}
+
+.card__icon .icon-sleeve-edge {
+  stroke: var(--armor-edge);
+  stroke-width: 15;
+  stroke-linecap: round;
+}
+
+.card__icon .icon-sleeve {
+  stroke: var(--armor);
+  stroke-width: 12;
+  stroke-linecap: round;
+}
+
+.card__icon .icon-seam {
+  stroke: var(--armor-edge);
+  stroke-width: 1.6;
+}
+
+.card__icon .icon-shield {
+  fill: var(--armor-light);
+  stroke: var(--bg);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+
+.card__icon .icon-shield-shade {
+  fill: var(--armor);
+}
+
+.card__icon .icon-heart {
+  fill: var(--pink);
+  filter: drop-shadow(0 0 4px var(--pink));
+}
+
+.card__icon .icon-screen {
+  stroke: var(--cyan);
+  stroke-width: 3;
+}
+
+.card__icon .icon-play {
+  fill: var(--cyan);
 }

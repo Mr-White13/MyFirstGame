@@ -25,7 +25,7 @@ policy confirmations, the closed test and the ads decision.
 | Android SDK levels | `targetSdk 36` (Android 16, meets Google Play's current requirement), `compileSdk 36`, `minSdk 24` (`android/variables.gradle`). |
 | Toolchain | Capacitor 8.6, Android Gradle Plugin 8.13, Gradle 9.1, Java 21 (Android Studio JBR). Builds without dependency changes. |
 | Application id | **`com.mrwhitegames.neonescape`** (final; `capacitor.config.json`, `android/app/build.gradle`, Java package `com.mrwhitegames.neonescape`, `strings.xml`). Never change it after the first upload. |
-| Version | `versionName 1.1.0` (read from `package.json`), `versionCode 3` (`android/app/build.gradle`). Settings shows **1.1.0**. History: 1 and 2 were 1.0.0 (closed test), 3 is 1.1.0 (levels 101–300). The next upload must use 4. |
+| Version | `versionName 1.1.0` (read from `package.json`), `versionCode 4` (`android/app/build.gradle`). Settings shows **1.1.0**. History: 1 and 2 were 1.0.0 (closed test), 3 is 1.1.0 (levels 101–300, test ads), 4 is 1.1.0 with production AdMob ads (store build). The next upload must use 5. |
 | Release AAB | `npm run android:bundle` builds `android/app/build/outputs/bundle/release/app-release.aab` (7.3 MB, **SIGNED** with the upload key, `jarsigner` reports "jar verified"). Its manifest: package `com.mrwhitegames.neonescape`, versionCode 3, versionName 1.1.0, minSdk 24, targetSdk 36, no `debuggable`. The bundled game is a production build (`DEV` off, no `VITE_UNLOCK_ALL_LEVELS`), so the test unlock is off. |
 | Signing | Tested end to end with a throwaway key (since deleted): `bundleRelease` signed the AAB, `jarsigner` reported "jar verified", signer CN=Mr. White Games. `npm run android:upload-key` creates the real key. |
 | Release build | Not debuggable (`debuggable false`, `aapt dump badging` shows no debuggable flag); WebView remote debugging is off in release (Capacitor default). No native libraries, so the 16 KB page-size requirement doesn't apply. |
@@ -36,7 +36,7 @@ policy confirmations, the closed test and the ads decision.
 | Manifest | Declared: `INTERNET`. Added by libraries (Google Mobile Ads, WorkManager, Capacitor Haptics): `ACCESS_NETWORK_STATE`, `VIBRATE`, `com.google.android.gms.permission.AD_ID`, `ACCESS_ADSERVICES_AD_ID / ATTRIBUTION / TOPICS`, `WAKE_LOCK`, `FOREGROUND_SERVICE` (WorkManager, no foreground service type). Exported: only `MainActivity` (launcher) plus library components protected by system permissions. |
 | Rewarded ads | Shown only after a tap (Shop, booster offer, Continue after Game Over); never automatically. Reward paid once per reward id (`ad:<day>:<n>`), never on early close, load failure, no connection, missing consent or daily limit (5/day). Covered by `src/ads/ads.test.ts`. |
 | Consent | Google UMP runs at launch; no ad is requested unless `canRequestAds`; "Privacy options (ads)" appears in Settings when UMP requires it. |
-| Ads configuration | Google **test** IDs in every build. Production IDs are not set, and a production-ads build **fails** until they are (`vite.config.ts` and `build.gradle` both check). `testDeviceIds` in `src/ads/adIds.json` registers your phones as test devices for production-ads builds. Mobile Ads SDK pinned to 25.4.0 and UMP to 4.0.0 (`android/variables.gradle`). |
+| Ads configuration | Google **test** IDs in every build except `npm run android:bundle:production-ads`, which uses the production IDs now set in `src/ads/adIds.json` (a production-ads build **fails** if they are ever removed; `vite.config.ts` and `build.gradle` both check). `testDeviceIds` in `src/ads/adIds.json` registers your phones as test devices for production-ads builds. Mobile Ads SDK pinned to 25.4.0 and UMP to 4.0.0 (`android/variables.gradle`). |
 | Rewarded ad on device | Google test ad on the emulator (release build): tap, ad, reward, closed with the ad's close button, exactly +30 credits, daily count 5 to 4. Offline: no ad, no credits, no crash. |
 | Performance sample | Level 30 on the emulator: 0.47 % janky frames, about 144 MB PSS, no crash/ANR. (Emulator GPU; confirm on a phone.) |
 | Store assets | 512 icon, 1024x500 feature graphic, 8 real phone screenshots in `release-assets/`. |
@@ -245,10 +245,12 @@ Write it yourself (or with a legal template) from these facts:
 ### AdMob (only when real ads are wanted)
 
 1. Create the AdMob account, add the Android app (once it's on Play, link it to the listing).
-2. Create **one rewarded ad unit** (reward 30 credits; the game grants the amount itself).
-3. Put the IDs in `src/ads/adIds.json`:
+2. Create **one rewarded ad unit** (the game grants the amount itself: 50 credits, `REWARDED_AD_CREDITS`) and
+   **one interstitial ad unit** (between levels: at most one per 8 completed levels, 4 minutes
+   apart, none in the first 30 minutes of play; see `src/ads/InterstitialAds.ts`).
+3. Put the IDs in `src/ads/adIds.json` (without `interstitialUnitId` the game shows no interstitials):
    ```json
-   "production": { "appId": "ca-app-pub-XXXX~YYYY", "rewardedUnitId": "ca-app-pub-XXXX/ZZZZ" }
+   "production": { "appId": "ca-app-pub-XXXX~YYYY", "rewardedUnitId": "ca-app-pub-XXXX/ZZZZ", "interstitialUnitId": "ca-app-pub-XXXX/WWWW" }
    ```
 4. AdMob → Privacy & messaging: create the **GDPR** message (and the US states message if you
    want it). UMP only shows what is configured there.

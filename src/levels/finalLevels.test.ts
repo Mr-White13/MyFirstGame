@@ -59,12 +59,12 @@ describe('chapters 11–15: rhythm', () => {
     }
   });
 
-  it('name only the ten finales, shaped except THE FINAL GRID, which ends the game', () => {
+  it('name only the ten finales, shaped except THE FINAL GRID, which ends chapter 15', () => {
     expect(Object.fromEntries(FINAL.filter((l) => l.name).map((l) => [l.id, l.name]))).toEqual(
       Object.fromEntries(Object.entries(FINALES).map(([id, [name]]) => [id, name])),
     );
     expect(FINAL.filter((l) => l.outline).map((l) => l.id)).toEqual(Object.keys(FINALES).map(Number).filter((id) => id !== 300));
-    expect(LEVELS.at(-1)?.name).toBe('THE FINAL GRID');
+    expect(LEVELS[299]?.name).toBe('THE FINAL GRID');
   });
 
   it('have exactly ten one-life levels, all normal, at positions 5 and 15 of every chapter', () => {
@@ -73,8 +73,8 @@ describe('chapters 11–15: rhythm', () => {
     for (const l of oneLife) expect([l.lives, tierOf(l)]).toEqual([1, 'normal']);
   });
 
-  it('keep every new level out of the Daily League pool', () => {
-    expect(challengePool(LEVELS).filter((l) => l.id > 200)).toEqual([]);
+  it('keep every new level out of pool 6 (pool 7, the harder days, uses them on purpose)', () => {
+    expect(challengePool(LEVELS, 6).filter((l) => l.id > 200)).toEqual([]);
   });
 });
 

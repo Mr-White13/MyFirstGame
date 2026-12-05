@@ -1,0 +1,35 @@
+import { levelFromMap } from './levelMap';
+
+/** Level 316 — World 4, mirror special: a large board, full board around walls and mirrors, long arrows, generated from tools/level-plan.json (seed 32713, attempt 7), score 80 (Very hard). */
+export default levelFromMap(
+  316,
+  [
+    'O   O   O   O   O   O   A   A   A>  W   W   W   U   C   C   C>  g0  g0  E^',
+    'O   G^  \\   I^  i0  O   A   K   K   K   K>  W   U   C   Y   Y   g0  M^  E',
+    'O   G   I   I   i0  O   A   O^  Q   Q>  S^  W   U   U>  Y   Y   g0  M   E',
+    'O   G   I   I   i0  O   A   O   Q   \\   S   W   W>  /   Y   Y>  g0  M   E',
+    'O   G   I   I   i0  O   A   O   a0^ c0^ S   S   e0  e0  e0  e0> g0  g0> E',
+    'O   G   G   i0< i0  O   O   O   a0  c0  c0  S   e0  E   E   E   E   E   E',
+    'j0^ \\   a0  a0  a0  a0  a0  a0  a0  a0  a0  S   e0  g   g   g   g   g   g',
+    'j0  S   S   S   S   S   S   a0  a0  a0  a0  S   e0  g   k0< k0  l0< l0  l0',
+    'j0  S   m0^ q0  q0  q0  S   S   S   S   S   S   e0  g   m   k0  #   o0  l0',
+    'j0  S   m0  q0  n0^ q0  /   e0  e0  e0  e0  e0  e0  g   m   m   #   o0v l0',
+    'j0  S   m0  n0  n0  q0  q0  e0  g   g   g   g   g   g   p0^ m   b   l0  l0',
+    'j0  m0  m0  f   f   f   q0v g   g   a^  j   j   j   /   p0  m   b   b>  c^',
+    'j0  d^  e^  fv  g<  g   g   g   h^  a   i<  i   jv  p0  p0  m   n   n   c',
+    'd   d   e   k<  k   k   k   h   h   a   a   i   i   p0  l^  m   m>  nv  c',
+    'd   o^  e   e   o   p   k   h   \\   p   p>  q^  i   p0  l   w   w   w   c',
+    'd   o   o   o   o   p   k   h   h   p   q   q   i   p0  l   w   l   w   r^',
+    'd   s<  s   s   v   p   p   p   p   p   q   i   i   p0  l   l   l   w   r',
+    'd   t^  u<  u   v   \\   .   v   v   v^  q   #   p0  p0  \\   y   y   wv  r',
+    'd   t   t   t   v   v   v   v   v   v   q   #   p0  x^  y   y   V   D   r',
+    'N   N   N   N   N   N   N   z   X   X   q   #   p0  x   yv  #   V   D   r',
+    'N   P   P   /   J   z<  z   z   X   p0  p0  p0  p0  x   x   #   V   D   r',
+    'N   P   B<  B   J   X   X   X   X   \\   H   H   H   #   d0  #   V   Dv  r',
+    'N   P   R   B   J   X   /   F<  F   F   Hv  F   H   #   d0  V   V   r   r',
+    'N   P   R   B   Jv  X   Z   Z   L^  F   F   F   H   H   d0  V   h0  h0  h0',
+    'Nv  Pv  R   R   R>  X   Z   L   L   b0  b0  T   T   T>  d0  Vv  h0  f0  h0',
+    'X<  X   X   X   X   X   Z   Z   Z   Z>  b0  b0  b0  b0> d0  d0  d0> f0v h0v',
+  ],
+  { revision: 1, tier: 'hard', curls: true },
+);
