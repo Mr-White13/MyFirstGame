@@ -135,12 +135,21 @@ export function blockMessage(id: BoosterId, reason: BoosterBlock, credits: numbe
 /**
  * The arrow a Hint points at: one that can escape now, preferring the one
  * that blocks the most other arrows (clearing it helps the most), then the
- * earliest in level order. Deterministic, so asking twice points at the same
- * arrow. Null when no arrow can escape.
+ * earliest in level order. On a Core Arrow level it points at the core when
+ * it is free, else only at arrows on the core's route (the others don't
+ * help). Deterministic, so asking twice points at the same arrow. Null when
+ * no arrow can escape.
  */
-export function hintTarget(state: Pick<GameState, 'escapableArrows' | 'getArrows' | 'blockerOf'>): string | null {
-  const free = state.escapableArrows();
-  if (free.length === 0) return null;
+export function hintTarget(
+  state: Pick<GameState, 'escapableArrows' | 'getArrows' | 'blockerOf'> & Partial<Pick<GameState, 'coreRoute' | 'coreId'>>,
+): string | null {
+  const all = state.escapableArrows();
+  if (all.length === 0) return null;
+  const coreId = state.coreId ?? null;
+  if (coreId !== null && all.some((a) => a.id === coreId)) return coreId;
+  const route = new Set(coreId !== null ? (state.coreRoute?.() ?? []) : []);
+  const onRoute = all.filter((a) => route.has(a.id));
+  const free = onRoute.length > 0 ? onRoute : all;
   const blocks = new Map<string, number>();
   for (const arrow of state.getArrows()) {
     const blocker = state.blockerOf(arrow.id);

@@ -8,6 +8,8 @@ import { golden, plain } from '../testing/golden';
 import { firstFreeArrow } from '../testing/play';
 import { headOf, step } from './Arrow';
 import { GameState } from './GameState';
+import { Grid } from './Grid';
+import { traceExit } from './PathChecker';
 import { createRandom, randomInt } from './random';
 import { findSolution } from './solver';
 import type { Cell, GameSnapshot, LevelData, MoveResult, Removal } from './types';
@@ -113,9 +115,18 @@ const SCRIPTS: Record<string, { lives?: number; script: (level: LevelData) => Sc
   },
 };
 
-/** Exit and free paths are straight lines from the head, so their length says everything. */
+/**
+ * Exit and free paths run from the head along its way out: a straight line,
+ * or bent by mirrors on levels that have them. Either way their length says everything.
+ */
 function assertStraight(level: LevelData, arrowId: string, path: readonly Cell[]): void {
   const arrow = level.arrows.find((a) => a.id === arrowId)!;
+  if (level.fixtures?.length) {
+    const grid = new Grid(level.rows, level.cols, level.fixtures);
+    const way = traceExit(headOf(arrow), arrow.direction, level.rows, level.cols, (c) => grid.fixtureAt(c)).cells;
+    if (path.some((c, i) => c.row !== way[i]?.row || c.col !== way[i]?.col)) throw new Error(`path of ${arrowId} does not follow its way out`);
+    return;
+  }
   let cell = headOf(arrow);
   for (const c of path) {
     cell = step(cell, arrow.direction);
@@ -137,10 +148,16 @@ function describeMove(level: LevelData, tap: Tap, r: MoveResult, s: GameSnapshot
   switch (r.kind) {
     case 'cleared':
       assertStraight(level, r.arrowId, r.exitPath);
-      return `@${tap.at} C ${r.arrowId}:${r.exitPath.length} [${removals(level, r.chain)}] [${removals(level, r.bonus)}] [${removals(level, r.bonusChain)}]${r.won ? ' WON' : ''} | ${after}`;
+      // The core's collapse is listed only when it happens, so lines from levels without a core read as before.
+      const core = r.collapse.length > 0 ? ` core[${removals(level, r.collapse)}]` : '';
+      // Likewise bomb blasts (destroyed in place: no exit path).
+      const bomb = r.blast.length > 0 ? ` bomb[${r.blast.map((b) => b.arrowId).join(',')}]` : '';
+      return `@${tap.at} C ${r.arrowId}:${r.exitPath.length} [${removals(level, r.chain)}] [${removals(level, r.bonus)}] [${removals(level, r.bonusChain)}]${core}${bomb}${r.won ? ' WON' : ''} | ${after}`;
     case 'blocked':
       assertStraight(level, r.arrowId, r.freePath);
       return `@${tap.at} B ${r.arrowId}<${r.blockerId}:${r.freePath.length}${r.lifeLost ? ' LIFE' : ''}${r.failed ? ' FAILED' : ''} | ${after}`;
+    case 'cracked':
+      return `@${tap.at} K ${r.arrowId} | ${after}`;
     case 'ignored':
       return `@${tap.at} I ${tap.id} ${r.reason} | ${after}`;
   }
@@ -171,7 +188,21 @@ function replay(level: LevelData, name: string, state?: GameState): Replay {
   }
   offRemove();
   offEmit();
-  return { moves, removed: removed.join(' '), left: s.getArrows().map((a) => a.id).join(' '), final: s.snapshot() };
+  return { moves, removed: removed.join(' '), left: s.getArrows().map((a) => a.id).join(' '), final: recorded(level, s.snapshot()) };
+}
+
+/**
+ * The final snapshot as recorded: `coreClears` only on levels with a Core
+ * Arrow and `blastClears` only on levels with bombs, so the records of
+ * older levels read as before.
+ */
+function recorded(level: LevelData, snapshot: GameSnapshot): GameSnapshot {
+  const { coreClears, blastClears, ...rest } = snapshot;
+  return {
+    ...rest,
+    ...(level.arrows.some((a) => a.core) ? { coreClears } : {}),
+    ...(level.arrows.some((a) => a.bomb) ? { blastClears } : {}),
+  } as GameSnapshot;
 }
 
 const SCRIPT_NAMES = Object.keys(SCRIPTS);
@@ -187,14 +218,16 @@ describe.each(LEVELS.map((level) => [level.id, level] as const))('replay of leve
     for (const name of SCRIPT_NAMES) {
       const r = replays[id][name];
       const fromMoves = r.moves.flatMap((m) => {
-        const c = /^@\S+ C (\S+?):\d+ \[(.*?)\] \[(.*?)\] \[(.*?)\]/.exec(m);
+        const c = /^@\S+ C (\S+?):\d+ \[(.*?)\] \[(.*?)\] \[(.*?)\](?: core\[(.*?)\])?(?: bomb\[(.*?)\])?/.exec(m);
         if (!c) return [];
-        const auto = (list: string) => (list ? list.split(',').map((x) => `!${x.split(':')[0]}`) : []);
-        return [c[1], ...auto(c[2]), ...auto(c[3]), ...auto(c[4])];
+        const auto = (list: string | undefined) => (list ? list.split(',').map((x) => `!${x.split(':')[0]}`) : []);
+        return [c[1], ...auto(c[2]), ...auto(c[3]), ...auto(c[4]), ...auto(c[5]), ...auto(c[6])];
       });
-      expect(r.removed, name).toBe(fromMoves.join(' '));
+      // Bomb blasts happen in the middle of a chain, so with bombs only the set of removals is compared.
+      if (level.arrows.some((a) => a.bomb)) expect(r.removed.split(' ').filter(Boolean).sort(), name).toEqual(fromMoves.sort());
+      else expect(r.removed, name).toBe(fromMoves.join(' '));
       const f = r.final;
-      expect(f.directClears + f.autoClears + f.bonusClears + f.remaining, name).toBe(level.arrows.length);
+      expect(f.directClears + f.autoClears + f.bonusClears + (f.coreClears ?? 0) + (f.blastClears ?? 0) + f.remaining, name).toBe(level.arrows.length);
     }
   });
 
@@ -222,6 +255,8 @@ describe('records from replayed attempts', () => {
     directClears: final.directClears,
     autoClears: final.autoClears,
     bonusClears: final.bonusClears,
+    ...(final.coreClears ? { coreClears: final.coreClears } : {}),
+    ...(final.blastClears ? { blastClears: final.blastClears } : {}),
     longestChain: final.longestChain,
     mistakes: final.mistakes,
   });

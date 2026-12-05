@@ -1,0 +1,35 @@
+import { levelFromMap } from './levelMap';
+
+/** Level 307 — World 4, Core Arrow special: a large board, full board, long arrows, spiral and hook arrows, generated from tools/level-plan.json (seed 30701, attempt 2), score 80 (Very hard). */
+export default levelFromMap(
+  307,
+  [
+    'S   S   S   S   S   S   a0  c0  c0  c0  c0  c0  c0  K   K   A   A>  C^  E^',
+    'S   U   U   M   G^  S   a0  c0  I^  Q   Q   Q   c0  K   A   A   K^  C   E',
+    'S   U   M<  M   G   G   a0  O^  I   Y   Y   Qv  c0  K   K   K   K   C   E',
+    'Sv  U   U>  W   W>  G   a0  O   I   I   Y   Y>  c0  C   C   C   C   C   E',
+    'g0  g0  g0  W   G   G   a0v O   O   I   O   O   c0  c0  c0  c0  c0  c0> E',
+    'g0  W   W   W   i0  i0  i0  i0  O   O   O   e0  e0> E   E   E   E   E   E',
+    'g0v i0< i0  i0  i0  k0< k0  k0  k0  m0< m0  e0  b   E   q0  q0  q0  q0  o0^',
+    'p0< p0  p0  p0  p0  p0  e   e   k0  k0  m0  e0  b   E   q0v r0  r0> q0  o0',
+    'k   k   k   k   a   p0  e   s0^ f   f   m0  e0  b   E   t0< t0  t0  o0  o0',
+    'k   p0  p0  k   av  p0  e   s0  f   m0  m0  e0  bv  E   E   E   t0  t0  c^',
+    'k   p0  d^  k   p0  p0  ev  f<  f   m0  g^  e0  e0  e0  e0  e0  e0  t0  c',
+    'k   p0  d   k   p0  h   h   h>  g   g   g   i   i   i   i>  c   c   c   c',
+    'k   p0  p0  p0  p0  h   j   j   j   j>  q   i   o   o   o   o   l0  l0  l0',
+    'kv  l<  l   l   l   h   m<  m   m   m   q   i   n   n   n   o   u   u   l0',
+    'B   B   B   B   l   h   h   h   p   m   q   i   nv  r   n   ov  u   l0  l0',
+    'B   s   s   B   l   p<  p   p   p   m   qv  i   r<  r   n   n   u   l0  v',
+    'B   sv  B   B   l   l   l   l   l   t<  t   i   u<  u   u   u   u   l0  vv',
+    'B   F   F   F   F   F   F   d0  d0  z   t   w   w   w   w   w   w>  l0  l0',
+    'B   F   y   x   x>  y^  F   d0  z^  z   t   w   L   L   H   H   H   H   l0',
+    'Bv  F   y   y   y   y   F   d0  z   z   t   w   L   L   H   J   N   N   l0',
+    'F   F   X   R   R   D^  Fv  d0  d0  d0  d0  w   L   L   Hv  J   J>  N   l0',
+    'F   b0  X   R   D   D   b0  b0  b0  b0  d0  w   Lv  L   N<  N   N   N   l0',
+    'F   b0  X   R   D   P^  b0  h0  Z   b0  d0  w   w   L   l0  l0  l0  l0  l0',
+    'F   b0  X   Rv  D   P   b0  h0  Z   b0  d0  f0  f0  f0  l0  n0  T^  V<  V',
+    'F   b0  Xv  P   P   P   b0  h0  Zv  b0v d0v f0  j0  f0v l0  n0  T   T   V',
+    'F   b0  b0  b0  b0  b0  b0  h0  h0  h0> f0  f0  j0  j0> l0v n0  n0  n0  n0>',
+  ],
+  { revision: 1, tier: 'hard', curls: true, core: 'H' },
+);

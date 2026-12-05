@@ -15,6 +15,8 @@ export interface SettingsActions {
   onTestVibration(): Promise<string>;
   /** Hidden developer switch: five taps on Version. Returns a short status message. */
   onToggleDiagnostics(): string;
+  /** "Special arrows": the guide to every special piece, one page each. */
+  onArrowGuide?(): void;
   /** "Privacy options (ads)": Google's consent form (only shown when the consent SDK requires it). */
   onAdPrivacyOptions?(): void;
 }
@@ -94,6 +96,7 @@ export class SettingsScreen {
     });
     requireElement('btn-settings-back').addEventListener('click', () => actions.onBack());
     requireElement('btn-reset-settings').addEventListener('click', () => actions.onReset());
+    requireElement('btn-arrow-guide').addEventListener('click', () => actions.onArrowGuide?.());
     this.adPrivacyButton.addEventListener('click', () => actions.onAdPrivacyOptions?.());
     const testButton = requireElement<HTMLButtonElement>('btn-test-vibration');
     const testStatus = requireElement('vibration-test-status');

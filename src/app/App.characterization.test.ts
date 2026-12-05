@@ -58,7 +58,7 @@ const ACHIEVEMENT = { id: 'first', title: 'First Escape', reward: 50 } as Achiev
 
 function snapshotFor(levelId: number): GameSnapshot {
   return {
-    levelId, status: 'playing', moves: 0, directClears: 0, autoClears: 0, bonusClears: 0, streak: 0, streakAt: null,
+    levelId, status: 'playing', moves: 0, directClears: 0, autoClears: 0, bonusClears: 0, coreClears: 0, blastClears: 0, streak: 0, streakAt: null,
     bonusCooldown: 0, longestChain: 0, mistakes: 0, lives: 3, remaining: 10, total: 10, activated: 0, won: false, stars: 0,
   };
 }
@@ -92,6 +92,8 @@ interface Options {
   credits?: number;
   /** A fake rewarded-ads service (default: none, as in browsers). */
   ads?: { result?: { kind: string; credits?: number; saved?: boolean }; canOffer?: boolean };
+  /** A fake interstitial service (default: none, as in browsers); `shows`: whether maybeShow shows one. */
+  interstitials?: { shows?: boolean };
   /** Lifetime play time in the statistics (default 0: inside the ad-free start). */
   playTimeMs?: number;
   /** Whether the one-time rule tips were already shown (default true, so older tests see none). */
@@ -454,6 +456,11 @@ function createHarness(options: Options = {}) {
       watchForContinue: async () => (rec('ads.watchForContinue'), options.ads!.result ?? { kind: 'rewarded', credits: 0, saved: true }),
       showPrivacyOptions: async () => rec('ads.showPrivacyOptions'),
     },
+    interstitials: options.interstitials && {
+      levelCompleted: () => rec('interstitials.levelCompleted'),
+      preload: async () => rec('interstitials.preload'),
+      maybeShow: async (playTimeMs: number) => (rec('interstitials.maybeShow', playTimeMs), options.interstitials!.shows ?? false),
+    },
   };
   const app = new App(parts as unknown as AppParts);
 
@@ -605,7 +612,7 @@ describe('level completion (win)', () => {
     h.app.handleCelebrationEnd();
     expect(h.effects()).toEqual(['completeDialog.show', 'feedback stars']);
     expect(h.calls('completeDialog.show')[0][0]).toEqual({
-      levelId: 1, levelCount: LEVEL_COUNT, arrows: 10, stars: 2, directClears: 8, autoClears: 2, bonusClears: 0, mistakes: 1,
+      levelId: 1, levelCount: LEVEL_COUNT, arrows: 10, stars: 2, directClears: 8, autoClears: 2, bonusClears: 0, coreClears: 0, blastClears: 0, mistakes: 1,
       timeMs: 12_000, bestTimeMs: 12_000, newBestTime: true, newBestStars: true, unlocked: 2,
     });
     expect(h.calls('feedback')[0][1]).toEqual({ type: 'stars', stars: 2, unlocked: true, reduced: false });
@@ -623,6 +630,31 @@ describe('level completion (win)', () => {
     h.app.nextLevel();
     await flush();
     expect(h.effects()).toEqual([...END_DIALOGS, 'confirmDialog.close false', 'gameLayout.setGrid 6 5', 'scene.loadLevel 2', 'hud.setTime 0', 'loop.wake', 'screens.show game']);
+  });
+
+  it('interstitials: every recorded campaign win is counted, and "Next level" offers one before opening the level', async () => {
+    const h = createHarness({ interstitials: { shows: true } });
+    await enterLevel(h, 1);
+    h.advance(1_000);
+    h.state.set({ status: 'won', won: true, remaining: 0, stars: 3 });
+    h.app.handleLevelSolved();
+    expect(h.effects()).toContain('interstitials.levelCompleted');
+    h.clear();
+    h.app.nextLevel();
+    await flush();
+    const effects = h.effects();
+    const shown = effects.findIndex((e) => e.startsWith('interstitials.maybeShow'));
+    expect(shown).toBeGreaterThanOrEqual(0);
+    expect(shown).toBeLessThan(effects.indexOf('scene.loadLevel 2'));
+  });
+
+  it('interstitials: a test play is not counted', async () => {
+    const h = createHarness({ interstitials: {} });
+    await enterLevel(h, 5);
+    h.advance(4_000);
+    h.state.set({ status: 'won', won: true, remaining: 0, stars: 3 });
+    h.app.handleLevelSolved();
+    expect(h.effects()).not.toContain('interstitials.levelCompleted');
   });
 
   it('a test play (level open only through the testing flag) saves nothing and says so', async () => {

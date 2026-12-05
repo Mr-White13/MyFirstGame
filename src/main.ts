@@ -44,8 +44,9 @@ import { RecapScreen } from './ui/RecapScreen';
 import { Screens } from './ui/Screens';
 import { SettingsScreen } from './ui/SettingsScreen';
 import { BoosterBar } from './ui/BoosterBar';
-import { admobBackend } from './ads/admobBackend';
+import { admobBackend, admobInterstitialBackend } from './ads/admobBackend';
 import { ACTIVE_AD_CONFIG } from './ads/config';
+import { InterstitialAds, NO_INTERSTITIAL_BACKEND } from './ads/InterstitialAds';
 import { NO_ADS_BACKEND, RewardedAds } from './ads/RewardedAds';
 import { ShopScreen } from './ui/ShopScreen';
 import { QuickSettings } from './ui/QuickSettings';
@@ -91,6 +92,8 @@ state.subscribe((snapshot) => hud.update(snapshot));
 let app: App | undefined;
 /** Rewarded ads (created below, once the wallet exists); true while one covers the game. */
 let ads: RewardedAds | undefined;
+/** Interstitials between levels (created with the rewarded ads, sharing their consent). */
+let interstitials: InterstitialAds | undefined;
 let adShowing = false;
 const boardSlot = requireElement('board-slot');
 boardSlot.addEventListener('pointerdown', () => app?.noteBoardActivity(), { passive: true });
@@ -220,6 +223,9 @@ app = new App({
   get ads() {
     return ads;
   },
+  get interstitials() {
+    return interstitials;
+  },
 });
 // Cold launch: the Mr. White Games splash (already on screen from index.html),
 // then optionally one recap insight, then Home, which is ready underneath.
@@ -262,6 +268,7 @@ const settingsScreen = new SettingsScreen(
     onPreviewSfx: () => audio.play('release'),
     onToggleDiagnostics: () => (diagnostics.toggle() ? 'diagnostics on' : 'diagnostics off'),
     onAdPrivacyOptions: () => void app?.openAdPrivacyOptions(),
+    onArrowGuide: () => void app?.showArrowGuide(),
     onTestVibration: async () => {
       const result = await haptics.test();
       if (result.status === 'unsupported') return t('settings.vibrationTestUnsupported');
@@ -315,6 +322,14 @@ audio.setHidden(document.hidden);
 // ad is on screen the level clock pauses, game audio is silent, and a shield
 // blocks taps on the game; all of it is undone when the ad closes.
 const adShield = document.getElementById('ad-shield');
+/** Any ad (rewarded or interstitial) covering the game, or gone. */
+const onAdShowing = (showing: boolean) => {
+  adShowing = showing;
+  app!.setAdShowing(showing);
+  audio.setHidden(showing || document.hidden);
+  if (showing) haptics.stop();
+  if (adShield) adShield.hidden = !showing;
+};
 ads = new RewardedAds({
   backend: isNativeApp() ? admobBackend(ACTIVE_AD_CONFIG) : NO_ADS_BACKEND,
   ledger: {
@@ -328,12 +343,16 @@ ads = new RewardedAds({
     settingsScreen.setAdPrivacyOptions(ads?.privacyOptionsRequired ?? false);
   },
   onShowing: (showing) => {
-    adShowing = showing;
-    app!.setAdShowing(showing);
-    audio.setHidden(showing || document.hidden);
-    if (showing) haptics.stop();
-    if (adShield) adShield.hidden = !showing;
+    onAdShowing(showing);
+    if (!showing) interstitials?.noteOtherAd(); // the gap before an interstitial counts from this ad too
   },
+  log: (message) => console.warn(message),
+});
+interstitials = new InterstitialAds({
+  backend: isNativeApp() ? admobInterstitialBackend(ACTIVE_AD_CONFIG) : NO_INTERSTITIAL_BACKEND,
+  // Consent given and the SDK started (RewardedAds.start), like every ad request.
+  canRequest: () => ads !== undefined && !['unsupported', 'starting', 'not-permitted'].includes(ads.state),
+  onShowing: onAdShowing,
   log: (message) => console.warn(message),
 });
 app.renderShop();

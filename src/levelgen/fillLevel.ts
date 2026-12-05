@@ -1,9 +1,9 @@
 import { cellKey, directionBetween, step } from '../core/Arrow';
 import { analyzeDifficulty, countAmbiguousJoins, type DifficultyReport } from '../core/difficulty';
 import { createRandom, mixSeed, randomInt, type Random } from '../core/random';
-import { exitRay } from '../core/PathChecker';
+import { exitRay, type FixtureLookup } from '../core/PathChecker';
 import { clearInWaves, findSolution } from '../core/solver';
-import type { ArrowData, Cell, Direction, LevelData } from '../core/types';
+import type { ArrowData, Cell, Direction, Fixture, LevelData } from '../core/types';
 import { levelFromMap, levelToMap } from '../levels/levelMap';
 import { isPlayable, isSelfTouching, layoutSimilarity, relabel, type GenerateResult } from './generateLevel';
 
@@ -102,6 +102,37 @@ export interface FillOptions {
   readonly minLongRangeShare?: number;
   readonly avoid?: readonly LevelData[];
   readonly similarityLimit?: number;
+  /**
+   * Walls and mirrors (see LevelData.fixtures): their cells are left out of
+   * the fill, and every way out is traced through them (mirrors turn it).
+   */
+  readonly fixtures?: readonly Fixture[];
+}
+
+/** What the helpers need to know about the board: its size and its walls and mirrors. */
+type Board = Pick<LevelData, 'rows' | 'cols' | 'fixtures'>;
+
+const lookups = new WeakMap<readonly Fixture[], FixtureLookup>();
+/** A fast fixture lookup for a board (cached per fixture list). */
+function lookupFor(b: Board): FixtureLookup | undefined {
+  const list = b.fixtures;
+  if (!list || list.length === 0) return undefined;
+  let lookup = lookups.get(list);
+  if (!lookup) {
+    const byCell = new Map(list.map((x) => [cellKey(x.cell), x] as const));
+    lookup = (c) => byCell.get(cellKey(c));
+    lookups.set(list, lookup);
+  }
+  return lookup;
+}
+
+/** The shape mask with the fixtures' cells taken out (undefined: the whole board). */
+function fillMask(o: FillOptions): readonly string[] | undefined {
+  if (!o.fixtures || o.fixtures.length === 0) return o.mask;
+  const taken = new Set(o.fixtures.map((x) => cellKey(x.cell)));
+  return Array.from({ length: o.rows }, (_, r) =>
+    Array.from({ length: o.cols }, (_, c) => ((!o.mask || o.mask[r][c] === '#') && !taken.has(cellKey({ row: r, col: c })) ? '#' : '.')).join(''),
+  );
 }
 
 type Path = readonly Cell[];
@@ -113,7 +144,8 @@ export function fillLevel(options: FillOptions): GenerateResult {
   const attempts = options.attempts ?? 60;
   const minCoverage = options.minCoverage ?? 0.97;
   // Cells that may hold arrows: the whole board, or the shape's cells.
-  const area = options.mask ? options.mask.join('').split('#').length - 1 : options.rows * options.cols;
+  const mask = fillMask(options);
+  const area = mask ? mask.join('').split('#').length - 1 : options.rows * options.cols;
   const filled = (level: LevelData) => (coverage(level) * level.rows * level.cols) / area;
   const scoreGap = (r: DifficultyReport) =>
     r.score < options.minScore ? options.minScore - r.score : r.score > options.maxScore ? r.score - options.maxScore : 0;
@@ -138,7 +170,7 @@ export function fillLevel(options: FillOptions): GenerateResult {
     if (!arrows) continue;
     // With curls, work on the level as the game will load it: a curled arrow's body order comes from the loader.
     const settle = (l: LevelData | null): LevelData | null => (l && allowCurls ? loadedOrNull(l) : l);
-    let level = settle(relabel({ id: options.id ?? 0, rows: options.rows, cols: options.cols, arrows }));
+    let level = settle(relabel({ id: options.id ?? 0, rows: options.rows, cols: options.cols, arrows, ...(options.fixtures?.length ? { fixtures: options.fixtures } : {}) }));
     if (!level || filled(level) < minCoverage || tooShort(level) || !isPlayable(level, allowCurls) || !isNovel(level)) continue;
     if (options.deepenSteps) {
       const deeper = settle(relabel(deepen(level, random, options.deepenSteps, allowCurls)));
@@ -198,7 +230,7 @@ export function coverage(level: LevelData): number {
 function buildFilled(random: Random, o: FillOptions): ArrowData[] | null {
   const minLength = o.minLength ?? 3;
   const maxLength = o.maxLength ?? 9;
-  const paths = partition(random, o.rows, o.cols, minLength, maxLength, o.maxTurns ?? 4, o.turnChance ?? 0.45, o.maxStraight ?? 4, o.mask, o.curlChance ?? 0);
+  const paths = partition(random, o.rows, o.cols, minLength, maxLength, o.maxTurns ?? 4, o.turnChance ?? 0.45, o.maxStraight ?? 4, fillMask(o), o.curlChance ?? 0);
   mergeShort(paths, minLength, maxLength + 2, (o.maxTurns ?? 4) + 1);
   absorbSingles(paths);
 
@@ -206,29 +238,29 @@ function buildFilled(random: Random, o: FillOptions): ArrowData[] | null {
   let arrows: ArrowData[] = [];
   for (const path of paths) {
     if (path.length === 1) continue; // a stranded single cell stays empty
-    const options = orientations(path, o.rows, o.cols);
+    const options = orientations(path, o);
     if (options.length === 0) {
       // Both ends point back into the path: split it into two arrows.
       for (const part of splitPath(path)) {
-        const parts = orientations(part, o.rows, o.cols);
-        if (parts.length > 0) arrows.push(pickInward(parts, o.rows, o.cols, random));
+        const parts = orientations(part, o);
+        if (parts.length > 0) arrows.push(pickInward(parts, o, random));
       }
       continue;
     }
-    arrows.push(pickInward(options, o.rows, o.cols, random));
+    arrows.push(pickInward(options, o, random));
   }
   arrows = arrows.map((a, i) => ({ ...a, id: `#${i}` }));
 
   // Repair until solvable and readable, keeping every cell covered.
   for (let round = 0; round < (o.repairRounds ?? 400); round++) {
-    const stuck = stuckArrows(o.rows, o.cols, arrows);
-    const joins = stuck.length === 0 ? joinedArrows(o.rows, o.cols, arrows) : [];
+    const stuck = stuckArrows(o, arrows);
+    const joins = stuck.length === 0 ? joinedArrows(o, arrows) : [];
     if (stuck.length === 0 && joins.length === 0) return consolidate(arrows, o, minLength, maxLength + 2, random);
     const pool = stuck.length > 0 ? stuck : joins;
     const target = pool[Math.floor(random() * pool.length)];
     const index = arrows.findIndex((a) => a.id === target);
     const arrow = arrows[index];
-    const flipped = flip(arrow, o.rows, o.cols);
+    const flipped = flip(arrow, o);
     // Flipping keeps arrows long; split only now and then (or when a flip is impossible).
     if (flipped && random() < 0.9) {
       arrows[index] = flipped;
@@ -236,9 +268,9 @@ function buildFilled(random: Random, o: FillOptions): ArrowData[] | null {
     }
     if (arrow.cells.length >= 4) {
       const parts = splitPath(arrow.cells)
-        .map((p) => orientations(p, o.rows, o.cols))
+        .map((p) => orientations(p, o))
         .filter((opts) => opts.length > 0)
-        .map((opts) => pickInward(opts, o.rows, o.cols, random));
+        .map((opts) => pickInward(opts, o, random));
       if (parts.length === 2) {
         arrows.splice(index, 1, { ...parts[0], id: `${arrow.id}a` }, { ...parts[1], id: `${arrow.id}b` });
         continue;
@@ -256,7 +288,7 @@ function buildFilled(random: Random, o: FillOptions): ArrowData[] | null {
  */
 function consolidate(arrows: ArrowData[], o: FillOptions, minLength: number, maxLength: number, random: Random): ArrowData[] {
   const ok = (list: readonly ArrowData[]) =>
-    findSolution({ id: 0, rows: o.rows, cols: o.cols, arrows: list }) !== null && countAmbiguousJoins({ id: 0, rows: o.rows, cols: o.cols, arrows: list }) === 0;
+    findSolution({ id: 0, rows: o.rows, cols: o.cols, fixtures: o.fixtures, arrows: list }) !== null && countAmbiguousJoins({ id: 0, rows: o.rows, cols: o.cols, arrows: list }) === 0;
   for (let changed = true; changed; ) {
     changed = false;
     for (const short of arrows.filter((a) => a.cells.length < minLength)) {
@@ -264,7 +296,7 @@ function consolidate(arrows: ArrowData[], o: FillOptions, minLength: number, max
       for (const other of others) {
         const joined = joinPaths(other.cells, short.cells);
         if (!joined || isSelfTouching(joined) || countPathTurns(joined) > (o.maxTurns ?? 4) + 1) continue;
-        const candidates = orientations(joined, o.rows, o.cols);
+        const candidates = orientations(joined, o);
         if (random() < 0.5) candidates.reverse();
         const merged = candidates
           .map((c) => arrows.filter((a) => a !== short && a !== other).concat({ ...c, id: other.id }))
@@ -436,40 +468,40 @@ function splitPath(path: Path): [Path, Path] {
 }
 
 /** The arrows a path can become: a head at either end that doesn't point back into its own body. */
-function orientations(path: Path, rows: number, cols: number): ArrowData[] {
+function orientations(path: Path, b: Board): ArrowData[] {
   if (path.length < 2) return [];
   const out: ArrowData[] = [];
   for (const cells of [path, [...path].reverse()]) {
     const direction = directionBetween(cells[cells.length - 2], cells[cells.length - 1])!;
     const own = new Set(cells.map(cellKey));
-    if (!exitRay(cells[cells.length - 1], direction, rows, cols).some((c) => own.has(cellKey(c)))) out.push({ id: '', direction, cells });
+    if (!exitRay(cells[cells.length - 1], direction, b.rows, b.cols, lookupFor(b)).some((c) => own.has(cellKey(c)))) out.push({ id: '', direction, cells });
   }
   return out;
 }
 
-function exitLength(arrow: ArrowData, rows: number, cols: number): number {
-  return exitRay(arrow.cells[arrow.cells.length - 1], arrow.direction, rows, cols).length;
+function exitLength(arrow: ArrowData, b: Board): number {
+  return exitRay(arrow.cells[arrow.cells.length - 1], arrow.direction, b.rows, b.cols, lookupFor(b)).length;
 }
 
 /** Usually the orientation pointing deeper into the board (longer exit line), sometimes the other. */
-function pickInward(options: ArrowData[], rows: number, cols: number, random: Random): ArrowData {
+function pickInward(options: ArrowData[], b: Board, random: Random): ArrowData {
   if (options.length === 1) return options[0];
-  const [a, b] = options;
-  const deeper = exitLength(a, rows, cols) >= exitLength(b, rows, cols) ? a : b;
-  return random() < 0.75 ? deeper : deeper === a ? b : a;
+  const [a, other] = options;
+  const deeper = exitLength(a, b) >= exitLength(other, b) ? a : other;
+  return random() < 0.75 ? deeper : deeper === a ? other : a;
 }
 
 /** The same path with the head at the other end, if that end may be a head. */
-function flip(arrow: ArrowData, rows: number, cols: number): ArrowData | null {
+function flip(arrow: ArrowData, b: Board): ArrowData | null {
   const head = cellKey(arrow.cells[arrow.cells.length - 1]);
-  const other = orientations(arrow.cells, rows, cols).find((o) => cellKey(o.cells[o.cells.length - 1]) !== head);
+  const other = orientations(arrow.cells, b).find((o) => cellKey(o.cells[o.cells.length - 1]) !== head);
   return other ? { ...other, id: arrow.id } : null;
 }
 
 /** Flips one random arrow's head (a score-steering edit); null if that arrow can't be flipped. */
 function flipRandom(level: LevelData, random: Random): LevelData | null {
   const index = Math.floor(random() * level.arrows.length);
-  const flipped = flip(level.arrows[index], level.rows, level.cols);
+  const flipped = flip(level.arrows[index], level);
   if (!flipped) return null;
   const arrows = [...level.arrows];
   arrows[index] = flipped;
@@ -504,12 +536,13 @@ function deepen(level: LevelData, random: Random, steps: number, allowCurls = fa
  * Removing an arrow only frees cells, so this set is the same whatever order
  * the free arrows are cleared in.
  */
-function stuckArrows(rows: number, cols: number, arrows: readonly ArrowData[]): string[] {
-  return clearInWaves({ id: 0, rows, cols, arrows }).stuck.map((a) => a.id);
+function stuckArrows(b: Board, arrows: readonly ArrowData[]): string[] {
+  return clearInWaves({ id: 0, rows: b.rows, cols: b.cols, fixtures: b.fixtures, arrows }).stuck.map((a) => a.id);
 }
 
 /** Ids of arrows involved in a head-to-head or tail-to-tail join (they read as one arrow). */
-function joinedArrows(rows: number, cols: number, arrows: readonly ArrowData[]): string[] {
+function joinedArrows(b: Board, arrows: readonly ArrowData[]): string[] {
+  const { rows, cols } = b;
   if (countAmbiguousJoins({ id: 0, rows, cols, arrows }) === 0) return [];
   return arrows
     .filter((a) => countAmbiguousJoins({ id: 0, rows, cols, arrows: arrows.filter((b) => b.id !== a.id) }) < countAmbiguousJoins({ id: 0, rows, cols, arrows }))

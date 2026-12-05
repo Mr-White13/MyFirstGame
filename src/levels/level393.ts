@@ -1,0 +1,35 @@
+import { levelFromMap } from './levelMap';
+
+/** Level 393 — World 4, hard lock level, full board, long arrows, padlocked arrows freed by their keys, generated from tools/level-plan.json (seed 35900, attempt 0), score 78 (Very hard). */
+export default levelFromMap(
+  393,
+  [
+    'U   U   U   U   U   U   A<  A   U   U   U   U   U   U   C   C   C>  E^  G^',
+    'O   O   O   O   o0  U   U   U   U   I^  K   K   K>  U   C   M   M>  E   G',
+    'Ov  i0  i0  O   o0  S   S   S   S   I   I   I   Q^  U   C   C   C   E   G',
+    'm0  i0  g0  g0  o0  o0  o0  o0  S   S>  Q   Q   Q   U   U   U   U>  E   G',
+    'm0  i0  g0  W<  W   W   Y^  o0  a0^ a   Q   c0  c0  c0  c0  c0  c0> E   e0^',
+    'm0  i0  g0v Y   Y   W   Y   o0  a0  a   Q   c0  E   E   E   E   E   E   e0',
+    'm0  i0  i0  i0> Y   Y   Y   o0  a0  a   Q   c0  E   r0  r0  r0  k0  k0> e0',
+    'm0v p0  p0  p0  p0  k   o0< o0  a0  a   Q   c0  E   r0  s0  r0  k0  e0  e0',
+    't0  p0v q0< q0  p0  k   c   c   c   a   Q   c0  E   r0v s0  s0  k0  k0  s0^',
+    't0  t0  t0  t0  t0> k   c   f   c   av  c0  c0  E   b   b>  s0  s0  s0  s0',
+    'j   j   j   j   j   k   cv  f   c   E   E   E   E   b   d   d   d   d>  e^',
+    'o   o   o   i   j   k   f<  f   c   c   g   g>  h^  b   d   e   e   e   e',
+    'o   i<  i   i   jv  k   k   k>  g   g   g   l^  h   b   d   e   l   l   l',
+    'o   o   o   o   o   o   v   m<  m   m   m   l   h   h   h   e   l   y   y',
+    'n   n   n   n   n>  ov  v   t   t   t   t   l   l   l   l   l   l   p^  y',
+    'B   B   B   B   B   B   v   x   x   s   t   u   q   q   q   q>  r^  p   y',
+    'B   F   F   F   F   B   v   x   s<  s   tv  u   q   u   u   u>  r   p   y',
+    'B   F   z   z   F   B   vv  x   x   x   x   u   u   u   r   r   r   p   y',
+    'B   F   D   z   F   B   w   w   w   w>  x   x>  p   p   p   p   p   p   yv',
+    'B   F   D   z   F   B   p   p   p   p   p   p   p   J   L   L   L   L   L',
+    'B   B   D   zv  F   B   B   B   B   B   B   P   P   J   L   T   T   T   L',
+    'j0  Bv  Dv  F<  F   j0  j0  j0  j0  H<  H   P   J<  J   L   T   R   T   Lv',
+    'j0  j0  j0  j0  j0  j0  N<  N   j0  j0  H   Pv  Z   Z   R<  R   R   Tv  d0',
+    'V   V   V   V   h0  h0  h0  h0  h0  j0  H   l0  Z   n0  n0  n0  b0  b0  d0',
+    'Vv  X<  X   V   V   f0  f0  f0  h0  j0  H   l0  Zv  n0  b0< b0  b0  d0< d0',
+    'f0< f0  f0  f0  f0  f0  h0< h0  h0  j0v H   l0  l0> n0  n0  n0  n0  n0  n0>',
+  ],
+  { revision: 1, tier: 'hard', locks: { S: 'j', T: 'c', o: 'v', z: 'o0' } },
+);

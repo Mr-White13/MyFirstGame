@@ -10,8 +10,11 @@ import { getLevel, LEVEL_COUNT, LEVELS } from './index';
 import { arrowLabel, levelFromMap, levelToMap } from './levelMap';
 
 /*
- * Chapters 1–5 (levels 1–100) of the 300-level campaign; chapters 6–10 are
- * checked in moreLevels.test.ts and chapters 11–15 in finalLevels.test.ts. Levels 1–3 are the tutorial;
+ * Chapters 1–5 (levels 1–100) of the 400-level campaign; chapters 6–10 are
+ * checked in moreLevels.test.ts, chapters 11–15 in finalLevels.test.ts and
+ * chapter 16 (Core Arrow levels) in coreLevels.test.ts and chapter 17 (walls and
+ * mirrors) in mirrorLevels.test.ts, chapter 18 (locks and keys) in lockLevels.test.ts, chapter 19 (bombs and armour)
+ * in bombLevels.test.ts and chapter 20 (mixed) in mixedLevels.test.ts. Levels 1–3 are the tutorial;
  * 4–100 follow one rhythm: two or three normal levels, then a hard one, with
  * a very hard one closing every chapter (and more often in chapters 3–5).
  * Ten very hard levels are the extreme ones (THE IMPOSSIBLE GRID and nine
@@ -31,11 +34,11 @@ const depth = (id: number) => reports[id - 1].exact.depth;
 const chapterLevels = (chapter: number) => LEVELS.slice((chapter - 1) * CHAPTER_SIZE, chapter * CHAPTER_SIZE);
 
 describe('level registry', () => {
-  it('has 300 levels with ids 1..300 in order, in fifteen named chapters of 20', () => {
-    expect(LEVEL_COUNT).toBe(300);
-    expect(LEVELS.map((l) => l.id)).toEqual(Array.from({ length: 300 }, (_, i) => i + 1));
+  it('has 400 levels with ids 1..400 in order, in twenty named chapters of 20', () => {
+    expect(LEVEL_COUNT).toBe(400);
+    expect(LEVELS.map((l) => l.id)).toEqual(Array.from({ length: 400 }, (_, i) => i + 1));
     expect(CHAPTER_SIZE).toBe(20);
-    expect(CHAPTER_NAMES).toHaveLength(15);
+    expect(CHAPTER_NAMES).toHaveLength(20);
     expect(CHAPTER_NAMES[0]).toBe("It's Just the Beginning");
   });
 
@@ -45,8 +48,9 @@ describe('level registry', () => {
     expect(getLevel(100)).toBe(LEVELS[99]);
     expect(getLevel(200)).toBe(LEVELS[199]);
     expect(getLevel(300)).toBe(LEVELS[299]);
+    expect(getLevel(400)).toBe(LEVELS[399]);
     expect(getLevel(0)).toBeUndefined();
-    expect(getLevel(301)).toBeUndefined();
+    expect(getLevel(401)).toBeUndefined();
   });
 
   it('names only the ten extreme levels of chapters 1–5', () => {
@@ -173,8 +177,8 @@ describe('campaign rhythm', () => {
 
   it('marks rebuilt layouts with a new revision', () => {
     // 1 unchanged; 2–3 as rebalanced in Step 12; 4–30 redesigned in Steps 13 and 14 and again in the
-    // 100-level rebuild; 31–40 rebuilt once (they were the experimental levels); 41–300 are new.
-    expect(LEVELS.map((l) => l.revision ?? 1)).toEqual([1, 3, 3, ...Array(7).fill(6), ...Array(20).fill(4), ...Array(10).fill(2), ...Array(260).fill(1)]);
+    // 100-level rebuild; 31–40 rebuilt once (they were the experimental levels); 41–400 are new.
+    expect(LEVELS.map((l) => l.revision ?? 1)).toEqual([1, 3, 3, ...Array(7).fill(6), ...Array(20).fill(4), ...Array(10).fill(2), ...Array(360).fill(1)]);
   });
 
   it('does not simply add arrows every level', () => {

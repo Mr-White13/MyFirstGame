@@ -91,6 +91,11 @@ describe('tap selection with thin arrows', () => {
     expect(chooseArrow('B', [{ id: 'A', distance: 2 }, { id: 'B', distance: 9 }], options)).toBe('A');
   });
 
+  it('selects nothing on a wall or mirror cell, even right next to an arrow line', () => {
+    expect(chooseArrow(undefined, [{ id: 'A', distance: 2 }], options, true)).toBeUndefined();
+    expect(chooseArrow(undefined, [{ id: 'A', distance: 2 }], options)).toBe('A');
+  });
+
   it('never guesses on a tap right between two arrows, even inside an occupied cell', () => {
     expect(chooseArrow('B', hits(50, 20), options)).toBeUndefined();
     expect(chooseArrow('A', hits(50, 19), options)).toBeUndefined();

@@ -836,6 +836,7 @@
    "focus": "btn-confirm-cancel",
    "confirm-title": "<h2 class=\"card__title card__title--warning\" id=\"confirm-title\">Leave level?</>",
    "confirm-text": "<p class=\"card__detail\" id=\"confirm-text\">Your moves on this attempt will be lost. Saved progress is kept.</>",
+   "confirm-items": "<ul class=\"card__items\" hidden id=\"confirm-items\"></>",
    "btn-confirm-cancel": "<button class=\"btn btn--ghost btn--small\" id=\"btn-confirm-cancel\" type=\"button\">Keep playing</>",
    "btn-confirm-ok": "<button class=\"btn btn--warning btn--small\" id=\"btn-confirm-ok\" type=\"button\">Leave</>"
   },
@@ -844,6 +845,7 @@
    "focus": "btn-confirm-cancel",
    "confirm-title": "<h2 class=\"card__title card__title--warning\" id=\"confirm-title\">Restart level?</>",
    "confirm-text": "<p class=\"card__detail\" id=\"confirm-text\">This attempt starts over with full lives. Saved progress is kept.</>",
+   "confirm-items": "<ul class=\"card__items\" hidden id=\"confirm-items\"></>",
    "btn-confirm-cancel": "<button class=\"btn btn--ghost btn--small\" id=\"btn-confirm-cancel\" type=\"button\">Keep playing</>",
    "btn-confirm-ok": "<button class=\"btn btn--warning btn--small\" id=\"btn-confirm-ok\" type=\"button\">Restart</>"
   },
@@ -852,6 +854,7 @@
    "focus": "btn-confirm-cancel",
    "confirm-title": "<h2 class=\"card__title card__title--warning\" id=\"confirm-title\">Reset settings?</>",
    "confirm-text": "<p class=\"card__detail\" id=\"confirm-text\">Theme, sound, haptics, motion and gameplay options go back to their defaults. Your levels, stars, times, statistics and profile are kept.</>",
+   "confirm-items": "<ul class=\"card__items\" hidden id=\"confirm-items\"></>",
    "btn-confirm-cancel": "<button class=\"btn btn--ghost btn--small\" id=\"btn-confirm-cancel\" type=\"button\">Cancel</>",
    "btn-confirm-ok": "<button class=\"btn btn--warning btn--small\" id=\"btn-confirm-ok\" type=\"button\">Reset</>"
   }

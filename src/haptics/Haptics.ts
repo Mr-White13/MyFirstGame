@@ -1,7 +1,7 @@
 import { Throttle } from '../audio/mix';
 import type { HapticStrength } from '../settings/Settings';
 
-export type HapticId = 'release' | 'blocked' | 'lifeLost' | 'chain' | 'complete' | 'reward' | 'promoted';
+export type HapticId = 'release' | 'blocked' | 'lifeLost' | 'chain' | 'complete' | 'reward' | 'promoted' | 'crackTick' | 'iceBreak';
 
 /**
  * One haptic effect: segments of `timings` ms, each at `amplitudes` (0 = pause,
@@ -28,6 +28,8 @@ export const HAPTIC_EFFECTS: Readonly<Record<HapticId, HapticEffect>> = {
   complete: { timings: [40, 70, 40, 70, 90], amplitudes: [190, 0, 190, 0, 255] }, // short celebration
   reward: { timings: [35, 50, 60], amplitudes: [180, 0, 255] }, // reward claimed, achievement unlocked
   promoted: { timings: [50, 60, 50, 60, 120], amplitudes: [200, 0, 220, 0, 255] }, // league promotion
+  crackTick: { timings: [30], amplitudes: [110] }, // one step of holding an armoured arrow (four per hold)
+  iceBreak: { timings: [35, 40, 70], amplitudes: [180, 0, 255] }, // the ice armour shatters at the end of the hold
 };
 
 /** The Settings "Test vibration" effect: long and strong enough to be unmistakable. */
@@ -42,6 +44,8 @@ const HAPTIC_GAP_MS: Readonly<Record<HapticId, number>> = {
   complete: 1000,
   reward: 800,
   promoted: 1500,
+  crackTick: 60,
+  iceBreak: 300,
 };
 
 /** Soft vibration: this share of each pulse's strength (native) and length (both backends; the web has no strength). */

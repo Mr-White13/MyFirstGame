@@ -299,9 +299,109 @@ import level297 from './level297';
 import level298 from './level298';
 import level299 from './level299';
 import level300 from './level300';
+import level301 from './level301';
+import level302 from './level302';
+import level303 from './level303';
+import level304 from './level304';
+import level305 from './level305';
+import level306 from './level306';
+import level307 from './level307';
+import level308 from './level308';
+import level309 from './level309';
+import level310 from './level310';
+import level311 from './level311';
+import level312 from './level312';
+import level313 from './level313';
+import level314 from './level314';
+import level315 from './level315';
+import level316 from './level316';
+import level317 from './level317';
+import level318 from './level318';
+import level319 from './level319';
+import level320 from './level320';
+import level321 from './level321';
+import level322 from './level322';
+import level323 from './level323';
+import level324 from './level324';
+import level325 from './level325';
+import level326 from './level326';
+import level327 from './level327';
+import level328 from './level328';
+import level329 from './level329';
+import level330 from './level330';
+import level331 from './level331';
+import level332 from './level332';
+import level333 from './level333';
+import level334 from './level334';
+import level335 from './level335';
+import level336 from './level336';
+import level337 from './level337';
+import level338 from './level338';
+import level339 from './level339';
+import level340 from './level340';
+import level341 from './level341';
+import level342 from './level342';
+import level343 from './level343';
+import level344 from './level344';
+import level345 from './level345';
+import level346 from './level346';
+import level347 from './level347';
+import level348 from './level348';
+import level349 from './level349';
+import level350 from './level350';
+import level351 from './level351';
+import level352 from './level352';
+import level353 from './level353';
+import level354 from './level354';
+import level355 from './level355';
+import level356 from './level356';
+import level357 from './level357';
+import level358 from './level358';
+import level359 from './level359';
+import level360 from './level360';
+import level361 from './level361';
+import level362 from './level362';
+import level363 from './level363';
+import level364 from './level364';
+import level365 from './level365';
+import level366 from './level366';
+import level367 from './level367';
+import level368 from './level368';
+import level369 from './level369';
+import level370 from './level370';
+import level371 from './level371';
+import level372 from './level372';
+import level373 from './level373';
+import level374 from './level374';
+import level375 from './level375';
+import level376 from './level376';
+import level377 from './level377';
+import level378 from './level378';
+import level379 from './level379';
+import level380 from './level380';
+import level381 from './level381';
+import level382 from './level382';
+import level383 from './level383';
+import level384 from './level384';
+import level385 from './level385';
+import level386 from './level386';
+import level387 from './level387';
+import level388 from './level388';
+import level389 from './level389';
+import level390 from './level390';
+import level391 from './level391';
+import level392 from './level392';
+import level393 from './level393';
+import level394 from './level394';
+import level395 from './level395';
+import level396 from './level396';
+import level397 from './level397';
+import level398 from './level398';
+import level399 from './level399';
+import level400 from './level400';
 
 /**
- * Every playable level, in play order: 300 levels in fifteen chapters of 20
+ * Every playable level, in play order: 400 levels in twenty chapters of 20
  * (names in progress/chapters.ts). Levels 1–3 are hand-designed; 4–100 were
  * generated offline from tools/level-plan.json and reviewed, in one rhythm:
  * two or three normal levels, then a hard one (LevelData.tier), with a very
@@ -317,6 +417,16 @@ import level300 from './level300';
  * through the solve, hard mazes at 4, 13 and 19, big maze specials at 7 and
  * 16, fat-shaped finales at 10 and 20 ending on THE FINAL GRID, and ten
  * one-life levels at positions 5 and 15.
+ * Levels 301–400 (chapters 16–20, World 4) bring new mechanics, each
+ * introduced by a small hand-designed tutorial and two easy levels, then
+ * interleaved with the ones before it: the Core Arrow at 301
+ * (ArrowData.core: clearing it clears the board), walls and mirrors at 311
+ * (LevelData.fixtures: mirrors turn a flying arrow by 90°), locks and keys at
+ * 326 (ArrowData.lockedBy), bombs and armour at 341 (ArrowData.bomb,
+ * armored); levels mixing several mechanics follow once all are known. The
+ * rest are generated full boards (plan `core`, `mirrors`, `walls`,
+ * `locks`, `bombs`, `armor`) in the usual rhythm, with named bosses at 10
+ * and 20 of every chapter, ending on THE FINALE.
  * Level ids must be 1..n matching their position here (checked by the
  * tests). To add a level, create `levelNN.ts` with `levelFromMap(NN, [...])`
  * and append it to this list.
@@ -622,6 +732,106 @@ export const LEVELS: readonly LevelData[] = [
   level298,
   level299,
   level300,
+  level301,
+  level302,
+  level303,
+  level304,
+  level305,
+  level306,
+  level307,
+  level308,
+  level309,
+  level310,
+  level311,
+  level312,
+  level313,
+  level314,
+  level315,
+  level316,
+  level317,
+  level318,
+  level319,
+  level320,
+  level321,
+  level322,
+  level323,
+  level324,
+  level325,
+  level326,
+  level327,
+  level328,
+  level329,
+  level330,
+  level331,
+  level332,
+  level333,
+  level334,
+  level335,
+  level336,
+  level337,
+  level338,
+  level339,
+  level340,
+  level341,
+  level342,
+  level343,
+  level344,
+  level345,
+  level346,
+  level347,
+  level348,
+  level349,
+  level350,
+  level351,
+  level352,
+  level353,
+  level354,
+  level355,
+  level356,
+  level357,
+  level358,
+  level359,
+  level360,
+  level361,
+  level362,
+  level363,
+  level364,
+  level365,
+  level366,
+  level367,
+  level368,
+  level369,
+  level370,
+  level371,
+  level372,
+  level373,
+  level374,
+  level375,
+  level376,
+  level377,
+  level378,
+  level379,
+  level380,
+  level381,
+  level382,
+  level383,
+  level384,
+  level385,
+  level386,
+  level387,
+  level388,
+  level389,
+  level390,
+  level391,
+  level392,
+  level393,
+  level394,
+  level395,
+  level396,
+  level397,
+  level398,
+  level399,
+  level400,
 ];
 
 export const LEVEL_COUNT = LEVELS.length;

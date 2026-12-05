@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest';
+import { playSolution } from '../testing/play';
 import { LEVELS } from '../levels';
 import { levelFromMap } from '../levels/levelMap';
 import { GameState } from './GameState';
 import { Grid } from './Grid';
 import { checkExitPath } from './PathChecker';
-import { findSolution } from './solver';
 import { STARTING_LIVES, type GameSnapshot, type LevelData, type MoveResult } from './types';
 
 // a is blocked by b; b is free.
@@ -57,9 +57,9 @@ describe('lives and mistakes', () => {
     expect([undefined, 1]).toContain(level.lives);
   });
 
-  it('exactly fifteen levels are one-life levels, all after Level 100 and on normal boards', () => {
+  it('exactly twenty-five levels are one-life levels, all after Level 100 and on normal boards', () => {
     const oneLife = LEVELS.filter((l) => l.lives === 1);
-    expect(oneLife.map((l) => l.id)).toEqual([105, 125, 145, 165, 185, 205, 215, 225, 235, 245, 255, 265, 275, 285, 295]);
+    expect(oneLife.map((l) => l.id)).toEqual([105, 125, 145, 165, 185, 205, 215, 225, 235, 245, 255, 265, 275, 285, 295, 305, 315, 325, 335, 345, 355, 365, 375, 385, 395]);
     expect(oneLife.every((l) => l.tier === undefined && l.name === undefined)).toBe(true);
   });
 
@@ -273,6 +273,8 @@ describe('restart and level changes', () => {
       directClears: 0,
       autoClears: 0,
       bonusClears: 0,
+      coreClears: 0,
+      blastClears: 0,
       streak: 0,
       streakAt: null,
       bonusCooldown: 0,
@@ -310,10 +312,12 @@ describe('restart and level changes', () => {
 describe('all levels', () => {
   it.each(LEVELS.map((l) => [l.id, l] as const))('level %i can be won flawlessly for 3 stars', (_id, level) => {
     const state = new GameState(level);
-    // Cascades may clear some arrows of the solution order before their turn: skip those.
-    for (const id of findSolution(level)!) if (state.getArrows().some((a) => a.id === id)) expect(state.tryMove(id).kind).toBe('cleared');
+    // Cascades, bombs and the core may clear arrows of the solution order before their turn; armour takes two taps.
+    playSolution(state, level);
     const s = state.snapshot();
-    expect(s).toMatchObject({ won: true, stars: 3, autoClears: 0 });
-    expect(s.moves + s.bonusClears).toBe(level.arrows.length);
+    expect(s).toMatchObject({ won: true, stars: 3, mistakes: 0 });
+    // No mistake makes an arrow red, so nothing is released by the chain rule.
+    expect(s.autoClears).toBe(0);
+    expect(s.moves + s.bonusClears + s.coreClears + s.blastClears).toBe(level.arrows.length);
   });
 });

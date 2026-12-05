@@ -65,8 +65,8 @@
      "outcome": "promoted"
     }
    },
-   "pool": 6,
-   "results": "c:awarded e:awarded g:awarded u:awarded done:true i:awarded l:awarded q:awarded p:awarded done:true a:awarded l:awarded p:awarded D:awarded done:true",
+   "pool": 7,
+   "results": "g:awarded j:awarded s:awarded C:awarded done:true l:awarded h:awarded S:awarded O:awarded done:true J:awarded O:awarded W:awarded G:awarded done:true",
    "lastHistory": {
     "date": "2026-10-19",
     "days": 1,
@@ -87,18 +87,18 @@
      "date": "2026-10-20",
      "startTier": 2,
      "collected": [
-      "2026-10-20:1:L13/c",
-      "2026-10-20:1:L13/e",
-      "2026-10-20:1:L13/g",
-      "2026-10-20:1:L13/u",
-      "2026-10-20:2:L16/i",
-      "2026-10-20:2:L16/l",
-      "2026-10-20:2:L16/q",
-      "2026-10-20:2:L16/p",
-      "2026-10-20:3:L31/a",
-      "2026-10-20:3:L31/l",
-      "2026-10-20:3:L31/p",
-      "2026-10-20:3:L31/D"
+      "2026-10-20:1:L93/g",
+      "2026-10-20:1:L93/j",
+      "2026-10-20:1:L93/s",
+      "2026-10-20:1:L93/C",
+      "2026-10-20:2:L278/l",
+      "2026-10-20:2:L278/h",
+      "2026-10-20:2:L278/S",
+      "2026-10-20:2:L278/O",
+      "2026-10-20:3:L318/J",
+      "2026-10-20:3:L318/O",
+      "2026-10-20:3:L318/W",
+      "2026-10-20:3:L318/G"
      ],
      "completed": [
       1,
@@ -106,7 +106,7 @@
       3
      ],
      "sweepRewarded": true,
-     "pool": 6
+     "pool": 7
     },
     "lifetime": {
      "points": 24,
@@ -137,8 +137,8 @@
      "outcome": "promoted"
     }
    },
-   "pool": 6,
-   "results": "a:awarded c:awarded k:awarded h:awarded done:true f:awarded n:awarded p:awarded h:awarded done:true",
+   "pool": 7,
+   "results": "g:awarded f:awarded M:awarded K:awarded done:true n:awarded v:awarded K:awarded I:awarded done:true",
    "lastHistory": {
     "date": "2026-10-20",
     "days": 1,
@@ -159,21 +159,21 @@
      "date": "2026-10-21",
      "startTier": 3,
      "collected": [
-      "2026-10-21:1:L12/a",
-      "2026-10-21:1:L12/c",
-      "2026-10-21:1:L12/k",
-      "2026-10-21:1:L12/h",
-      "2026-10-21:2:L14/f",
-      "2026-10-21:2:L14/n",
-      "2026-10-21:2:L14/p",
-      "2026-10-21:2:L14/h"
+      "2026-10-21:1:L76/g",
+      "2026-10-21:1:L76/f",
+      "2026-10-21:1:L76/M",
+      "2026-10-21:1:L76/K",
+      "2026-10-21:2:L157/n",
+      "2026-10-21:2:L157/v",
+      "2026-10-21:2:L157/K",
+      "2026-10-21:2:L157/I"
      ],
      "completed": [
       1,
       2
      ],
      "sweepRewarded": false,
-     "pool": 6
+     "pool": 7
     },
     "lifetime": {
      "points": 32,
@@ -205,8 +205,8 @@
      "outcome": "retained"
     }
    },
-   "pool": 6,
-   "results": "c:awarded d:awarded k:awarded",
+   "pool": 7,
+   "results": "c:awarded y0:awarded",
    "lastHistory": {
     "date": "2026-10-21",
     "days": 1,
@@ -227,16 +227,15 @@
      "date": "2026-10-22",
      "startTier": 3,
      "collected": [
-      "2026-10-22:1:L12/c",
-      "2026-10-22:1:L12/d",
-      "2026-10-22:1:L12/k"
+      "2026-10-22:1:L83/c",
+      "2026-10-22:1:L83/y0"
      ],
      "completed": [],
      "sweepRewarded": false,
-     "pool": 6
+     "pool": 7
     },
     "lifetime": {
-     "points": 35,
+     "points": 34,
      "promotions": 2,
      "relegations": 0,
      "challengesCompleted": 8
@@ -261,16 +260,16 @@
     "relegations": 1,
     "lastPlayed": {
      "date": "2026-10-22",
-     "points": 3,
+     "points": 2,
      "outcome": "relegated"
     }
    },
-   "pool": 6,
-   "results": "a:awarded g:awarded m:awarded",
+   "pool": 7,
+   "results": "e:awarded",
    "lastHistory": {
     "date": "2026-10-22",
     "days": 1,
-    "points": 3,
+    "points": 2,
     "challenges": 0,
     "startTier": 3,
     "endTier": 2,
@@ -287,16 +286,14 @@
      "date": "2026-10-23",
      "startTier": 2,
      "collected": [
-      "2026-10-23:1:L8/a",
-      "2026-10-23:1:L8/g",
-      "2026-10-23:1:L8/m"
+      "2026-10-23:1:L58/e"
      ],
      "completed": [],
      "sweepRewarded": false,
-     "pool": 6
+     "pool": 7
     },
     "lifetime": {
-     "points": 38,
+     "points": 35,
      "promotions": 2,
      "relegations": 1,
      "challengesCompleted": 8
@@ -315,50 +312,50 @@
    "status": "settled",
    "notice": {
     "fromTier": 2,
-    "toTier": 2,
+    "toTier": 1,
     "daysSettled": 1,
     "promotions": 0,
-    "relegations": 0,
+    "relegations": 1,
     "lastPlayed": {
      "date": "2026-10-23",
-     "points": 3,
-     "outcome": "retained"
+     "points": 1,
+     "outcome": "relegated"
     }
    },
-   "pool": 6,
-   "results": "m:awarded d:awarded f:awarded n:awarded done:true g:awarded j:awarded c:awarded n:awarded done:true E:awarded w:awarded o:awarded A:awarded done:true",
+   "pool": 7,
+   "results": "u:awarded f:awarded r:awarded s:awarded done:true A:awarded x:awarded m:awarded z:awarded done:true u:awarded o:awarded B:awarded t:awarded done:true",
    "lastHistory": {
     "date": "2026-10-23",
     "days": 1,
-    "points": 3,
+    "points": 1,
     "challenges": 0,
     "startTier": 2,
-    "endTier": 2,
-    "outcome": "retained"
+    "endTier": 1,
+    "outcome": "relegated"
    },
    "historyLength": 5,
    "saved": {
     "version": 1,
-    "tier": 2,
+    "tier": 1,
     "highestTier": 3,
     "inactiveStreak": 0,
     "lastDay": "2026-10-24",
     "current": {
      "date": "2026-10-24",
-     "startTier": 2,
+     "startTier": 1,
      "collected": [
-      "2026-10-24:1:L8/m",
-      "2026-10-24:1:L8/d",
-      "2026-10-24:1:L8/f",
-      "2026-10-24:1:L8/n",
-      "2026-10-24:2:L22/g",
-      "2026-10-24:2:L22/j",
-      "2026-10-24:2:L22/c",
-      "2026-10-24:2:L22/n",
-      "2026-10-24:3:L31/E",
-      "2026-10-24:3:L31/w",
-      "2026-10-24:3:L31/o",
-      "2026-10-24:3:L31/A"
+      "2026-10-24:1:L35/u",
+      "2026-10-24:1:L35/f",
+      "2026-10-24:1:L35/r",
+      "2026-10-24:1:L35/s",
+      "2026-10-24:2:L109/A",
+      "2026-10-24:2:L109/x",
+      "2026-10-24:2:L109/m",
+      "2026-10-24:2:L109/z",
+      "2026-10-24:3:L334/u",
+      "2026-10-24:3:L334/o",
+      "2026-10-24:3:L334/B",
+      "2026-10-24:3:L334/t"
      ],
      "completed": [
       1,
@@ -366,12 +363,12 @@
       3
      ],
      "sweepRewarded": true,
-     "pool": 6
+     "pool": 7
     },
     "lifetime": {
-     "points": 50,
+     "points": 47,
      "promotions": 2,
-     "relegations": 1,
+     "relegations": 2,
      "challengesCompleted": 11
     },
     "milestones": [
@@ -387,8 +384,8 @@
    "day": "2026-10-25",
    "status": "settled",
    "notice": {
-    "fromTier": 2,
-    "toTier": 3,
+    "fromTier": 1,
+    "toTier": 2,
     "daysSettled": 1,
     "promotions": 1,
     "relegations": 0,
@@ -398,43 +395,43 @@
      "outcome": "promoted"
     }
    },
-   "pool": 6,
-   "results": "a:awarded k:awarded m:awarded p:awarded done:true",
+   "pool": 7,
+   "results": "E:awarded b:awarded j:awarded l:awarded done:true",
    "lastHistory": {
     "date": "2026-10-24",
     "days": 1,
     "points": 12,
     "challenges": 3,
-    "startTier": 2,
-    "endTier": 3,
+    "startTier": 1,
+    "endTier": 2,
     "outcome": "promoted"
    },
    "historyLength": 6,
    "saved": {
     "version": 1,
-    "tier": 3,
+    "tier": 2,
     "highestTier": 3,
     "inactiveStreak": 0,
     "lastDay": "2026-10-25",
     "current": {
      "date": "2026-10-25",
-     "startTier": 3,
+     "startTier": 2,
      "collected": [
-      "2026-10-25:1:L12/a",
-      "2026-10-25:1:L12/k",
-      "2026-10-25:1:L12/m",
-      "2026-10-25:1:L12/p"
+      "2026-10-25:1:L64/E",
+      "2026-10-25:1:L64/b",
+      "2026-10-25:1:L64/j",
+      "2026-10-25:1:L64/l"
      ],
      "completed": [
       1
      ],
      "sweepRewarded": false,
-     "pool": 6
+     "pool": 7
     },
     "lifetime": {
-     "points": 54,
+     "points": 51,
      "promotions": 3,
-     "relegations": 1,
+     "relegations": 2,
      "challengesCompleted": 12
     },
     "milestones": [
@@ -450,8 +447,8 @@
    "day": "2026-10-26",
    "status": "settled",
    "notice": {
-    "fromTier": 3,
-    "toTier": 3,
+    "fromTier": 2,
+    "toTier": 2,
     "daysSettled": 1,
     "promotions": 0,
     "relegations": 0,
@@ -461,40 +458,40 @@
      "outcome": "retained"
     }
    },
-   "pool": 6,
-   "results": "g:awarded n:awarded j:awarded k:awarded done:true i:awarded f:awarded n:awarded o:awarded done:true s:awarded x:awarded w:awarded v:awarded done:true",
+   "pool": 7,
+   "results": "J:awarded b:awarded v:awarded z:awarded done:true B:awarded x:awarded u:awarded v:awarded done:true y:awarded B:awarded U:awarded M:awarded done:true",
    "lastHistory": {
     "date": "2026-10-25",
     "days": 1,
     "points": 4,
     "challenges": 1,
-    "startTier": 3,
-    "endTier": 3,
+    "startTier": 2,
+    "endTier": 2,
     "outcome": "retained"
    },
    "historyLength": 7,
    "saved": {
     "version": 1,
-    "tier": 3,
+    "tier": 2,
     "highestTier": 3,
     "inactiveStreak": 0,
     "lastDay": "2026-10-26",
     "current": {
      "date": "2026-10-26",
-     "startTier": 3,
+     "startTier": 2,
      "collected": [
-      "2026-10-26:1:L9/g",
-      "2026-10-26:1:L9/n",
-      "2026-10-26:1:L9/j",
-      "2026-10-26:1:L9/k",
-      "2026-10-26:2:L12/i",
-      "2026-10-26:2:L12/f",
-      "2026-10-26:2:L12/n",
-      "2026-10-26:2:L12/o",
-      "2026-10-26:3:L25/s",
-      "2026-10-26:3:L25/x",
-      "2026-10-26:3:L25/w",
-      "2026-10-26:3:L25/v"
+      "2026-10-26:1:L64/J",
+      "2026-10-26:1:L64/b",
+      "2026-10-26:1:L64/v",
+      "2026-10-26:1:L64/z",
+      "2026-10-26:2:L283/B",
+      "2026-10-26:2:L283/x",
+      "2026-10-26:2:L283/u",
+      "2026-10-26:2:L283/v",
+      "2026-10-26:3:L353/y",
+      "2026-10-26:3:L353/B",
+      "2026-10-26:3:L353/U",
+      "2026-10-26:3:L353/M"
      ],
      "completed": [
       1,
@@ -502,12 +499,12 @@
       3
      ],
      "sweepRewarded": true,
-     "pool": 6
+     "pool": 7
     },
     "lifetime": {
-     "points": 66,
+     "points": 63,
      "promotions": 3,
-     "relegations": 1,
+     "relegations": 2,
      "challengesCompleted": 15
     },
     "milestones": [
@@ -523,8 +520,8 @@
    "day": "2026-10-27",
    "status": "settled",
    "notice": {
-    "fromTier": 3,
-    "toTier": 4,
+    "fromTier": 2,
+    "toTier": 3,
     "daysSettled": 1,
     "promotions": 1,
     "relegations": 0,
@@ -534,40 +531,40 @@
      "outcome": "promoted"
     }
    },
-   "pool": 6,
-   "results": "i:awarded p:awarded q:awarded s:awarded done:true f:awarded o:awarded g:awarded l:awarded done:true f:awarded w:awarded g:awarded i:awarded done:true",
+   "pool": 7,
+   "results": "M:awarded L:awarded y:awarded e:awarded done:true D:awarded u:awarded l:awarded g:awarded done:true P:awarded p:awarded i:awarded b:awarded done:true",
    "lastHistory": {
     "date": "2026-10-26",
     "days": 1,
     "points": 12,
     "challenges": 3,
-    "startTier": 3,
-    "endTier": 4,
+    "startTier": 2,
+    "endTier": 3,
     "outcome": "promoted"
    },
    "historyLength": 8,
    "saved": {
     "version": 1,
-    "tier": 4,
-    "highestTier": 4,
+    "tier": 3,
+    "highestTier": 3,
     "inactiveStreak": 0,
     "lastDay": "2026-10-27",
     "current": {
      "date": "2026-10-27",
-     "startTier": 4,
+     "startTier": 3,
      "collected": [
-      "2026-10-27:1:L10/i",
-      "2026-10-27:1:L10/p",
-      "2026-10-27:1:L10/q",
-      "2026-10-27:1:L10/s",
-      "2026-10-27:2:L11/f",
-      "2026-10-27:2:L11/o",
-      "2026-10-27:2:L11/g",
-      "2026-10-27:2:L11/l",
-      "2026-10-27:3:L18/f",
-      "2026-10-27:3:L18/w",
-      "2026-10-27:3:L18/g",
-      "2026-10-27:3:L18/i"
+      "2026-10-27:1:L78/M",
+      "2026-10-27:1:L78/L",
+      "2026-10-27:1:L78/y",
+      "2026-10-27:1:L78/e",
+      "2026-10-27:2:L178/D",
+      "2026-10-27:2:L178/u",
+      "2026-10-27:2:L178/l",
+      "2026-10-27:2:L178/g",
+      "2026-10-27:3:L374/P",
+      "2026-10-27:3:L374/p",
+      "2026-10-27:3:L374/i",
+      "2026-10-27:3:L374/b"
      ],
      "completed": [
       1,
@@ -575,13 +572,86 @@
       3
      ],
      "sweepRewarded": true,
-     "pool": 6
+     "pool": 7
     },
     "lifetime": {
-     "points": 78,
+     "points": 75,
      "promotions": 4,
-     "relegations": 1,
+     "relegations": 2,
      "challengesCompleted": 18
+    },
+    "milestones": [
+     "league:first-promotion",
+     "league:highest:gold",
+     "league:highest:platinum"
+    ],
+    "outbox": [],
+    "notice": null
+   }
+  },
+  {
+   "day": "2026-10-28",
+   "status": "settled",
+   "notice": {
+    "fromTier": 3,
+    "toTier": 4,
+    "daysSettled": 1,
+    "promotions": 1,
+    "relegations": 0,
+    "lastPlayed": {
+     "date": "2026-10-27",
+     "points": 12,
+     "outcome": "promoted"
+    }
+   },
+   "pool": 7,
+   "results": "F:awarded u:awarded h:awarded t:awarded done:true H:awarded J:awarded b:awarded o:awarded done:true D:awarded x:awarded k:awarded n:awarded done:true",
+   "lastHistory": {
+    "date": "2026-10-27",
+    "days": 1,
+    "points": 12,
+    "challenges": 3,
+    "startTier": 3,
+    "endTier": 4,
+    "outcome": "promoted"
+   },
+   "historyLength": 9,
+   "saved": {
+    "version": 1,
+    "tier": 4,
+    "highestTier": 4,
+    "inactiveStreak": 0,
+    "lastDay": "2026-10-28",
+    "current": {
+     "date": "2026-10-28",
+     "startTier": 4,
+     "collected": [
+      "2026-10-28:1:L91/F",
+      "2026-10-28:1:L91/u",
+      "2026-10-28:1:L91/h",
+      "2026-10-28:1:L91/t",
+      "2026-10-28:2:L122/H",
+      "2026-10-28:2:L122/J",
+      "2026-10-28:2:L122/b",
+      "2026-10-28:2:L122/o",
+      "2026-10-28:3:L337/D",
+      "2026-10-28:3:L337/x",
+      "2026-10-28:3:L337/k",
+      "2026-10-28:3:L337/n"
+     ],
+     "completed": [
+      1,
+      2,
+      3
+     ],
+     "sweepRewarded": true,
+     "pool": 7
+    },
+    "lifetime": {
+     "points": 87,
+     "promotions": 5,
+     "relegations": 2,
+     "challengesCompleted": 21
     },
     "milestones": [
      "league:first-promotion",
@@ -594,7 +664,7 @@
    }
   },
   {
-   "day": "2026-10-28",
+   "day": "2026-10-29",
    "status": "settled",
    "notice": {
     "fromTier": 4,
@@ -603,96 +673,21 @@
     "promotions": 1,
     "relegations": 0,
     "lastPlayed": {
-     "date": "2026-10-27",
+     "date": "2026-10-28",
      "points": 12,
      "outcome": "promoted"
     }
    },
-   "pool": 6,
-   "results": "b:awarded d:awarded e:awarded k:awarded done:true i:awarded k:awarded m:awarded d:awarded done:true g:awarded l:awarded o:awarded q:awarded done:true",
+   "pool": 7,
+   "results": "b:awarded d:awarded r:awarded",
    "lastHistory": {
-    "date": "2026-10-27",
+    "date": "2026-10-28",
     "days": 1,
     "points": 12,
     "challenges": 3,
     "startTier": 4,
     "endTier": 5,
     "outcome": "promoted"
-   },
-   "historyLength": 9,
-   "saved": {
-    "version": 1,
-    "tier": 5,
-    "highestTier": 5,
-    "inactiveStreak": 0,
-    "lastDay": "2026-10-28",
-    "current": {
-     "date": "2026-10-28",
-     "startTier": 5,
-     "collected": [
-      "2026-10-28:1:L9/b",
-      "2026-10-28:1:L9/d",
-      "2026-10-28:1:L9/e",
-      "2026-10-28:1:L9/k",
-      "2026-10-28:2:L14/i",
-      "2026-10-28:2:L14/k",
-      "2026-10-28:2:L14/m",
-      "2026-10-28:2:L14/d",
-      "2026-10-28:3:L16/g",
-      "2026-10-28:3:L16/l",
-      "2026-10-28:3:L16/o",
-      "2026-10-28:3:L16/q"
-     ],
-     "completed": [
-      1,
-      2,
-      3
-     ],
-     "sweepRewarded": true,
-     "pool": 6
-    },
-    "lifetime": {
-     "points": 90,
-     "promotions": 5,
-     "relegations": 1,
-     "challengesCompleted": 21
-    },
-    "milestones": [
-     "league:first-promotion",
-     "league:highest:gold",
-     "league:highest:platinum",
-     "league:highest:diamond",
-     "league:highest:neon-elite"
-    ],
-    "outbox": [],
-    "notice": null
-   }
-  },
-  {
-   "day": "2026-10-29",
-   "status": "settled",
-   "notice": {
-    "fromTier": 5,
-    "toTier": 5,
-    "daysSettled": 1,
-    "promotions": 0,
-    "relegations": 0,
-    "lastPlayed": {
-     "date": "2026-10-28",
-     "points": 12,
-     "outcome": "retained"
-    }
-   },
-   "pool": 6,
-   "results": "d:awarded g:awarded",
-   "lastHistory": {
-    "date": "2026-10-28",
-    "days": 1,
-    "points": 12,
-    "challenges": 3,
-    "startTier": 5,
-    "endTier": 5,
-    "outcome": "retained"
    },
    "historyLength": 10,
    "saved": {
@@ -705,17 +700,18 @@
      "date": "2026-10-29",
      "startTier": 5,
      "collected": [
-      "2026-10-29:1:L9/d",
-      "2026-10-29:1:L9/g"
+      "2026-10-29:1:L73/b",
+      "2026-10-29:1:L73/d",
+      "2026-10-29:1:L73/r"
      ],
      "completed": [],
      "sweepRewarded": false,
-     "pool": 6
+     "pool": 7
     },
     "lifetime": {
-     "points": 92,
-     "promotions": 5,
-     "relegations": 1,
+     "points": 90,
+     "promotions": 6,
+     "relegations": 2,
      "challengesCompleted": 21
     },
     "milestones": [
@@ -740,12 +736,12 @@
     "relegations": 3,
     "lastPlayed": {
      "date": "2026-10-29",
-     "points": 2,
+     "points": 3,
      "outcome": "relegated"
     }
    },
-   "pool": 6,
-   "results": "f:awarded k:awarded l:awarded h:awarded done:true q:awarded m:awarded o:awarded v:awarded done:true",
+   "pool": 7,
+   "results": "B:awarded q:awarded v:awarded h:awarded done:true b:awarded m:awarded U:awarded z:awarded done:true",
    "lastHistory": {
     "date": "2026-10-30",
     "days": 3,
@@ -766,26 +762,26 @@
      "date": "2026-11-02",
      "startTier": 2,
      "collected": [
-      "2026-11-02:1:L4/f",
-      "2026-11-02:1:L4/k",
-      "2026-11-02:1:L4/l",
-      "2026-11-02:1:L4/h",
-      "2026-11-02:2:L24/q",
-      "2026-11-02:2:L24/m",
-      "2026-11-02:2:L24/o",
-      "2026-11-02:2:L24/v"
+      "2026-11-02:1:L95/B",
+      "2026-11-02:1:L95/q",
+      "2026-11-02:1:L95/v",
+      "2026-11-02:1:L95/h",
+      "2026-11-02:2:L133/b",
+      "2026-11-02:2:L133/m",
+      "2026-11-02:2:L133/U",
+      "2026-11-02:2:L133/z"
      ],
      "completed": [
       1,
       2
      ],
      "sweepRewarded": false,
-     "pool": 6
+     "pool": 7
     },
     "lifetime": {
-     "points": 100,
-     "promotions": 5,
-     "relegations": 4,
+     "points": 98,
+     "promotions": 6,
+     "relegations": 5,
      "challengesCompleted": 23
     },
     "milestones": [
@@ -814,8 +810,8 @@
      "outcome": "retained"
     }
    },
-   "pool": 6,
-   "results": "b:awarded h:awarded d:awarded i:awarded done:true l:awarded n:awarded p:awarded s:awarded done:true k:awarded x:awarded e:awarded v:awarded done:true",
+   "pool": 7,
+   "results": "F:awarded z:awarded A:awarded C:awarded done:true K:awarded l:awarded m:awarded d:awarded done:true C:awarded O:awarded X:awarded e:awarded done:true",
    "lastHistory": {
     "date": "2026-11-02",
     "days": 1,
@@ -836,18 +832,18 @@
      "date": "2026-11-03",
      "startTier": 2,
      "collected": [
-      "2026-11-03:1:L4/b",
-      "2026-11-03:1:L4/h",
-      "2026-11-03:1:L4/d",
-      "2026-11-03:1:L4/i",
-      "2026-11-03:2:L10/l",
-      "2026-11-03:2:L10/n",
-      "2026-11-03:2:L10/p",
-      "2026-11-03:2:L10/s",
-      "2026-11-03:3:L26/k",
-      "2026-11-03:3:L26/x",
-      "2026-11-03:3:L26/e",
-      "2026-11-03:3:L26/v"
+      "2026-11-03:1:L41/F",
+      "2026-11-03:1:L41/z",
+      "2026-11-03:1:L41/A",
+      "2026-11-03:1:L41/C",
+      "2026-11-03:2:L127/K",
+      "2026-11-03:2:L127/l",
+      "2026-11-03:2:L127/m",
+      "2026-11-03:2:L127/d",
+      "2026-11-03:3:L376/C",
+      "2026-11-03:3:L376/O",
+      "2026-11-03:3:L376/X",
+      "2026-11-03:3:L376/e"
      ],
      "completed": [
       1,
@@ -855,12 +851,12 @@
       3
      ],
      "sweepRewarded": true,
-     "pool": 6
+     "pool": 7
     },
     "lifetime": {
-     "points": 112,
-     "promotions": 5,
-     "relegations": 4,
+     "points": 110,
+     "promotions": 6,
+     "relegations": 5,
      "challengesCompleted": 26
     },
     "milestones": [
@@ -889,8 +885,8 @@
      "outcome": "promoted"
     }
    },
-   "pool": 6,
-   "results": "h:awarded i:awarded b:awarded d:awarded done:true g:awarded i:awarded l:awarded j:awarded done:true j:awarded m:awarded k:awarded o:awarded done:true",
+   "pool": 7,
+   "results": "g:awarded l:awarded u:awarded z:awarded done:true f:awarded J:awarded H:awarded q:awarded done:true V:awarded S:awarded N:awarded K:awarded done:true",
    "lastHistory": {
     "date": "2026-11-03",
     "days": 1,
@@ -911,18 +907,18 @@
      "date": "2026-11-04",
      "startTier": 3,
      "collected": [
-      "2026-11-04:1:L7/h",
-      "2026-11-04:1:L7/i",
-      "2026-11-04:1:L7/b",
-      "2026-11-04:1:L7/d",
-      "2026-11-04:2:L12/g",
-      "2026-11-04:2:L12/i",
-      "2026-11-04:2:L12/l",
-      "2026-11-04:2:L12/j",
-      "2026-11-04:3:L29/j",
-      "2026-11-04:3:L29/m",
-      "2026-11-04:3:L29/k",
-      "2026-11-04:3:L29/o"
+      "2026-11-04:1:L61/g",
+      "2026-11-04:1:L61/l",
+      "2026-11-04:1:L61/u",
+      "2026-11-04:1:L61/z",
+      "2026-11-04:2:L221/f",
+      "2026-11-04:2:L221/J",
+      "2026-11-04:2:L221/H",
+      "2026-11-04:2:L221/q",
+      "2026-11-04:3:L365/V",
+      "2026-11-04:3:L365/S",
+      "2026-11-04:3:L365/N",
+      "2026-11-04:3:L365/K"
      ],
      "completed": [
       1,
@@ -930,12 +926,12 @@
       3
      ],
      "sweepRewarded": true,
-     "pool": 6
+     "pool": 7
     },
     "lifetime": {
-     "points": 124,
-     "promotions": 6,
-     "relegations": 4,
+     "points": 122,
+     "promotions": 7,
+     "relegations": 5,
      "challengesCompleted": 29
     },
     "milestones": [
@@ -964,8 +960,8 @@
      "outcome": "promoted"
     }
    },
-   "pool": 6,
-   "results": "m:awarded e:awarded c:awarded k:awarded done:true e:awarded f:awarded o:awarded k:awarded done:true c:awarded e:awarded x:awarded n:awarded done:true",
+   "pool": 7,
+   "results": "r:awarded i:awarded l:awarded o:awarded done:true q:awarded Q:awarded C:awarded D:awarded done:true O:awarded g:awarded a:awarded q:awarded done:true",
    "lastHistory": {
     "date": "2026-11-04",
     "days": 1,
@@ -986,18 +982,18 @@
      "date": "2026-11-05",
      "startTier": 4,
      "collected": [
-      "2026-11-05:1:L9/m",
-      "2026-11-05:1:L9/e",
-      "2026-11-05:1:L9/c",
-      "2026-11-05:1:L9/k",
-      "2026-11-05:2:L15/e",
-      "2026-11-05:2:L15/f",
-      "2026-11-05:2:L15/o",
-      "2026-11-05:2:L15/k",
-      "2026-11-05:3:L23/c",
-      "2026-11-05:3:L23/e",
-      "2026-11-05:3:L23/x",
-      "2026-11-05:3:L23/n"
+      "2026-11-05:1:L34/r",
+      "2026-11-05:1:L34/i",
+      "2026-11-05:1:L34/l",
+      "2026-11-05:1:L34/o",
+      "2026-11-05:2:L223/q",
+      "2026-11-05:2:L223/Q",
+      "2026-11-05:2:L223/C",
+      "2026-11-05:2:L223/D",
+      "2026-11-05:3:L377/O",
+      "2026-11-05:3:L377/g",
+      "2026-11-05:3:L377/a",
+      "2026-11-05:3:L377/q"
      ],
      "completed": [
       1,
@@ -1005,12 +1001,12 @@
       3
      ],
      "sweepRewarded": true,
-     "pool": 6
+     "pool": 7
     },
     "lifetime": {
-     "points": 136,
-     "promotions": 7,
-     "relegations": 4,
+     "points": 134,
+     "promotions": 8,
+     "relegations": 5,
      "challengesCompleted": 32
     },
     "milestones": [
@@ -1039,8 +1035,8 @@
      "outcome": "promoted"
     }
    },
-   "pool": 6,
-   "results": "f:awarded l:awarded j:awarded o:awarded done:true h:awarded f:awarded r:awarded y:awarded done:true y:awarded m:awarded r:awarded t:awarded done:true",
+   "pool": 7,
+   "results": "j:awarded p:awarded C:awarded K:awarded done:true S:awarded O:awarded P:awarded v:awarded done:true a:awarded D:awarded w:awarded y:awarded done:true",
    "lastHistory": {
     "date": "2026-11-05",
     "days": 1,
@@ -1061,18 +1057,18 @@
      "date": "2026-11-06",
      "startTier": 5,
      "collected": [
-      "2026-11-06:1:L9/f",
-      "2026-11-06:1:L9/l",
-      "2026-11-06:1:L9/j",
-      "2026-11-06:1:L9/o",
-      "2026-11-06:2:L13/h",
-      "2026-11-06:2:L13/f",
-      "2026-11-06:2:L13/r",
-      "2026-11-06:2:L13/y",
-      "2026-11-06:3:L22/y",
-      "2026-11-06:3:L22/m",
-      "2026-11-06:3:L22/r",
-      "2026-11-06:3:L22/t"
+      "2026-11-06:1:L59/j",
+      "2026-11-06:1:L59/p",
+      "2026-11-06:1:L59/C",
+      "2026-11-06:1:L59/K",
+      "2026-11-06:2:L231/S",
+      "2026-11-06:2:L231/O",
+      "2026-11-06:2:L231/P",
+      "2026-11-06:2:L231/v",
+      "2026-11-06:3:L348/a",
+      "2026-11-06:3:L348/D",
+      "2026-11-06:3:L348/w",
+      "2026-11-06:3:L348/y"
      ],
      "completed": [
       1,
@@ -1080,12 +1076,12 @@
       3
      ],
      "sweepRewarded": true,
-     "pool": 6
+     "pool": 7
     },
     "lifetime": {
-     "points": 148,
-     "promotions": 8,
-     "relegations": 4,
+     "points": 146,
+     "promotions": 9,
+     "relegations": 5,
      "challengesCompleted": 35
     },
     "milestones": [
@@ -1114,8 +1110,8 @@
      "outcome": "retained"
     }
    },
-   "pool": 6,
-   "results": "a:awarded h:awarded e:awarded o:awarded done:true c:awarded i:awarded h:awarded o:awarded done:true a:awarded k:awarded s:awarded h:awarded done:true",
+   "pool": 7,
+   "results": "C:awarded g:awarded E:awarded p:awarded done:true L:awarded c:awarded y:awarded B:awarded done:true o:awarded k:awarded i:awarded a:awarded done:true",
    "lastHistory": {
     "date": "2026-11-06",
     "days": 1,
@@ -1136,18 +1132,18 @@
      "date": "2026-11-07",
      "startTier": 5,
      "collected": [
-      "2026-11-07:1:L7/a",
-      "2026-11-07:1:L7/h",
-      "2026-11-07:1:L7/e",
-      "2026-11-07:1:L7/o",
-      "2026-11-07:2:L12/c",
-      "2026-11-07:2:L12/i",
-      "2026-11-07:2:L12/h",
-      "2026-11-07:2:L12/o",
-      "2026-11-07:3:L14/a",
-      "2026-11-07:3:L14/k",
-      "2026-11-07:3:L14/s",
-      "2026-11-07:3:L14/h"
+      "2026-11-07:1:L44/C",
+      "2026-11-07:1:L44/g",
+      "2026-11-07:1:L44/E",
+      "2026-11-07:1:L44/p",
+      "2026-11-07:2:L198/L",
+      "2026-11-07:2:L198/c",
+      "2026-11-07:2:L198/y",
+      "2026-11-07:2:L198/B",
+      "2026-11-07:3:L381/o",
+      "2026-11-07:3:L381/k",
+      "2026-11-07:3:L381/i",
+      "2026-11-07:3:L381/a"
      ],
      "completed": [
       1,
@@ -1155,12 +1151,12 @@
       3
      ],
      "sweepRewarded": true,
-     "pool": 6
+     "pool": 7
     },
     "lifetime": {
-     "points": 160,
-     "promotions": 8,
-     "relegations": 4,
+     "points": 158,
+     "promotions": 9,
+     "relegations": 5,
      "challengesCompleted": 38
     },
     "milestones": [
@@ -1189,8 +1185,8 @@
      "outcome": "retained"
     }
    },
-   "pool": 6,
-   "results": "b:awarded d:awarded q:awarded s:awarded done:true",
+   "pool": 7,
+   "results": "P:awarded a:awarded d:awarded I:awarded done:true",
    "lastHistory": {
     "date": "2026-11-07",
     "days": 1,
@@ -1211,21 +1207,21 @@
      "date": "2026-11-08",
      "startTier": 5,
      "collected": [
-      "2026-11-08:1:L11/b",
-      "2026-11-08:1:L11/d",
-      "2026-11-08:1:L11/q",
-      "2026-11-08:1:L11/s"
+      "2026-11-08:1:L86/P",
+      "2026-11-08:1:L86/a",
+      "2026-11-08:1:L86/d",
+      "2026-11-08:1:L86/I"
      ],
      "completed": [
       1
      ],
      "sweepRewarded": false,
-     "pool": 6
+     "pool": 7
     },
     "lifetime": {
-     "points": 164,
-     "promotions": 8,
-     "relegations": 4,
+     "points": 162,
+     "promotions": 9,
+     "relegations": 5,
      "challengesCompleted": 39
     },
     "milestones": [
@@ -1254,8 +1250,8 @@
      "outcome": "relegated"
     }
    },
-   "pool": 6,
-   "results": "c:awarded j:awarded r:awarded",
+   "pool": 7,
+   "results": "R0:awarded a:awarded",
    "lastHistory": {
     "date": "2026-11-08",
     "days": 1,
@@ -1276,18 +1272,17 @@
      "date": "2026-11-09",
      "startTier": 4,
      "collected": [
-      "2026-11-09:1:L11/c",
-      "2026-11-09:1:L11/j",
-      "2026-11-09:1:L11/r"
+      "2026-11-09:1:L97/R0",
+      "2026-11-09:1:L97/a"
      ],
      "completed": [],
      "sweepRewarded": false,
-     "pool": 6
+     "pool": 7
     },
     "lifetime": {
-     "points": 167,
-     "promotions": 8,
-     "relegations": 5,
+     "points": 164,
+     "promotions": 9,
+     "relegations": 6,
      "challengesCompleted": 39
     },
     "milestones": [
@@ -1312,16 +1307,16 @@
     "relegations": 1,
     "lastPlayed": {
      "date": "2026-11-09",
-     "points": 3,
+     "points": 2,
      "outcome": "relegated"
     }
    },
-   "pool": 6,
-   "results": "m:awarded j:awarded h:awarded o:awarded done:true c:awarded d:awarded k:awarded r:awarded done:true e:awarded o:awarded s:awarded C:awarded done:true",
+   "pool": 7,
+   "results": "J:awarded g:awarded a:awarded y:awarded done:true J:awarded a:awarded i:awarded l:awarded done:true l:awarded a:awarded r:awarded t:awarded done:true",
    "lastHistory": {
     "date": "2026-11-09",
     "days": 1,
-    "points": 3,
+    "points": 2,
     "challenges": 0,
     "startTier": 4,
     "endTier": 3,
@@ -1338,18 +1333,18 @@
      "date": "2026-11-10",
      "startTier": 3,
      "collected": [
-      "2026-11-10:1:L9/m",
-      "2026-11-10:1:L9/j",
-      "2026-11-10:1:L9/h",
-      "2026-11-10:1:L9/o",
-      "2026-11-10:2:L16/c",
-      "2026-11-10:2:L16/d",
-      "2026-11-10:2:L16/k",
-      "2026-11-10:2:L16/r",
-      "2026-11-10:3:L32/e",
-      "2026-11-10:3:L32/o",
-      "2026-11-10:3:L32/s",
-      "2026-11-10:3:L32/C"
+      "2026-11-10:1:L75/J",
+      "2026-11-10:1:L75/g",
+      "2026-11-10:1:L75/a",
+      "2026-11-10:1:L75/y",
+      "2026-11-10:2:L117/J",
+      "2026-11-10:2:L117/a",
+      "2026-11-10:2:L117/i",
+      "2026-11-10:2:L117/l",
+      "2026-11-10:3:L329/l",
+      "2026-11-10:3:L329/a",
+      "2026-11-10:3:L329/r",
+      "2026-11-10:3:L329/t"
      ],
      "completed": [
       1,
@@ -1357,12 +1352,12 @@
       3
      ],
      "sweepRewarded": true,
-     "pool": 6
+     "pool": 7
     },
     "lifetime": {
-     "points": 179,
-     "promotions": 8,
-     "relegations": 6,
+     "points": 176,
+     "promotions": 9,
+     "relegations": 7,
      "challengesCompleted": 42
     },
     "milestones": [
@@ -1391,8 +1386,8 @@
      "outcome": "promoted"
     }
    },
-   "pool": 6,
-   "results": "a:awarded f:awarded j:awarded k:awarded done:true a:awarded d:awarded o:awarded l:awarded done:true f:awarded s:awarded A:awarded q:awarded done:true",
+   "pool": 7,
+   "results": "e:awarded k:awarded q:awarded v:awarded done:true A:awarded e:awarded x:awarded E:awarded done:true p:awarded R:awarded d:awarded G:awarded done:true",
    "lastHistory": {
     "date": "2026-11-10",
     "days": 1,
@@ -1413,18 +1408,18 @@
      "date": "2026-11-11",
      "startTier": 4,
      "collected": [
-      "2026-11-11:1:L9/a",
-      "2026-11-11:1:L9/f",
-      "2026-11-11:1:L9/j",
-      "2026-11-11:1:L9/k",
-      "2026-11-11:2:L11/a",
-      "2026-11-11:2:L11/d",
-      "2026-11-11:2:L11/o",
-      "2026-11-11:2:L11/l",
-      "2026-11-11:3:L17/f",
-      "2026-11-11:3:L17/s",
-      "2026-11-11:3:L17/A",
-      "2026-11-11:3:L17/q"
+      "2026-11-11:1:L35/e",
+      "2026-11-11:1:L35/k",
+      "2026-11-11:1:L35/q",
+      "2026-11-11:1:L35/v",
+      "2026-11-11:2:L252/A",
+      "2026-11-11:2:L252/e",
+      "2026-11-11:2:L252/x",
+      "2026-11-11:2:L252/E",
+      "2026-11-11:3:L313/p",
+      "2026-11-11:3:L313/R",
+      "2026-11-11:3:L313/d",
+      "2026-11-11:3:L313/G"
      ],
      "completed": [
       1,
@@ -1432,12 +1427,12 @@
       3
      ],
      "sweepRewarded": true,
-     "pool": 6
+     "pool": 7
     },
     "lifetime": {
-     "points": 191,
-     "promotions": 9,
-     "relegations": 6,
+     "points": 188,
+     "promotions": 10,
+     "relegations": 7,
      "challengesCompleted": 45
     },
     "milestones": [
@@ -1466,8 +1461,8 @@
      "outcome": "promoted"
     }
    },
-   "pool": 6,
-   "results": "f:awarded n:awarded h:awarded k:awarded done:true a:awarded b:awarded x:awarded n:awarded done:true a:awarded b:awarded x:awarded n:awarded done:true",
+   "pool": 7,
+   "results": "r:awarded u:awarded B:awarded H:awarded done:true J:awarded A:awarded w:awarded t:awarded done:true o:awarded p:awarded s:awarded C:awarded done:true",
    "lastHistory": {
     "date": "2026-11-11",
     "days": 1,
@@ -1488,18 +1483,18 @@
      "date": "2026-11-12",
      "startTier": 5,
      "collected": [
-      "2026-11-12:1:L9/f",
-      "2026-11-12:1:L9/n",
-      "2026-11-12:1:L9/h",
-      "2026-11-12:1:L9/k",
-      "2026-11-12:2:L18/a",
-      "2026-11-12:2:L18/b",
-      "2026-11-12:2:L18/x",
-      "2026-11-12:2:L18/n",
-      "2026-11-12:3:L24/a",
-      "2026-11-12:3:L24/b",
-      "2026-11-12:3:L24/x",
-      "2026-11-12:3:L24/n"
+      "2026-11-12:1:L58/r",
+      "2026-11-12:1:L58/u",
+      "2026-11-12:1:L58/B",
+      "2026-11-12:1:L58/H",
+      "2026-11-12:2:L129/J",
+      "2026-11-12:2:L129/A",
+      "2026-11-12:2:L129/w",
+      "2026-11-12:2:L129/t",
+      "2026-11-12:3:L343/o",
+      "2026-11-12:3:L343/p",
+      "2026-11-12:3:L343/s",
+      "2026-11-12:3:L343/C"
      ],
      "completed": [
       1,
@@ -1507,12 +1502,12 @@
       3
      ],
      "sweepRewarded": true,
-     "pool": 6
+     "pool": 7
     },
     "lifetime": {
-     "points": 203,
-     "promotions": 10,
-     "relegations": 6,
+     "points": 200,
+     "promotions": 11,
+     "relegations": 7,
      "challengesCompleted": 48
     },
     "milestones": [
@@ -1541,8 +1536,8 @@
      "outcome": "retained"
     }
    },
-   "pool": 6,
-   "results": "g:awarded i:awarded j:awarded e:awarded done:true c:awarded d:awarded j:awarded o:awarded done:true a:awarded u:awarded h:awarded c:awarded done:true",
+   "pool": 7,
+   "results": "n:awarded w:awarded A:awarded g:awarded done:true p:awarded k:awarded n:awarded e:awarded done:true I:awarded C:awarded L:awarded d:awarded done:true",
    "lastHistory": {
     "date": "2026-11-12",
     "days": 1,
@@ -1563,18 +1558,18 @@
      "date": "2026-11-13",
      "startTier": 5,
      "collected": [
-      "2026-11-13:1:L9/g",
-      "2026-11-13:1:L9/i",
-      "2026-11-13:1:L9/j",
-      "2026-11-13:1:L9/e",
-      "2026-11-13:2:L12/c",
-      "2026-11-13:2:L12/d",
-      "2026-11-13:2:L12/j",
-      "2026-11-13:2:L12/o",
-      "2026-11-13:3:L24/a",
-      "2026-11-13:3:L24/u",
-      "2026-11-13:3:L24/h",
-      "2026-11-13:3:L24/c"
+      "2026-11-13:1:L56/n",
+      "2026-11-13:1:L56/w",
+      "2026-11-13:1:L56/A",
+      "2026-11-13:1:L56/g",
+      "2026-11-13:2:L135/p",
+      "2026-11-13:2:L135/k",
+      "2026-11-13:2:L135/n",
+      "2026-11-13:2:L135/e",
+      "2026-11-13:3:L392/I",
+      "2026-11-13:3:L392/C",
+      "2026-11-13:3:L392/L",
+      "2026-11-13:3:L392/d"
      ],
      "completed": [
       1,
@@ -1582,12 +1577,12 @@
       3
      ],
      "sweepRewarded": true,
-     "pool": 6
+     "pool": 7
     },
     "lifetime": {
-     "points": 215,
-     "promotions": 10,
-     "relegations": 6,
+     "points": 212,
+     "promotions": 11,
+     "relegations": 7,
      "challengesCompleted": 51
     },
     "milestones": [
@@ -1616,8 +1611,8 @@
      "outcome": "retained"
     }
    },
-   "pool": 6,
-   "results": "b:awarded n:awarded q:awarded r:awarded done:true a:awarded o:awarded k:awarded s:awarded done:true c:awarded b:awarded n:awarded r:awarded done:true",
+   "pool": 7,
+   "results": "b:awarded d:awarded u:awarded B:awarded done:true F:awarded v:awarded w:awarded x:awarded done:true y:awarded M:awarded S:awarded k:awarded done:true",
    "lastHistory": {
     "date": "2026-11-13",
     "days": 1,
@@ -1638,18 +1633,18 @@
      "date": "2026-11-14",
      "startTier": 5,
      "collected": [
-      "2026-11-14:1:L10/b",
-      "2026-11-14:1:L10/n",
-      "2026-11-14:1:L10/q",
-      "2026-11-14:1:L10/r",
-      "2026-11-14:2:L11/a",
-      "2026-11-14:2:L11/o",
-      "2026-11-14:2:L11/k",
-      "2026-11-14:2:L11/s",
-      "2026-11-14:3:L21/c",
-      "2026-11-14:3:L21/b",
-      "2026-11-14:3:L21/n",
-      "2026-11-14:3:L21/r"
+      "2026-11-14:1:L64/b",
+      "2026-11-14:1:L64/d",
+      "2026-11-14:1:L64/u",
+      "2026-11-14:1:L64/B",
+      "2026-11-14:2:L225/F",
+      "2026-11-14:2:L225/v",
+      "2026-11-14:2:L225/w",
+      "2026-11-14:2:L225/x",
+      "2026-11-14:3:L347/y",
+      "2026-11-14:3:L347/M",
+      "2026-11-14:3:L347/S",
+      "2026-11-14:3:L347/k"
      ],
      "completed": [
       1,
@@ -1657,12 +1652,12 @@
       3
      ],
      "sweepRewarded": true,
-     "pool": 6
+     "pool": 7
     },
     "lifetime": {
-     "points": 227,
-     "promotions": 10,
-     "relegations": 6,
+     "points": 224,
+     "promotions": 11,
+     "relegations": 7,
      "challengesCompleted": 54
     },
     "milestones": [
@@ -1691,8 +1686,8 @@
      "outcome": "retained"
     }
    },
-   "pool": 6,
-   "results": "b:awarded d:awarded l:awarded p:awarded done:true q:awarded f:awarded l:awarded p:awarded done:true a:awarded m:awarded s:awarded d:awarded done:true",
+   "pool": 7,
+   "results": "w:awarded s:awarded B:awarded A:awarded done:true g:awarded r:awarded v:awarded u:awarded done:true o:awarded T:awarded G:awarded O:awarded done:true",
    "lastHistory": {
     "date": "2026-11-14",
     "days": 1,
@@ -1713,18 +1708,18 @@
      "date": "2026-11-15",
      "startTier": 5,
      "collected": [
-      "2026-11-15:1:L10/b",
-      "2026-11-15:1:L10/d",
-      "2026-11-15:1:L10/l",
-      "2026-11-15:1:L10/p",
-      "2026-11-15:2:L15/q",
-      "2026-11-15:2:L15/f",
-      "2026-11-15:2:L15/l",
-      "2026-11-15:2:L15/p",
-      "2026-11-15:3:L24/a",
-      "2026-11-15:3:L24/m",
-      "2026-11-15:3:L24/s",
-      "2026-11-15:3:L24/d"
+      "2026-11-15:1:L41/w",
+      "2026-11-15:1:L41/s",
+      "2026-11-15:1:L41/B",
+      "2026-11-15:1:L41/A",
+      "2026-11-15:2:L174/g",
+      "2026-11-15:2:L174/r",
+      "2026-11-15:2:L174/v",
+      "2026-11-15:2:L174/u",
+      "2026-11-15:3:L372/o",
+      "2026-11-15:3:L372/T",
+      "2026-11-15:3:L372/G",
+      "2026-11-15:3:L372/O"
      ],
      "completed": [
       1,
@@ -1732,12 +1727,12 @@
       3
      ],
      "sweepRewarded": true,
-     "pool": 6
+     "pool": 7
     },
     "lifetime": {
-     "points": 239,
-     "promotions": 10,
-     "relegations": 6,
+     "points": 236,
+     "promotions": 11,
+     "relegations": 7,
      "challengesCompleted": 57
     },
     "milestones": [
@@ -1766,8 +1761,8 @@
      "outcome": "retained"
     }
    },
-   "pool": 6,
-   "results": "l:awarded c:awarded a:awarded b:awarded done:true h:awarded s:awarded y:awarded z:awarded done:true d:awarded u:awarded m:awarded q:awarded done:true",
+   "pool": 7,
+   "results": "J:awarded s:awarded n:awarded g:awarded done:true l0:awarded U0:awarded Q0:awarded j0:awarded done:true N:awarded J:awarded Y:awarded d:awarded done:true",
    "lastHistory": {
     "date": "2026-11-15",
     "days": 1,
@@ -1788,18 +1783,18 @@
      "date": "2026-11-16",
      "startTier": 5,
      "collected": [
-      "2026-11-16:1:L6/l",
-      "2026-11-16:1:L6/c",
-      "2026-11-16:1:L6/a",
-      "2026-11-16:1:L6/b",
-      "2026-11-16:2:L17/h",
-      "2026-11-16:2:L17/s",
-      "2026-11-16:2:L17/y",
-      "2026-11-16:2:L17/z",
-      "2026-11-16:3:L23/d",
-      "2026-11-16:3:L23/u",
-      "2026-11-16:3:L23/m",
-      "2026-11-16:3:L23/q"
+      "2026-11-16:1:L89/J",
+      "2026-11-16:1:L89/s",
+      "2026-11-16:1:L89/n",
+      "2026-11-16:1:L89/g",
+      "2026-11-16:2:L236/l0",
+      "2026-11-16:2:L236/U0",
+      "2026-11-16:2:L236/Q0",
+      "2026-11-16:2:L236/j0",
+      "2026-11-16:3:L376/N",
+      "2026-11-16:3:L376/J",
+      "2026-11-16:3:L376/Y",
+      "2026-11-16:3:L376/d"
      ],
      "completed": [
       1,
@@ -1807,12 +1802,12 @@
       3
      ],
      "sweepRewarded": true,
-     "pool": 6
+     "pool": 7
     },
     "lifetime": {
-     "points": 251,
-     "promotions": 10,
-     "relegations": 6,
+     "points": 248,
+     "promotions": 11,
+     "relegations": 7,
      "challengesCompleted": 60
     },
     "milestones": [
@@ -1841,8 +1836,8 @@
      "outcome": "retained"
     }
    },
-   "pool": 6,
-   "results": "c:awarded",
+   "pool": 7,
+   "results": "t:awarded b:awarded",
    "lastHistory": {
     "date": "2026-11-16",
     "days": 1,
@@ -1863,16 +1858,17 @@
      "date": "2026-11-17",
      "startTier": 5,
      "collected": [
-      "2026-11-17:1:L4/c"
+      "2026-11-17:1:L68/t",
+      "2026-11-17:1:L68/b"
      ],
      "completed": [],
      "sweepRewarded": false,
-     "pool": 6
+     "pool": 7
     },
     "lifetime": {
-     "points": 252,
-     "promotions": 10,
-     "relegations": 6,
+     "points": 250,
+     "promotions": 11,
+     "relegations": 7,
      "challengesCompleted": 60
     },
     "milestones": [
@@ -1897,12 +1893,12 @@
     "relegations": 4,
     "lastPlayed": {
      "date": "2026-11-17",
-     "points": 1,
+     "points": 2,
      "outcome": "relegated"
     }
    },
-   "pool": 6,
-   "results": "a:awarded o:awarded",
+   "pool": 7,
+   "results": "j:awarded",
    "lastHistory": {
     "date": "2026-11-18",
     "days": 4,
@@ -1923,17 +1919,16 @@
      "date": "2026-11-22",
      "startTier": 1,
      "collected": [
-      "2026-11-22:1:L22/a",
-      "2026-11-22:1:L22/o"
+      "2026-11-22:1:L92/j"
      ],
      "completed": [],
      "sweepRewarded": false,
-     "pool": 6
+     "pool": 7
     },
     "lifetime": {
-     "points": 254,
-     "promotions": 10,
-     "relegations": 10,
+     "points": 251,
+     "promotions": 11,
+     "relegations": 11,
      "challengesCompleted": 60
     },
     "milestones": [
@@ -1952,50 +1947,50 @@
    "status": "settled",
    "notice": {
     "fromTier": 1,
-    "toTier": 1,
+    "toTier": 0,
     "daysSettled": 1,
     "promotions": 0,
-    "relegations": 0,
+    "relegations": 1,
     "lastPlayed": {
      "date": "2026-11-22",
-     "points": 2,
-     "outcome": "retained"
+     "points": 1,
+     "outcome": "relegated"
     }
    },
-   "pool": 6,
-   "results": "c:awarded f:awarded i:awarded u:awarded done:true a:awarded w:awarded v:awarded t:awarded done:true d:awarded u:awarded h:awarded w:awarded done:true",
+   "pool": 7,
+   "results": "l:awarded n:awarded s:awarded w:awarded done:true L:awarded o:awarded B:awarded e:awarded done:true e:awarded d:awarded k:awarded o:awarded done:true",
    "lastHistory": {
     "date": "2026-11-22",
     "days": 1,
-    "points": 2,
+    "points": 1,
     "challenges": 0,
     "startTier": 1,
-    "endTier": 1,
-    "outcome": "retained"
+    "endTier": 0,
+    "outcome": "relegated"
    },
    "historyLength": 30,
    "saved": {
     "version": 1,
-    "tier": 1,
+    "tier": 0,
     "highestTier": 5,
     "inactiveStreak": 0,
     "lastDay": "2026-11-23",
     "current": {
      "date": "2026-11-23",
-     "startTier": 1,
+     "startTier": 0,
      "collected": [
-      "2026-11-23:1:L17/c",
-      "2026-11-23:1:L17/f",
-      "2026-11-23:1:L17/i",
-      "2026-11-23:1:L17/u",
-      "2026-11-23:2:L26/a",
-      "2026-11-23:2:L26/w",
-      "2026-11-23:2:L26/v",
-      "2026-11-23:2:L26/t",
-      "2026-11-23:3:L28/d",
-      "2026-11-23:3:L28/u",
-      "2026-11-23:3:L28/h",
-      "2026-11-23:3:L28/w"
+      "2026-11-23:1:L76/l",
+      "2026-11-23:1:L76/n",
+      "2026-11-23:1:L76/s",
+      "2026-11-23:1:L76/w",
+      "2026-11-23:2:L216/L",
+      "2026-11-23:2:L216/o",
+      "2026-11-23:2:L216/B",
+      "2026-11-23:2:L216/e",
+      "2026-11-23:3:L329/e",
+      "2026-11-23:3:L329/d",
+      "2026-11-23:3:L329/k",
+      "2026-11-23:3:L329/o"
      ],
      "completed": [
       1,
@@ -2003,12 +1998,12 @@
       3
      ],
      "sweepRewarded": true,
-     "pool": 6
+     "pool": 7
     },
     "lifetime": {
-     "points": 266,
-     "promotions": 10,
-     "relegations": 10,
+     "points": 263,
+     "promotions": 11,
+     "relegations": 12,
      "challengesCompleted": 63
     },
     "milestones": [
@@ -2026,8 +2021,8 @@
    "day": "2026-11-24",
    "status": "settled",
    "notice": {
-    "fromTier": 1,
-    "toTier": 2,
+    "fromTier": 0,
+    "toTier": 1,
     "daysSettled": 1,
     "promotions": 1,
     "relegations": 0,
@@ -2037,48 +2032,48 @@
      "outcome": "promoted"
     }
    },
-   "pool": 6,
-   "results": "h:awarded j:awarded g:awarded l:awarded done:true f:awarded g:awarded l:awarded n:awarded done:true",
+   "pool": 7,
+   "results": "u:awarded s:awarded v:awarded I:awarded done:true o:awarded j:awarded F:awarded u:awarded done:true",
    "lastHistory": {
     "date": "2026-11-23",
     "days": 1,
     "points": 12,
     "challenges": 3,
-    "startTier": 1,
-    "endTier": 2,
+    "startTier": 0,
+    "endTier": 1,
     "outcome": "promoted"
    },
    "historyLength": 30,
    "saved": {
     "version": 1,
-    "tier": 2,
+    "tier": 1,
     "highestTier": 5,
     "inactiveStreak": 0,
     "lastDay": "2026-11-24",
     "current": {
      "date": "2026-11-24",
-     "startTier": 2,
+     "startTier": 1,
      "collected": [
-      "2026-11-24:1:L15/h",
-      "2026-11-24:1:L15/j",
-      "2026-11-24:1:L15/g",
-      "2026-11-24:1:L15/l",
-      "2026-11-24:2:L16/f",
-      "2026-11-24:2:L16/g",
-      "2026-11-24:2:L16/l",
-      "2026-11-24:2:L16/n"
+      "2026-11-24:1:L43/u",
+      "2026-11-24:1:L43/s",
+      "2026-11-24:1:L43/v",
+      "2026-11-24:1:L43/I",
+      "2026-11-24:2:L136/o",
+      "2026-11-24:2:L136/j",
+      "2026-11-24:2:L136/F",
+      "2026-11-24:2:L136/u"
      ],
      "completed": [
       1,
       2
      ],
      "sweepRewarded": false,
-     "pool": 6
+     "pool": 7
     },
     "lifetime": {
-     "points": 274,
-     "promotions": 11,
-     "relegations": 10,
+     "points": 271,
+     "promotions": 12,
+     "relegations": 12,
      "challengesCompleted": 65
     },
     "milestones": [
@@ -2096,27 +2091,27 @@
    "day": "2026-11-25",
    "status": "settled",
    "notice": {
-    "fromTier": 2,
+    "fromTier": 1,
     "toTier": 2,
     "daysSettled": 1,
-    "promotions": 0,
+    "promotions": 1,
     "relegations": 0,
     "lastPlayed": {
      "date": "2026-11-24",
      "points": 8,
-     "outcome": "retained"
+     "outcome": "promoted"
     }
    },
-   "pool": 6,
-   "results": "r:awarded s:awarded n:awarded j:awarded done:true",
+   "pool": 7,
+   "results": "F:awarded y:awarded o:awarded s:awarded done:true",
    "lastHistory": {
     "date": "2026-11-24",
     "days": 1,
     "points": 8,
     "challenges": 2,
-    "startTier": 2,
+    "startTier": 1,
     "endTier": 2,
-    "outcome": "retained"
+    "outcome": "promoted"
    },
    "historyLength": 30,
    "saved": {
@@ -2129,21 +2124,21 @@
      "date": "2026-11-25",
      "startTier": 2,
      "collected": [
-      "2026-11-25:1:L15/r",
-      "2026-11-25:1:L15/s",
-      "2026-11-25:1:L15/n",
-      "2026-11-25:1:L15/j"
+      "2026-11-25:1:L39/F",
+      "2026-11-25:1:L39/y",
+      "2026-11-25:1:L39/o",
+      "2026-11-25:1:L39/s"
      ],
      "completed": [
       1
      ],
      "sweepRewarded": false,
-     "pool": 6
+     "pool": 7
     },
     "lifetime": {
-     "points": 278,
-     "promotions": 11,
-     "relegations": 10,
+     "points": 275,
+     "promotions": 13,
+     "relegations": 12,
      "challengesCompleted": 66
     },
     "milestones": [
@@ -2172,8 +2167,8 @@
      "outcome": "retained"
     }
    },
-   "pool": 6,
-   "results": "e:awarded m:awarded n:awarded k:awarded done:true b:awarded j:awarded h:awarded l:awarded done:true a:awarded r:awarded n:awarded l:awarded done:true",
+   "pool": 7,
+   "results": "b:awarded e:awarded x:awarded l:awarded done:true n1:awarded e0:awarded y1:awarded O1:awarded done:true g:awarded s:awarded I:awarded p:awarded done:true",
    "lastHistory": {
     "date": "2026-11-25",
     "days": 1,
@@ -2194,18 +2189,18 @@
      "date": "2026-11-26",
      "startTier": 2,
      "collected": [
-      "2026-11-26:1:L8/e",
-      "2026-11-26:1:L8/m",
-      "2026-11-26:1:L8/n",
-      "2026-11-26:1:L8/k",
-      "2026-11-26:2:L10/b",
-      "2026-11-26:2:L10/j",
-      "2026-11-26:2:L10/h",
-      "2026-11-26:2:L10/l",
-      "2026-11-26:3:L14/a",
-      "2026-11-26:3:L14/r",
-      "2026-11-26:3:L14/n",
-      "2026-11-26:3:L14/l"
+      "2026-11-26:1:L68/b",
+      "2026-11-26:1:L68/e",
+      "2026-11-26:1:L68/x",
+      "2026-11-26:1:L68/l",
+      "2026-11-26:2:L287/n1",
+      "2026-11-26:2:L287/e0",
+      "2026-11-26:2:L287/y1",
+      "2026-11-26:2:L287/O1",
+      "2026-11-26:3:L344/g",
+      "2026-11-26:3:L344/s",
+      "2026-11-26:3:L344/I",
+      "2026-11-26:3:L344/p"
      ],
      "completed": [
       1,
@@ -2213,12 +2208,12 @@
       3
      ],
      "sweepRewarded": true,
-     "pool": 6
+     "pool": 7
     },
     "lifetime": {
-     "points": 290,
-     "promotions": 11,
-     "relegations": 10,
+     "points": 287,
+     "promotions": 13,
+     "relegations": 12,
      "challengesCompleted": 69
     },
     "milestones": [
@@ -2247,8 +2242,8 @@
      "outcome": "promoted"
     }
    },
-   "pool": 6,
-   "results": "a:awarded b:awarded e:awarded d:awarded done:true u:awarded n:awarded i:awarded s:awarded done:true a:awarded h:awarded i:awarded l:awarded done:true",
+   "pool": 7,
+   "results": "M:awarded U:awarded D:awarded r:awarded done:true A:awarded o:awarded w:awarded B:awarded done:true D:awarded g:awarded W:awarded T:awarded done:true",
    "lastHistory": {
     "date": "2026-11-26",
     "days": 1,
@@ -2269,18 +2264,18 @@
      "date": "2026-11-27",
      "startTier": 3,
      "collected": [
-      "2026-11-27:1:L4/a",
-      "2026-11-27:1:L4/b",
-      "2026-11-27:1:L4/e",
-      "2026-11-27:1:L4/d",
-      "2026-11-27:2:L18/u",
-      "2026-11-27:2:L18/n",
-      "2026-11-27:2:L18/i",
-      "2026-11-27:2:L18/s",
-      "2026-11-27:3:L25/a",
-      "2026-11-27:3:L25/h",
-      "2026-11-27:3:L25/i",
-      "2026-11-27:3:L25/l"
+      "2026-11-27:1:L50/M",
+      "2026-11-27:1:L50/U",
+      "2026-11-27:1:L50/D",
+      "2026-11-27:1:L50/r",
+      "2026-11-27:2:L197/A",
+      "2026-11-27:2:L197/o",
+      "2026-11-27:2:L197/w",
+      "2026-11-27:2:L197/B",
+      "2026-11-27:3:L374/D",
+      "2026-11-27:3:L374/g",
+      "2026-11-27:3:L374/W",
+      "2026-11-27:3:L374/T"
      ],
      "completed": [
       1,
@@ -2288,12 +2283,12 @@
       3
      ],
      "sweepRewarded": true,
-     "pool": 6
+     "pool": 7
     },
     "lifetime": {
-     "points": 302,
-     "promotions": 12,
-     "relegations": 10,
+     "points": 299,
+     "promotions": 14,
+     "relegations": 12,
      "challengesCompleted": 72
     },
     "milestones": [
@@ -2322,8 +2317,8 @@
      "outcome": "promoted"
     }
    },
-   "pool": 6,
-   "results": "h:awarded d:awarded g:awarded p:awarded done:true B:awarded C:awarded c:awarded x:awarded done:true C:awarded a:awarded m:awarded q:awarded done:true",
+   "pool": 7,
+   "results": "N:awarded c:awarded k:awarded h:awarded done:true z:awarded j:awarded i:awarded F:awarded done:true k:awarded j:awarded C:awarded n:awarded done:true",
    "lastHistory": {
     "date": "2026-11-27",
     "days": 1,
@@ -2344,18 +2339,18 @@
      "date": "2026-11-28",
      "startTier": 4,
      "collected": [
-      "2026-11-28:1:L15/h",
-      "2026-11-28:1:L15/d",
-      "2026-11-28:1:L15/g",
-      "2026-11-28:1:L15/p",
-      "2026-11-28:2:L21/B",
-      "2026-11-28:2:L21/C",
-      "2026-11-28:2:L21/c",
-      "2026-11-28:2:L21/x",
-      "2026-11-28:3:L29/C",
-      "2026-11-28:3:L29/a",
-      "2026-11-28:3:L29/m",
-      "2026-11-28:3:L29/q"
+      "2026-11-28:1:L78/N",
+      "2026-11-28:1:L78/c",
+      "2026-11-28:1:L78/k",
+      "2026-11-28:1:L78/h",
+      "2026-11-28:2:L278/z",
+      "2026-11-28:2:L278/j",
+      "2026-11-28:2:L278/i",
+      "2026-11-28:2:L278/F",
+      "2026-11-28:3:L378/k",
+      "2026-11-28:3:L378/j",
+      "2026-11-28:3:L378/C",
+      "2026-11-28:3:L378/n"
      ],
      "completed": [
       1,
@@ -2363,12 +2358,12 @@
       3
      ],
      "sweepRewarded": true,
-     "pool": 6
+     "pool": 7
     },
     "lifetime": {
-     "points": 314,
-     "promotions": 13,
-     "relegations": 10,
+     "points": 311,
+     "promotions": 15,
+     "relegations": 12,
      "challengesCompleted": 75
     },
     "milestones": [
@@ -2397,8 +2392,8 @@
      "outcome": "promoted"
     }
    },
-   "pool": 6,
-   "results": "b:awarded e:awarded g:awarded n:awarded done:true k:awarded h:awarded f:awarded m:awarded done:true j:awarded c:awarded e:awarded s:awarded done:true",
+   "pool": 7,
+   "results": "G:awarded E:awarded B:awarded x:awarded done:true D:awarded s:awarded z:awarded b:awarded done:true B:awarded q:awarded s:awarded o:awarded done:true",
    "lastHistory": {
     "date": "2026-11-28",
     "days": 1,
@@ -2419,18 +2414,18 @@
      "date": "2026-11-29",
      "startTier": 5,
      "collected": [
-      "2026-11-29:1:L12/b",
-      "2026-11-29:1:L12/e",
-      "2026-11-29:1:L12/g",
-      "2026-11-29:1:L12/n",
-      "2026-11-29:2:L20/k",
-      "2026-11-29:2:L20/h",
-      "2026-11-29:2:L20/f",
-      "2026-11-29:2:L20/m",
-      "2026-11-29:3:L24/j",
-      "2026-11-29:3:L24/c",
-      "2026-11-29:3:L24/e",
-      "2026-11-29:3:L24/s"
+      "2026-11-29:1:L69/G",
+      "2026-11-29:1:L69/E",
+      "2026-11-29:1:L69/B",
+      "2026-11-29:1:L69/x",
+      "2026-11-29:2:L106/D",
+      "2026-11-29:2:L106/s",
+      "2026-11-29:2:L106/z",
+      "2026-11-29:2:L106/b",
+      "2026-11-29:3:L376/B",
+      "2026-11-29:3:L376/q",
+      "2026-11-29:3:L376/s",
+      "2026-11-29:3:L376/o"
      ],
      "completed": [
       1,
@@ -2438,12 +2433,12 @@
       3
      ],
      "sweepRewarded": true,
-     "pool": 6
+     "pool": 7
     },
     "lifetime": {
-     "points": 326,
-     "promotions": 14,
-     "relegations": 10,
+     "points": 323,
+     "promotions": 16,
+     "relegations": 12,
      "challengesCompleted": 78
     },
     "milestones": [
@@ -2472,8 +2467,8 @@
      "outcome": "retained"
     }
    },
-   "pool": 6,
-   "results": "n:awarded",
+   "pool": 7,
+   "results": "E:awarded c:awarded z:awarded A:awarded",
    "lastHistory": {
     "date": "2026-11-29",
     "days": 1,
@@ -2494,16 +2489,19 @@
      "date": "2026-11-30",
      "startTier": 5,
      "collected": [
-      "2026-11-30:1:L14/n"
+      "2026-11-30:1:L39/E",
+      "2026-11-30:1:L39/c",
+      "2026-11-30:1:L39/z",
+      "2026-11-30:1:L39/A"
      ],
      "completed": [],
      "sweepRewarded": false,
-     "pool": 6
+     "pool": 7
     },
     "lifetime": {
      "points": 327,
-     "promotions": 14,
-     "relegations": 10,
+     "promotions": 16,
+     "relegations": 12,
      "challengesCompleted": 78
     },
     "milestones": [
@@ -2528,16 +2526,16 @@
     "relegations": 1,
     "lastPlayed": {
      "date": "2026-11-30",
-     "points": 1,
+     "points": 4,
      "outcome": "relegated"
     }
    },
-   "pool": 6,
-   "results": "t:awarded u:awarded m:awarded s:awarded done:true u:awarded o:awarded k:awarded b:awarded done:true a:awarded c:awarded m:awarded s:awarded done:true",
+   "pool": 7,
+   "results": "L:awarded G:awarded z:awarded k:awarded done:true y:awarded y0:awarded i:awarded v0:awarded done:true V:awarded y:awarded G:awarded m:awarded done:true",
    "lastHistory": {
     "date": "2026-11-30",
     "days": 1,
-    "points": 1,
+    "points": 4,
     "challenges": 0,
     "startTier": 5,
     "endTier": 4,
@@ -2554,18 +2552,18 @@
      "date": "2026-12-01",
      "startTier": 4,
      "collected": [
-      "2026-12-01:1:L18/t",
-      "2026-12-01:1:L18/u",
-      "2026-12-01:1:L18/m",
-      "2026-12-01:1:L18/s",
-      "2026-12-01:2:L22/u",
-      "2026-12-01:2:L22/o",
-      "2026-12-01:2:L22/k",
-      "2026-12-01:2:L22/b",
-      "2026-12-01:3:L28/a",
-      "2026-12-01:3:L28/c",
-      "2026-12-01:3:L28/m",
-      "2026-12-01:3:L28/s"
+      "2026-12-01:1:L75/L",
+      "2026-12-01:1:L75/G",
+      "2026-12-01:1:L75/z",
+      "2026-12-01:1:L75/k",
+      "2026-12-01:2:L259/y",
+      "2026-12-01:2:L259/y0",
+      "2026-12-01:2:L259/i",
+      "2026-12-01:2:L259/v0",
+      "2026-12-01:3:L333/V",
+      "2026-12-01:3:L333/y",
+      "2026-12-01:3:L333/G",
+      "2026-12-01:3:L333/m"
      ],
      "completed": [
       1,
@@ -2573,12 +2571,12 @@
       3
      ],
      "sweepRewarded": true,
-     "pool": 6
+     "pool": 7
     },
     "lifetime": {
      "points": 339,
-     "promotions": 14,
-     "relegations": 11,
+     "promotions": 16,
+     "relegations": 13,
      "challengesCompleted": 81
     },
     "milestones": [
@@ -2607,8 +2605,8 @@
      "outcome": "promoted"
     }
    },
-   "pool": 6,
-   "results": "b:awarded c:awarded m:awarded f:awarded done:true s:awarded c:awarded e:awarded o:awarded done:true h:awarded z:awarded y:awarded s:awarded done:true",
+   "pool": 7,
+   "results": "G:awarded E0:awarded t:awarded J:awarded done:true o:awarded t:awarded y:awarded W:awarded done:true H:awarded R:awarded S:awarded O:awarded done:true",
    "lastHistory": {
     "date": "2026-12-01",
     "days": 1,
@@ -2629,18 +2627,18 @@
      "date": "2026-12-02",
      "startTier": 5,
      "collected": [
-      "2026-12-02:1:L8/b",
-      "2026-12-02:1:L8/c",
-      "2026-12-02:1:L8/m",
-      "2026-12-02:1:L8/f",
-      "2026-12-02:2:L14/s",
-      "2026-12-02:2:L14/c",
-      "2026-12-02:2:L14/e",
-      "2026-12-02:2:L14/o",
-      "2026-12-02:3:L29/h",
-      "2026-12-02:3:L29/z",
-      "2026-12-02:3:L29/y",
-      "2026-12-02:3:L29/s"
+      "2026-12-02:1:L83/G",
+      "2026-12-02:1:L83/E0",
+      "2026-12-02:1:L83/t",
+      "2026-12-02:1:L83/J",
+      "2026-12-02:2:L225/o",
+      "2026-12-02:2:L225/t",
+      "2026-12-02:2:L225/y",
+      "2026-12-02:2:L225/W",
+      "2026-12-02:3:L393/H",
+      "2026-12-02:3:L393/R",
+      "2026-12-02:3:L393/S",
+      "2026-12-02:3:L393/O"
      ],
      "completed": [
       1,
@@ -2648,12 +2646,12 @@
       3
      ],
      "sweepRewarded": true,
-     "pool": 6
+     "pool": 7
     },
     "lifetime": {
      "points": 351,
-     "promotions": 15,
-     "relegations": 11,
+     "promotions": 17,
+     "relegations": 13,
      "challengesCompleted": 84
     },
     "milestones": [
@@ -2676,10 +2674,10 @@
   "league:highest:platinum=40",
   "daily:league-sweep:2026-10-24=15",
   "daily:league-sweep:2026-10-26=15",
-  "league:highest:diamond=50",
   "daily:league-sweep:2026-10-27=15",
-  "league:highest:neon-elite=75",
+  "league:highest:diamond=50",
   "daily:league-sweep:2026-10-28=15",
+  "league:highest:neon-elite=75",
   "daily:league-sweep:2026-11-03=15",
   "daily:league-sweep:2026-11-04=15",
   "daily:league-sweep:2026-11-05=15",

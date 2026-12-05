@@ -42,6 +42,10 @@ export interface AttemptStats {
   readonly autoClears: number;
   /** Normal arrows cleared by streak bonuses (counted in arrowsCleared, not in chainClears). Missing = 0. */
   readonly bonusClears?: number;
+  /** Arrows that left together with the Core Arrow (counted in arrowsCleared only). Missing = 0. */
+  readonly coreClears?: number;
+  /** Arrows destroyed by bombs (counted in arrowsCleared only, never as chain clears). Missing = 0. */
+  readonly blastClears?: number;
   readonly mistakes: number;
   /**
    * Play time not yet added to the totals. Long attempts are checkpointed
@@ -70,7 +74,7 @@ export function recordAttempt(stats: PlayerStats, attempt: AttemptStats): Player
     failedRuns: stats.failedRuns + (attempt.outcome === 'failed' ? 1 : 0),
     flawlessRuns: stats.flawlessRuns + (won && attempt.mistakes === 0 ? 1 : 0),
     playTimeMs: stats.playTimeMs + Math.max(0, attempt.uncountedTimeMs),
-    arrowsCleared: stats.arrowsCleared + attempt.directClears + attempt.autoClears + (attempt.bonusClears ?? 0),
+    arrowsCleared: stats.arrowsCleared + attempt.directClears + attempt.autoClears + (attempt.bonusClears ?? 0) + (attempt.coreClears ?? 0) + (attempt.blastClears ?? 0),
     chainClears: stats.chainClears + attempt.autoClears,
   };
 }

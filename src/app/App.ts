@@ -41,11 +41,13 @@ import type { DailyDialog } from '../ui/DailyDialog';
 import type { Screens } from '../ui/Screens';
 import type { Toast } from '../ui/Toast';
 import { BOOSTERS, BOOSTERS_FROM_LEVEL, type BoosterId } from '../boosters/Boosters';
+import type { InterstitialAds } from '../ads/InterstitialAds';
 import type { RewardedAds, WatchResult } from '../ads/RewardedAds';
 import { AD_FREE_PLAY_MS } from '../ads/config';
 import type { BoosterBar } from '../ui/BoosterBar';
 import { AttemptTracker, type AttemptSummary } from './AttemptTracker';
 import { boosterTip, BoosterController } from './BoosterController';
+import { mechanicGuide, mechanicIntro, oneLifeNotice } from './mechanicIntro';
 import { TIP_MS, tipText, TIPS_UNTIL_COMPLETED, tipForEvent, type RuleTipId } from './tips';
 import { IDLE_HINT_SHOW_MS, IdleHint, idleHintText } from './idleHint';
 import { routeBack, type BackLayer } from './backLayers';
@@ -98,6 +100,8 @@ export interface AppParts {
   readonly shopScreen: ShopScreen;
   /** Optional rewarded ads for credits (Android app; missing or unsupported elsewhere). */
   readonly ads?: RewardedAds;
+  /** Optional interstitials between campaign levels (Android app; see InterstitialAds for the pacing). */
+  readonly interstitials?: InterstitialAds;
 }
 
 /** How often the HUD clock is refreshed. The time itself comes from a monotonic clock. */
@@ -138,6 +142,8 @@ export class App {
   private watchingAd = false;
   /** True while a rewarded ad covers the game: Back is ignored and the level timer is paused. */
   private adShowing = false;
+  /** True while "Next level" waits for an interstitial to close. */
+  private betweenLevels = false;
   /** The last life is gone and the player hasn't chosen yet: the failed attempt isn't recorded until then (Continue may revive it). */
   private pendingFailure = false;
   /** This attempt already used its Continue. */
@@ -362,6 +368,13 @@ export class App {
   }
 
   /** Settings → Privacy options (ads): the consent SDK's own form. */
+  /** Settings → "Special arrows": every mechanic's explanation, page by page, until the last or Close. */
+  async showArrowGuide(): Promise<void> {
+    for (const page of mechanicGuide()) {
+      if (!(await this.parts.confirmDialog.ask(page))) return;
+    }
+  }
+
   async openAdPrivacyOptions(): Promise<void> {
     await this.parts.ads?.showPrivacyOptions();
     this.renderShop();
@@ -442,6 +455,9 @@ export class App {
       await this.parts.screens.show('game');
       this.attempt.interactive();
       this.startClock();
+      // Harder days (pool 7) can bring walls, mirrors, locks, bombs or armour before the
+      // campaign does: the first time, the piece is explained here too.
+      this.introduceMechanic(level);
     });
   }
 
@@ -508,10 +524,39 @@ export class App {
       this.attempt.interactive();
       this.startClock();
       if (levelId === 1 && !resumed) this.showTip('tap');
-      // One-life levels say so every time they start: the rule differs from every other level.
-      if (level.lives === 1 && !resumed) this.parts.toast.show(t('game.oneLifeTip'), TIP_MS);
-      else this.introduceBoosters();
+      // One-life levels say so every time they start (the rule differs from
+      // every other level), then any new mechanic is introduced as usual.
+      if (level.lives === 1 && !resumed) void this.noticeOneLife().then(() => this.introduceMechanic(level));
+      else if (!this.introduceMechanic(level)) this.introduceBoosters();
     });
+  }
+
+  /** The one-life notice: a dialog in the middle of the screen; the level clock waits while it is open. */
+  private async noticeOneLife(): Promise<void> {
+    const { confirmDialog, screens } = this.parts;
+    if (this.challenge || screens.active !== 'game' || confirmDialog.isOpen || this.adShowing) return;
+    this.attempt.timer.pause('confirm');
+    await confirmDialog.ask(oneLifeNotice());
+    this.attempt.timer.resume('confirm');
+  }
+
+  /**
+   * The first time ever a level with a new mechanic opens (a Core Arrow;
+   * walls and mirrors): a dialog in the middle of the screen with a picture
+   * of each new piece and what it does. The level clock waits while it is
+   * open. Returns true if it opened one.
+   */
+  private introduceMechanic(level: LevelData): boolean {
+    const { confirmDialog, rewards, dayClock, screens } = this.parts;
+    if (screens.active !== 'game' || confirmDialog.isOpen || this.adShowing) return false;
+    const intro = mechanicIntro(level, rewards.current.tips);
+    if (!intro) return false;
+    this.attempt.timer.pause('confirm');
+    void confirmDialog.ask(intro.question).then(() => {
+      this.attempt.timer.resume('confirm');
+      rewards.markTipSeen(dayClock.today, intro.id);
+    });
+    return true;
   }
 
   /** A booster button was tapped (only acts during a level; see BoosterController). */
@@ -535,6 +580,10 @@ export class App {
   /** A game event from the board (release, collision, chain, bonus): the first of each kind may explain a rule. */
   handleGameEvent(event: FeedbackEvent): void {
     this.noteBoardActivity();
+    if (event.type === 'holdTooShort') {
+      this.parts.toast.show(t('game.iceHoldHint'), 1800);
+      return;
+    }
     const tip = tipForEvent(event);
     if (tip) this.showTip(tip);
   }
@@ -641,6 +690,7 @@ export class App {
       return;
     }
     const completion = this.records.record(summary);
+    this.parts.interstitials?.levelCompleted();
     this.lastCompletion = completion && {
       unlocked: completion.unlocked,
       newBestStars: completion.newBestStars,
@@ -689,6 +739,8 @@ export class App {
       directClears: snapshot.directClears,
       autoClears: snapshot.autoClears,
       bonusClears: snapshot.bonusClears,
+      coreClears: snapshot.coreClears,
+      blastClears: snapshot.blastClears,
       mistakes: snapshot.mistakes,
       timeMs: c.timeMs,
       bestTimeMs: c.bestTimeMs,
@@ -783,7 +835,8 @@ export class App {
 
   /** Starts rewarded ads (consent, then the SDK) after the intro. Idempotent. */
   startAds(): void {
-    void this.parts.ads?.start();
+    const { ads, interstitials } = this.parts;
+    if (ads) void ads.start().then(() => interstitials?.preload());
   }
 
   /** Called by the completion dialog's buttons. */
@@ -794,7 +847,19 @@ export class App {
       void (next === null ? this.showLeague() : this.openChallenge(next));
       return;
     }
-    void this.openLevel(this.parts.state.levelId + 1);
+    void this.toNextLevel(this.parts.state.levelId + 1);
+  }
+
+  /** "Next level" in the campaign: an interstitial first when one is due and loaded (rare, see InterstitialAds), then the level. */
+  private async toNextLevel(levelId: number): Promise<void> {
+    if (this.betweenLevels) return; // a second tap while the ad opens
+    this.betweenLevels = true;
+    try {
+      await this.parts.interstitials?.maybeShow(this.records.stats.playTimeMs);
+    } finally {
+      this.betweenLevels = false;
+    }
+    await this.openLevel(levelId);
   }
 
   playFromStart(): void {

@@ -244,7 +244,7 @@ function saturate(x: number, half: number): number {
 }
 
 function placeAll(level: LevelData): Grid {
-  const grid = new Grid(level.rows, level.cols);
+  const grid = new Grid(level.rows, level.cols, level.fixtures);
   level.arrows.forEach((a) => grid.place(a));
   return grid;
 }
@@ -252,7 +252,7 @@ function placeAll(level: LevelData): Grid {
 /** Every arrow standing on `arrow`'s exit line, with its distance from the head. */
 function blockersOf(grid: Grid, arrow: ArrowData): { id: string; distance: number }[] {
   const seen = new Map<string, number>();
-  exitRay(headOf(arrow), arrow.direction, grid.rows, grid.cols).forEach((c, i) => {
+  exitRay(headOf(arrow), arrow.direction, grid.rows, grid.cols, (c) => grid.fixtureAt(c)).forEach((c, i) => {
     const id = grid.occupantAt(c);
     if (id !== undefined && id !== arrow.id && !seen.has(id)) seen.set(id, i + 1);
   });

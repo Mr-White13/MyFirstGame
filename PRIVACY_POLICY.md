@@ -8,15 +8,15 @@
 **App:** NEON ESCAPE (Android, package `com.mrwhitegames.neonescape`, and the web version)
 **Developer:** Mr. White Games, Romania
 **Contact:** [mrwhitegames2@gmail.com]
-**Effective date:** [20.11.2026]
+**Effective date:** [25.11.2026]
 
 ## 1. Summary
 
 - NEON ESCAPE has **no accounts** and **no servers of its own**. Your progress, statistics,
   achievements, settings, Energy Credits and cosmetics are stored **only on your device**.
 - Mr. White Games does **not** receive, collect or sell your personal data.
-- The Android app can show **optional rewarded ads** from **Google AdMob**, only when you tap to
-  watch one. When ads are used, Google collects some data as described in section 4.
+- The Android app shows ads from **Google AdMob**: **optional rewarded ads** you tap to watch,
+  and an occasional full-screen ad between levels. When ads are used, Google collects some data as described in section 4.
 - Where the law requires it (for example in the European Economic Area, the UK and
   Switzerland), Google's consent form asks for your choice before any ad is requested, and you
   can change it at any time in **Settings → Privacy options (ads)**.
@@ -43,13 +43,17 @@ Mr. White Games.
 The country you may choose is only a flag shown on your profile; the game does not determine
 your location.
 
-## 3. Rewarded ads (Android app only)
+## 3. Ads (Android app only)
 
 The Android app offers optional **rewarded ads**: short videos you can choose to watch in
 exchange for in-game Energy Credits or to continue a level after losing all lives.
 
-- Ads are **only shown after you tap** a "watch ad" button. The game never shows ads
-  automatically.
+It also shows an occasional **full-screen ad between levels** (an interstitial ad), which you can
+close.
+
+- Rewarded ads are **only shown after you tap** a "watch ad" button.
+- Ads between levels appear **rarely**: at most once every 8 completed levels, at least 4 minutes
+  apart, never during a level and never during your first 30 minutes of play.
 - You never have to watch ads to play; every level can be played without them.
 - Rewards are in-game items only. They have no real-world or monetary value.
 - The web version of NEON ESCAPE shows no ads.
@@ -82,7 +86,8 @@ Whether ads are personalised depends on your consent choices and your device set
 
 ## 5. Your choices
 
-- **Don't watch ads.** No ad is shown unless you tap to watch one.
+- **Rewarded ads are optional.** No rewarded ad is shown unless you tap to watch one. Ads between
+  levels are occasional and can be closed.
 - **Consent.** Where required, Google's consent form lets you accept, refuse or manage
   purposes. If you refuse, the game keeps working; ads may be unavailable or non-personalised.
   Change your choice any time in **Settings → Privacy options (ads)** (shown when Google's

@@ -1,0 +1,35 @@
+import { levelFromMap } from './levelMap';
+
+/** Level 359 — World 4, hard bomb level, full board, long arrows, bomb arrows that clear their neighbours and armoured arrows, generated from tools/level-plan.json (seed 37300, attempt 6), score 78 (Very hard). */
+export default levelFromMap(
+  359,
+  [
+    'A^  W   W   W   W   W   C<  C   C   C   C   C   E<  E   E   E   E   E   E',
+    'A   W   G   G   G   G   G   G   G   G   G>  C   I^  S   K   K>  M^  i0  i0',
+    'A   W   G   e0  e0  c0  O^  C   C   C   Q^  C   I   S   K   S^  M   M   i0',
+    'A   W   G   a0  e0  c0  O   C   U^  C   Q   C   I   S   K   S   S   M   i0',
+    'A   Wv  G   a0  e0  c0  O   C   U   C   Q   C   I   S   K   K   S   M   i0',
+    'A   A   Y^  a0  e0  c0  O   C   U   C   C   C   I   S   S   S   S   M   i0',
+    'j0  j0  Y   a0v e0  c0v e0^ C   U   U   g0^ I   I   q0  q0  q0  q0  q0  i0v',
+    'H   j0  Y   Y   e0  e0  e0  C   C   U   g0  g0  g0  q0  n0  n0  n0  n0  n0',
+    'H   j0v k0< k0  k0  k0  o0  o0  l0^ U   U   U   g0  q0  m0< m0  m0  m0  n0v',
+    'H   o0< o0  o0  o0  o0  o0  p0^ l0  f   g0  g0  g0  q0v a   a   a   a   a>',
+    'H   q   d   d   d   d   d   p0  l0  f   b<  b   b   b   b   o   p   p   p',
+    'H   q   q   r   c<  c   dv  p0  l0  f   f   f   f   n   n   o   p   k   p',
+    'H   H   q   r   .   c   l0  p0  l0  e<  e   e   fv  e   n   o   p   k   p',
+    'h   H   q   r   i   c   l0  l0  l0  g<  g   e   e   e   n   o   p   k   p',
+    'hv  H   q   r   i   c   i   i>  j   j   j   j   j   j>  n   o   p   k   k>',
+    'H   H   q   r   i   i   i   l^  m   m   m   m   m   m>  nv  ov  pv  R   R',
+    'H   q<  q   rv  J   J   J   l   u   u   s<  s   y   y   y   y   y   y   R',
+    'H   H   H   z   z   z   J   l   u   v   v   s   y   x   x   x   x   y   R',
+    'X   X   H   z   t^  J   J   l   uv  vv  s   s   x   x   w   w>  xv  y   R',
+    'X   F   H   z   t   J   f0  l   B   B   Z   N   N   N   N   N   N   yv  R',
+    'X   F   H   z   t   J   f0  l   B   B   Z   N   D   L   N   N   N   R   R',
+    'X   F   H   z   z>  J   f0  l   B   Bv  Z   N   Dv  L   N   P   b0  R   T',
+    'X   Fv  Hv  J<  J   J   f0  l   B   l   Z   N   L<  L   Nv  Pv  b0  Rv  Tv',
+    'X   X   X   X   X   X   f0  l   l   l   Z   Z   Z   Z   b0  b0  b0  b0  b0',
+    'V<  V   V   V   V   Xv  f0  f0  Z<  Z   Z   Z   Z   Z   b0v b0  b0  b0  b0',
+    'd0  d0  d0  d0  d0  d0  d0> f0  f0  f0  f0  f0  f0> h0  h0  h0  h0  h0  h0>',
+  ],
+  { revision: 1, tier: 'hard', curls: true, bombs: ['d', 'B', 'C', 'D', 'M'], armored: ['k', 'E', 'H', 'T'] },
+);

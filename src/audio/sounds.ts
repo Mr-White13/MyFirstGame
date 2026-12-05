@@ -19,7 +19,11 @@ export type SoundId =
   | 'claim'
   | 'achievement'
   | 'energy'
-  | 'promoted';
+  | 'promoted'
+  /** One step of holding an armoured arrow: a glass "tink", higher at each step. */
+  | 'crackTick'
+  /** The ice armour shatters at the end of the hold. */
+  | 'iceBreak';
 
 export interface SoundOptions {
   /** Chain position or star number: raises the pitch step by step. */
@@ -75,6 +79,58 @@ export function playTone(ctx: BaseAudioContext, out: AudioNode, tone: Tone): voi
   };
 }
 
+interface Noise {
+  readonly start: number;
+  readonly duration: number;
+  readonly gain: number;
+  readonly filter: BiquadFilterType;
+  readonly freq: number;
+  readonly q?: number;
+}
+
+const noiseBuffers = new WeakMap<BaseAudioContext, AudioBuffer>();
+
+/** One second of white noise per context, reused by every noise voice (deterministic: the same hiss every time). */
+function noiseBuffer(ctx: BaseAudioContext): AudioBuffer {
+  let buffer = noiseBuffers.get(ctx);
+  if (!buffer) {
+    buffer = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
+    const data = buffer.getChannelData(0);
+    let seed = 0x9e3779b9;
+    for (let i = 0; i < data.length; i++) {
+      seed = (seed * 1664525 + 1013904223) >>> 0;
+      data[i] = (seed / 0xffffffff) * 2 - 1;
+    }
+    noiseBuffers.set(ctx, buffer);
+  }
+  return buffer;
+}
+
+/** A short burst of filtered noise into `out` (the crack of ice). Nodes disconnect themselves when finished. */
+function playNoise(ctx: BaseAudioContext, out: AudioNode, n: Noise): void {
+  const src = ctx.createBufferSource();
+  src.buffer = noiseBuffer(ctx);
+  src.loop = true;
+  const filter = ctx.createBiquadFilter();
+  filter.type = n.filter;
+  filter.frequency.setValueAtTime(n.freq, n.start);
+  filter.Q.value = n.q ?? 1;
+  const env = ctx.createGain();
+  env.gain.setValueAtTime(0, n.start);
+  env.gain.linearRampToValueAtTime(n.gain, n.start + 0.004);
+  env.gain.exponentialRampToValueAtTime(0.0001, n.start + n.duration);
+  src.connect(filter);
+  filter.connect(env);
+  env.connect(out);
+  src.start(n.start);
+  src.stop(n.start + n.duration + 0.02);
+  src.onended = () => {
+    src.disconnect();
+    filter.disconnect();
+    env.disconnect();
+  };
+}
+
 /** A minor pentatonic scale from A4: chain reactions climb it, so long chains sound musical, not repetitive. */
 const PENTATONIC = [440, 523.25, 587.33, 659.25, 783.99, 880, 1046.5];
 
@@ -88,6 +144,32 @@ export function playSound(ctx: BaseAudioContext, out: AudioNode, id: SoundId, t:
     case 'tap':
       playTone(ctx, out, { freq: 1240, to: 980, start: t, duration: 0.06, gain: 0.12 });
       return 0.06;
+
+    case 'crackTick': {
+      // Crystal glass, as in the 3D game: a bell with inharmonic partials, a minor third higher at each step.
+      const f = 1760 * Math.pow(2, (step * 3) / 12);
+      playTone(ctx, out, { freq: f, start: t, duration: 0.22, gain: 0.09, attack: 0.002 });
+      playTone(ctx, out, { freq: f * 2.76, start: t, duration: 0.1, gain: 0.035, attack: 0.002 });
+      playTone(ctx, out, { freq: f * 5.4, start: t, duration: 0.05, gain: 0.015, attack: 0.001 });
+      playNoise(ctx, out, { start: t, duration: 0.012, gain: 0.08, filter: 'highpass', freq: 5000 });
+      return 0.22;
+    }
+
+    case 'iceBreak': {
+      // The ice breaks, then shards tinkle down at fixed pseudo-random pitches (the same every time).
+      playNoise(ctx, out, { start: t, duration: 0.18, gain: 0.3, filter: 'highpass', freq: 3500 });
+      playNoise(ctx, out, { start: t, duration: 0.08, gain: 0.2, filter: 'bandpass', freq: 1500, q: 1.5 });
+      let seed = 21;
+      const random = () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296;
+      for (let i = 0; i < 16; i++) {
+        const at = 0.02 + Math.pow(random(), 1.6) * 0.75;
+        const f = 2200 + random() * 4200;
+        const g = Math.max(0.008, 0.05 * (1 - at / 0.9));
+        playTone(ctx, out, { freq: f, start: t + at, duration: 0.12 + random() * 0.15, gain: g, attack: 0.001 });
+        playTone(ctx, out, { freq: f * 2.76, start: t + at, duration: 0.05, gain: Math.max(0.004, g * 0.35), attack: 0.001 });
+      }
+      return 0.95;
+    }
 
     case 'release':
       // A quick upward glide: the arrow "zips" off the board.
@@ -196,4 +278,6 @@ export const SOUND_GAP_MS: Readonly<Record<SoundId, number>> = {
   achievement: 700,
   energy: 60,
   promoted: 1000,
+  crackTick: 40,
+  iceBreak: 150,
 };

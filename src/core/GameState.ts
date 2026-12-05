@@ -1,6 +1,8 @@
 import { Grid } from './Grid';
 import { validateLevel } from './levelValidation';
-import { checkExitPath } from './PathChecker';
+import { headOf } from './Arrow';
+import { checkExitPath, exitRay, traceExit, type ExitTrace } from './PathChecker';
+import { routeTo } from './solver';
 import {
   BONUS_CLEARS,
   BONUS_COOLDOWN,
@@ -8,6 +10,7 @@ import {
   STREAK_TAPS,
   STREAK_WINDOW_MS,
   type ArrowData,
+  type Fixture,
   type GameSnapshot,
   type LevelData,
   type LevelStatus,
@@ -75,6 +78,19 @@ export interface GameStateOptions {
  *   lives resets the streak and the cooldown. Bonus clears cost nothing and
  *   are not player moves. No randomness: the same taps at the same times
  *   always give the same result.
+ * - Core Arrow (ArrowData.core, at most one per level): when it leaves the
+ *   board, by a tap or a chain release, every arrow still on the board
+ *   leaves with it (after the move's chain and bonus), so the board is empty
+ *   and the level is won. A streak bonus never takes the core, and none
+ *   fires on the move the core leaves. These clears cost nothing and are not
+ *   player moves.
+ * - Bombs (ArrowData.bomb): whenever a bomb leaves the board, every arrow
+ *   touching its body side by side is destroyed (bombs among them explode in
+ *   turn), counted in `blastClears` and listed in the move's `blast`.
+ * - Armour (ArrowData.armored): the first tap on an armoured arrow with a
+ *   clear way out only cracks the armour (result `cracked`; no life lost, the
+ *   streak untouched); the next tap clears it. Chain releases and blasts
+ *   ignore armour; the streak bonus never takes an uncracked armoured arrow.
  * - The level is won when the board is empty and lost when lives reach 0.
  * - Continue (a rewarded ad on Game Over): revive() makes a lost level
  *   playable again with one life. restoreLife() gives back one lost life
@@ -99,6 +115,14 @@ export class GameState {
   private directClears = 0;
   private autoClears = 0;
   private bonusClears = 0;
+  private coreClears = 0;
+  private blastClears = 0;
+  /** Armoured arrows whose armour has cracked. */
+  private readonly cracked = new Set<string>();
+  /** Arrows destroyed by bombs during the current move. */
+  private blasts: Removal[] = [];
+  /** Off while the core's collapse empties the board: no bomb goes off then. */
+  private explosions = true;
   /** Clock times of the recent successful manual taps (at most STREAK_TAPS, oldest first). */
   private tapTimes: number[] = [];
   /** Successful manual clears still needed before another bonus can fire. */
@@ -120,7 +144,7 @@ export class GameState {
     this.clock = options.clock ?? (() => performance.now());
     if (this.validate) validateLevel(level);
     this.level = level;
-    this.grid = new Grid(level.rows, level.cols);
+    this.grid = new Grid(level.rows, level.cols, level.fixtures);
     this.reset();
   }
 
@@ -129,7 +153,7 @@ export class GameState {
     if (this.validate) validateLevel(level);
     this.level = level;
     this.startingLives = this.livesFor(level);
-    this.grid = new Grid(level.rows, level.cols);
+    this.grid = new Grid(level.rows, level.cols, level.fixtures);
     this.reset();
   }
 
@@ -248,6 +272,10 @@ export class GameState {
     this.directClears = 0;
     this.autoClears = 0;
     this.bonusClears = 0;
+    this.coreClears = 0;
+    this.blastClears = 0;
+    this.cracked.clear();
+    this.blasts = [];
     this.tapTimes = [];
     this.cooldown = 0;
     this.longestChain = 0;
@@ -312,6 +340,13 @@ export class GameState {
       return { ...blocked, lifeLost: true, failed: this.status === 'failed' };
     }
 
+    if (arrow.armored && !this.cracked.has(arrowId)) {
+      this.cracked.add(arrowId);
+      this.emit();
+      return { kind: 'cracked', arrowId };
+    }
+
+    this.blasts = [];
     this.remove(arrow);
     if (!this.replaying) this.removeListeners.forEach((l) => l(arrow, false));
     this.directClears++;
@@ -322,20 +357,25 @@ export class GameState {
     if (this.cooldown > 0) this.cooldown--;
     const chain = this.resolveChain();
     let bonus: Removal[] = [];
-    if (this.tapTimes.length >= STREAK_TAPS && this.cooldown === 0) {
+    if (this.tapTimes.length >= STREAK_TAPS && this.cooldown === 0 && !this.coreLeft()) {
       bonus = this.resolveBonus();
       if (bonus.length > 0) {
         this.resetStreak(); // the next bonus needs a new streak...
         this.cooldown = BONUS_COOLDOWN; // ...and BONUS_COOLDOWN more clears of the player's own
       }
     }
-    const bonusChain = bonus.length > 0 ? this.resolveChain() : [];
+    const bonusChain = bonus.length > 0 || this.blasts.length > 0 ? this.resolveChain() : [];
+    const blast = this.blasts;
+    this.blasts = [];
     this.autoClears += chain.length + bonusChain.length;
+    this.blastClears += blast.length;
     this.bonusClears += bonus.length;
     this.longestChain = Math.max(this.longestChain, chain.length + bonusChain.length);
+    const collapse = this.coreLeft() ? this.resolveCollapse() : [];
+    this.coreClears += collapse.length;
     if (this.arrows.size === 0) this.status = 'won';
     this.emit();
-    return { kind: 'cleared', arrowId, exitPath: check.path, chain, bonus, bonusChain, won: this.status === 'won' };
+    return { kind: 'cleared', arrowId, exitPath: check.path, chain, bonus, bonusChain, collapse, blast, won: this.status === 'won' };
   }
 
   snapshot(): GameSnapshot {
@@ -347,6 +387,8 @@ export class GameState {
       directClears: this.directClears,
       autoClears: this.autoClears,
       bonusClears: this.bonusClears,
+      coreClears: this.coreClears,
+      blastClears: this.blastClears,
       streak: this.tapTimes.length,
       streakAt: this.tapTimes.at(-1) ?? null,
       bonusCooldown: this.cooldown,
@@ -386,6 +428,39 @@ export class GameState {
     this.grid.remove(arrow);
     this.arrows.delete(arrow.id);
     this.activated.delete(arrow.id);
+    if (arrow.bomb && this.explosions) this.explode(arrow);
+  }
+
+  /**
+   * A bomb has left: every arrow with a cell next to one of its cells is
+   * destroyed, in level-data order (a bomb among them explodes in turn,
+   * through remove). Each is recorded in this move's blasts.
+   */
+  private explode(bomb: ArrowData): void {
+    const hit = new Set<string>();
+    for (const c of bomb.cells) {
+      for (const n of [
+        { row: c.row - 1, col: c.col },
+        { row: c.row + 1, col: c.col },
+        { row: c.row, col: c.col - 1 },
+        { row: c.row, col: c.col + 1 },
+      ]) {
+        const id = this.grid.occupantAt(n);
+        if (id !== undefined) hit.add(id);
+      }
+    }
+    for (const id of [...hit].sort((a, b) => this.order.get(a)! - this.order.get(b)!)) {
+      const victim = this.arrows.get(id);
+      if (!victim) continue; // an earlier blast in this chain already took it
+      this.blasts.push({ arrowId: id, exitPath: [] });
+      this.remove(victim);
+      if (!this.replaying) this.removeListeners.forEach((l) => l(victim, true));
+    }
+  }
+
+  /** True once an armoured arrow's armour has cracked (it then leaves on the next tap). */
+  isCracked(arrowId: string): boolean {
+    return this.cracked.has(arrowId);
   }
 
   /**
@@ -422,14 +497,92 @@ export class GameState {
    * arrow only frees cells, so each one is still removable when its turn comes.
    */
   private resolveBonus(): Removal[] {
-    const removable = this.level.arrows.filter((a) => this.arrows.has(a.id) && !this.activated.has(a.id) && checkExitPath(this.grid, a).clear);
+    const removable = this.level.arrows.filter(
+      (a) => !a.core && !(a.armored && !this.cracked.has(a.id)) && this.arrows.has(a.id) && !this.activated.has(a.id) && checkExitPath(this.grid, a).clear,
+    );
     if (removable.length < BONUS_CLEARS || this.arrows.size - 1 < BONUS_CLEARS) return [];
-    return removable.slice(0, BONUS_CLEARS).map((arrow) => {
+    return removable.slice(0, BONUS_CLEARS).flatMap((arrow) => {
+      if (!this.arrows.has(arrow.id)) return []; // a bomb in this bonus already destroyed it
       const check = checkExitPath(this.grid, arrow);
       this.remove(arrow);
       if (!this.replaying) this.removeListeners.forEach((l) => l(arrow, true));
-      return { arrowId: arrow.id, exitPath: check.path };
+      return [{ arrowId: arrow.id, exitPath: check.path }];
     });
+  }
+
+  /** True once the level's Core Arrow has left the board (false on a level without one). */
+  private coreLeft(): boolean {
+    const core = this.level.arrows.find((a) => a.core);
+    return core !== undefined && !this.arrows.has(core.id);
+  }
+
+  /**
+   * The core has left: every arrow still on the board leaves too, in
+   * level-data order, along its exit line (they go together, so nothing
+   * blocks them). Empties the board.
+   */
+  private resolveCollapse(): Removal[] {
+    this.explosions = false;
+    try {
+      return this.getArrows().map((arrow) => {
+        this.remove(arrow);
+        if (!this.replaying) this.removeListeners.forEach((l) => l(arrow, true));
+        return { arrowId: arrow.id, exitPath: exitRay(headOf(arrow), arrow.direction, this.level.rows, this.level.cols, (c) => this.grid.fixtureAt(c)) };
+      });
+    } finally {
+      this.explosions = true;
+    }
+  }
+
+  /**
+   * The Core Arrow's route on the current board: the ids of every arrow that
+   * still has to leave before the core can (everything on its exit line, then
+   * everything on their exit lines, and so on), in level-data order. Empty
+   * when the core is free now, or when the level has no core (or it is gone).
+   * Arrows only leave the board, so each of them is necessary and together
+   * they are enough: the core can be reached in exactly this many clears
+   * (fewer taps when a bomb clears some of them).
+   */
+  coreRoute(): string[] {
+    const core = this.level.arrows.find((a) => a.core);
+    if (!core || !this.arrows.has(core.id)) return [];
+    return routeTo(core, this.grid, (id) => this.arrows.get(id)!, this.order);
+  }
+
+  /**
+   * An arrow's way out on this board, ignoring other arrows: where mirrors
+   * turn it and the direction it finally leaves in (see traceExit). Drawing
+   * only; the rules check the way out with checkExitPath.
+   */
+  exitTrace(arrow: ArrowData): ExitTrace {
+    return traceExit(headOf(arrow), arrow.direction, this.level.rows, this.level.cols, (c) => this.grid.fixtureAt(c));
+  }
+
+  /**
+   * The level's keys (ids of arrows that lock another), each with its pair
+   * number in the order the locked arrows appear in the level data, so a key
+   * and its padlocks share a colour for the whole attempt. Drawing only.
+   */
+  lockPairs(): ReadonlyMap<string, number> {
+    const pairs = new Map<string, number>();
+    for (const a of this.level.arrows) if (a.lockedBy !== undefined && !pairs.has(a.lockedBy)) pairs.set(a.lockedBy, pairs.size);
+    return pairs;
+  }
+
+  /** The wall or mirror on a cell, if any. */
+  fixtureAt(row: number, col: number): Fixture | undefined {
+    return this.grid.fixtureAt({ row, col });
+  }
+
+  /** The level's walls and mirrors (none on most levels). */
+  get fixtures(): readonly Fixture[] {
+    return this.level.fixtures ?? [];
+  }
+
+  /** The Core Arrow's id while it is on the board, else null. */
+  get coreId(): string | null {
+    const core = this.level.arrows.find((a) => a.core);
+    return core && this.arrows.has(core.id) ? core.id : null;
   }
 
   private resetStreak(): void {

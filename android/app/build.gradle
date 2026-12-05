@@ -8,8 +8,9 @@ apply plugin: 'com.android.application'
 def appVersionName = new JsonSlurper().parse(rootProject.file('../package.json')).version
 // versionCode: a whole number Google Play requires to go UP with every upload (never reuse one).
 // 1 = version 1.0.0, the first upload. 2 = 1.0.0 with the optional portrait feature (closed test).
+// 3 = 1.1.0 (closed test, test ads). 4 = 1.1.0 with production AdMob ads (store build).
 // Raise it by 1 for each new upload.
-def appVersionCode = 3
+def appVersionCode = 4
 
 // AdMob App ID for the manifest, from src/ads/adIds.json (the game reads the same file).
 // Test IDs unless the build is made with -PadMode=production (npm run android:bundle:production-ads).
@@ -58,6 +59,13 @@ android {
         }
     }
     buildTypes {
+        // Debug APKs (npm run android:apk, android:apk:unlocked) are testing builds: their own
+        // package and name ("NEON TEST", see src/debug/res), so they install next to the
+        // Google Play game, with their own save, instead of clashing with it.
+        debug {
+            applicationIdSuffix ".test"
+            versionNameSuffix "-test"
+        }
         release {
             // Never debuggable (the default for release, stated so it can't drift).
             debuggable false

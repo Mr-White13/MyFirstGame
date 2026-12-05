@@ -70,10 +70,12 @@ function setup(backend: RewardedAdBackend = fakeBackend(), store = new MemorySto
 }
 
 describe('rewarded ads: configuration', () => {
-  it('uses Google test IDs only, with the production configuration empty', () => {
+  it('uses Google test IDs in every normal build; the production IDs are the real AdMob account, used only on purpose', () => {
     expect(ACTIVE_AD_CONFIG).toBe(TEST_AD_CONFIG);
-    expect(TEST_AD_CONFIG).toEqual({ appId: 'ca-app-pub-3940256099942544~3347511713', rewardedUnitId: 'ca-app-pub-3940256099942544/5224354917', isTesting: true, testDeviceIds: [] });
-    expect(PRODUCTION_AD_CONFIG).toBeNull();
+    expect(TEST_AD_CONFIG).toEqual({ appId: 'ca-app-pub-3940256099942544~3347511713', rewardedUnitId: 'ca-app-pub-3940256099942544/5224354917', interstitialUnitId: 'ca-app-pub-3940256099942544/1033173712', isTesting: true, testDeviceIds: [] });
+    // The real account (publisher pub-5310169734054057): only `npm run android:bundle:production-ads` uses it.
+    expect(PRODUCTION_AD_CONFIG).toMatchObject({ appId: 'ca-app-pub-5310169734054057~8589723768', rewardedUnitId: 'ca-app-pub-5310169734054057/3513364748', interstitialUnitId: 'ca-app-pub-5310169734054057/2806787732', isTesting: false });
+    expect(PRODUCTION_AD_CONFIG!.appId).not.toBe(TEST_AD_CONFIG.appId);
     expect([REWARDED_AD_CREDITS, MAX_REWARDED_ADS_PER_DAY]).toEqual([50, 5]);
   });
 

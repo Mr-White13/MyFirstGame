@@ -30909,5 +30909,10151 @@
    "deceptiveArrows": 0,
    "riskScore": 100
   }
+ },
+ {
+  "id": 301,
+  "exact": {
+   "rows": 9,
+   "cols": 7,
+   "arrows": 15,
+   "density": 0.6349206349206349,
+   "meanLength": 2.6666666666666665,
+   "largestEmptySquare": 1,
+   "initialFree": 5,
+   "blockedShare": 0.6666666666666667,
+   "blockingRelations": 14,
+   "maxBlockers": 3,
+   "longRangeBlocks": 5,
+   "depth": 5,
+   "waves": [
+    5,
+    5,
+    2,
+    2,
+    1
+   ],
+   "turns": 0,
+   "ambiguousJoins": 0
+  },
+  "estimated": {
+   "averageChoices": 3.402,
+   "averageFreeShare": 0.510160119510117,
+   "bottleneckShare": 0.2382237484737486,
+   "wrongTapsPerMove": 1.0151206349206379
+  },
+  "components": [
+   {
+    "name": "search",
+    "value": 0.33667662353660927,
+    "weight": 35
+   },
+   {
+    "name": "depth",
+    "value": 0.4444444444444444,
+    "weight": 20
+   },
+   {
+    "name": "entanglement",
+    "value": 0.3835616438356164,
+    "weight": 15
+   },
+   {
+    "name": "long-range",
+    "value": 0.35714285714285715,
+    "weight": 10
+   },
+   {
+    "name": "size",
+    "value": 0.42857142857142855,
+    "weight": 10
+   },
+   {
+    "name": "visual",
+    "value": 0.38095238095238093,
+    "weight": 10
+   }
+  ],
+  "score": 38,
+  "category": "Medium",
+  "lives": {
+   "random": {
+    "expectedMistakes": 5.785,
+    "winRate": 0.055,
+    "averageChainClears": 4.145
+   },
+   "nearSighted": {
+    "expectedMistakes": 3.08,
+    "winRate": 0.295,
+    "averageChainClears": 2.35
+   },
+   "deceptiveArrows": 5,
+   "riskScore": 80
+  }
+ },
+ {
+  "id": 302,
+  "exact": {
+   "rows": 18,
+   "cols": 13,
+   "arrows": 34,
+   "density": 1,
+   "meanLength": 6.882352941176471,
+   "largestEmptySquare": 0,
+   "initialFree": 3,
+   "blockedShare": 0.9117647058823529,
+   "blockingRelations": 103,
+   "maxBlockers": 11,
+   "longRangeBlocks": 60,
+   "depth": 18,
+   "waves": [
+    3,
+    1,
+    3,
+    5,
+    4,
+    1,
+    3,
+    2,
+    3,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "turns": 55,
+   "ambiguousJoins": 0
+  },
+  "estimated": {
+   "averageChoices": 2.4902941176470588,
+   "averageFreeShare": 0.1949638465062882,
+   "bottleneckShare": 0.04340518660320347,
+   "wrongTapsPerMove": 4.370866071428553
+  },
+  "components": [
+   {
+    "name": "search",
+    "value": 0.6860709395588447,
+    "weight": 35
+   },
+   {
+    "name": "depth",
+    "value": 0.7727272727272727,
+    "weight": 20
+   },
+   {
+    "name": "entanglement",
+    "value": 0.6688311688311688,
+    "weight": 15
+   },
+   {
+    "name": "long-range",
+    "value": 0.5825242718446602,
+    "weight": 10
+   },
+   {
+    "name": "size",
+    "value": 0.6296296296296297,
+    "weight": 10
+   },
+   {
+    "name": "visual",
+    "value": 0.8471910112359551,
+    "weight": 10
+   }
+  ],
+  "score": 70,
+  "category": "Very hard",
+  "lives": {
+   "random": {
+    "expectedMistakes": 26.28,
+    "winRate": 0,
+    "averageChainClears": 23.555
+   },
+   "nearSighted": {
+    "expectedMistakes": 6.505,
+    "winRate": 0,
+    "averageChainClears": 3.615
+   },
+   "deceptiveArrows": 0,
+   "riskScore": 100
+  }
+ },
+ {
+  "id": 303,
+  "exact": {
+   "rows": 18,
+   "cols": 13,
+   "arrows": 34,
+   "density": 1,
+   "meanLength": 6.882352941176471,
+   "largestEmptySquare": 0,
+   "initialFree": 3,
+   "blockedShare": 0.9117647058823529,
+   "blockingRelations": 113,
+   "maxBlockers": 8,
+   "longRangeBlocks": 67,
+   "depth": 19,
+   "waves": [
+    3,
+    3,
+    3,
+    1,
+    2,
+    1,
+    2,
+    4,
+    3,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "turns": 55,
+   "ambiguousJoins": 0
+  },
+  "estimated": {
+   "averageChoices": 2.1854411764705883,
+   "averageFreeShare": 0.18302211474637425,
+   "bottleneckShare": 0.03746412625112963,
+   "wrongTapsPerMove": 4.8799320728290985
+  },
+  "components": [
+   {
+    "name": "search",
+    "value": 0.7092994554555857,
+    "weight": 35
+   },
+   {
+    "name": "depth",
+    "value": 0.782608695652174,
+    "weight": 20
+   },
+   {
+    "name": "entanglement",
+    "value": 0.6890243902439024,
+    "weight": 15
+   },
+   {
+    "name": "long-range",
+    "value": 0.5929203539823009,
+    "weight": 10
+   },
+   {
+    "name": "size",
+    "value": 0.6296296296296297,
+    "weight": 10
+   },
+   {
+    "name": "visual",
+    "value": 0.8471910112359551,
+    "weight": 10
+   }
+  ],
+  "score": 72,
+  "category": "Very hard",
+  "lives": {
+   "random": {
+    "expectedMistakes": 26.555,
+    "winRate": 0,
+    "averageChainClears": 22.95
+   },
+   "nearSighted": {
+    "expectedMistakes": 8.435,
+    "winRate": 0,
+    "averageChainClears": 5.665
+   },
+   "deceptiveArrows": 0,
+   "riskScore": 100
+  }
+ },
+ {
+  "id": 304,
+  "exact": {
+   "rows": 22,
+   "cols": 16,
+   "arrows": 49,
+   "density": 1,
+   "meanLength": 7.183673469387755,
+   "largestEmptySquare": 0,
+   "initialFree": 3,
+   "blockedShare": 0.9387755102040817,
+   "blockingRelations": 186,
+   "maxBlockers": 11,
+   "longRangeBlocks": 113,
+   "depth": 27,
+   "waves": [
+    3,
+    4,
+    3,
+    3,
+    3,
+    3,
+    4,
+    1,
+    1,
+    1,
+    2,
+    2,
+    1,
+    1,
+    2,
+    1,
+    1,
+    1,
+    2,
+    3,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "turns": 85,
+   "ambiguousJoins": 0
+  },
+  "estimated": {
+   "averageChoices": 2.21765306122449,
+   "averageFreeShare": 0.1362107664570479,
+   "bottleneckShare": 0.035226215357613,
+   "wrongTapsPerMove": 7.001934888241011
+  },
+  "components": [
+   {
+    "name": "search",
+    "value": 0.7778255425272464,
+    "weight": 35
+   },
+   {
+    "name": "depth",
+    "value": 0.8387096774193549,
+    "weight": 20
+   },
+   {
+    "name": "entanglement",
+    "value": 0.7167630057803468,
+    "weight": 15
+   },
+   {
+    "name": "long-range",
+    "value": 0.6075268817204301,
+    "weight": 10
+   },
+   {
+    "name": "size",
+    "value": 0.7101449275362319,
+    "weight": 10
+   },
+   {
+    "name": "visual",
+    "value": 0.853731343283582,
+    "weight": 10
+   }
+  ],
+  "score": 76,
+  "category": "Very hard",
+  "lives": {
+   "random": {
+    "expectedMistakes": 39.97,
+    "winRate": 0,
+    "averageChainClears": 35.8
+   },
+   "nearSighted": {
+    "expectedMistakes": 14.59,
+    "winRate": 0,
+    "averageChainClears": 7.2
+   },
+   "deceptiveArrows": 0,
+   "riskScore": 100
+  }
+ },
+ {
+  "id": 305,
+  "exact": {
+   "rows": 18,
+   "cols": 13,
+   "arrows": 32,
+   "density": 1,
+   "meanLength": 7.3125,
+   "largestEmptySquare": 0,
+   "initialFree": 3,
+   "blockedShare": 0.90625,
+   "blockingRelations": 87,
+   "maxBlockers": 7,
+   "longRangeBlocks": 45,
+   "depth": 18,
+   "waves": [
+    3,
+    3,
+    2,
+    3,
+    3,
+    4,
+    2,
+    1,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "turns": 59,
+   "ambiguousJoins": 0
+  },
+  "estimated": {
+   "averageChoices": 2.1615625,
+   "averageFreeShare": 0.18590365706761122,
+   "bottleneckShare": 0.06403803300803651,
+   "wrongTapsPerMove": 4.396884672619056
+  },
+  "components": [
+   {
+    "name": "search",
+    "value": 0.6873478103238734,
+    "weight": 35
+   },
+   {
+    "name": "depth",
+    "value": 0.7727272727272727,
+    "weight": 20
+   },
+   {
+    "name": "entanglement",
+    "value": 0.6444444444444445,
+    "weight": 15
+   },
+   {
+    "name": "long-range",
+    "value": 0.5172413793103449,
+    "weight": 10
+   },
+   {
+    "name": "size",
+    "value": 0.6153846153846154,
+    "weight": 10
+   },
+   {
+    "name": "visual",
+    "value": 0.8593406593406594,
+    "weight": 10
+   }
+  ],
+  "score": 69,
+  "category": "Hard",
+  "lives": {
+   "random": {
+    "expectedMistakes": 24.265,
+    "winRate": 0,
+    "averageChainClears": 21.23
+   },
+   "nearSighted": {
+    "expectedMistakes": 5.075,
+    "winRate": 0,
+    "averageChainClears": 3.275
+   },
+   "deceptiveArrows": 0,
+   "riskScore": 100
+  }
+ },
+ {
+  "id": 306,
+  "exact": {
+   "rows": 18,
+   "cols": 13,
+   "arrows": 33,
+   "density": 1,
+   "meanLength": 7.090909090909091,
+   "largestEmptySquare": 0,
+   "initialFree": 2,
+   "blockedShare": 0.9393939393939394,
+   "blockingRelations": 114,
+   "maxBlockers": 8,
+   "longRangeBlocks": 65,
+   "depth": 25,
+   "waves": [
+    2,
+    1,
+    3,
+    1,
+    1,
+    1,
+    1,
+    2,
+    1,
+    2,
+    1,
+    2,
+    1,
+    1,
+    1,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2
+   ],
+   "turns": 51,
+   "ambiguousJoins": 0
+  },
+  "estimated": {
+   "averageChoices": 1.4762121212121213,
+   "averageFreeShare": 0.1610525394599219,
+   "bottleneckShare": 0.03285017282909958,
+   "wrongTapsPerMove": 6.347664141414141
+  },
+  "components": [
+   {
+    "name": "search",
+    "value": 0.7604120187253738,
+    "weight": 35
+   },
+   {
+    "name": "depth",
+    "value": 0.8275862068965517,
+    "weight": 20
+   },
+   {
+    "name": "entanglement",
+    "value": 0.6972477064220183,
+    "weight": 15
+   },
+   {
+    "name": "long-range",
+    "value": 0.5701754385964912,
+    "weight": 10
+   },
+   {
+    "name": "size",
+    "value": 0.6226415094339622,
+    "weight": 10
+   },
+   {
+    "name": "visual",
+    "value": 0.8428571428571429,
+    "weight": 10
+   }
+  ],
+  "score": 74,
+  "category": "Very hard",
+  "lives": {
+   "random": {
+    "expectedMistakes": 27.275,
+    "winRate": 0,
+    "averageChainClears": 23.355
+   },
+   "nearSighted": {
+    "expectedMistakes": 7.28,
+    "winRate": 0,
+    "averageChainClears": 5.295
+   },
+   "deceptiveArrows": 0,
+   "riskScore": 100
+  }
+ },
+ {
+  "id": 307,
+  "exact": {
+   "rows": 26,
+   "cols": 19,
+   "arrows": 72,
+   "density": 1,
+   "meanLength": 6.861111111111111,
+   "largestEmptySquare": 0,
+   "initialFree": 5,
+   "blockedShare": 0.9305555555555556,
+   "blockingRelations": 299,
+   "maxBlockers": 16,
+   "longRangeBlocks": 200,
+   "depth": 38,
+   "waves": [
+    5,
+    6,
+    6,
+    4,
+    3,
+    2,
+    2,
+    1,
+    2,
+    4,
+    4,
+    1,
+    1,
+    1,
+    2,
+    2,
+    2,
+    1,
+    1,
+    2,
+    1,
+    2,
+    1,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "turns": 122,
+   "ambiguousJoins": 0
+  },
+  "estimated": {
+   "averageChoices": 2.7979861111111113,
+   "averageFreeShare": 0.10542853280767792,
+   "bottleneckShare": 0.02401260699890241,
+   "wrongTapsPerMove": 8.82771380972427
+  },
+  "components": [
+   {
+    "name": "search",
+    "value": 0.8152888010205979,
+    "weight": 35
+   },
+   {
+    "name": "depth",
+    "value": 0.8809523809523809,
+    "weight": 20
+   },
+   {
+    "name": "entanglement",
+    "value": 0.7346437346437347,
+    "weight": 15
+   },
+   {
+    "name": "long-range",
+    "value": 0.6688963210702341,
+    "weight": 10
+   },
+   {
+    "name": "size",
+    "value": 0.782608695652174,
+    "weight": 10
+   },
+   {
+    "name": "visual",
+    "value": 0.8515463917525773,
+    "weight": 10
+   }
+  ],
+  "score": 80,
+  "category": "Very hard",
+  "lives": {
+   "random": {
+    "expectedMistakes": 58.8,
+    "winRate": 0,
+    "averageChainClears": 52.785
+   },
+   "nearSighted": {
+    "expectedMistakes": 19.255,
+    "winRate": 0,
+    "averageChainClears": 8.505
+   },
+   "deceptiveArrows": 0,
+   "riskScore": 100
+  }
+ },
+ {
+  "id": 308,
+  "exact": {
+   "rows": 22,
+   "cols": 16,
+   "arrows": 46,
+   "density": 1,
+   "meanLength": 7.6521739130434785,
+   "largestEmptySquare": 0,
+   "initialFree": 2,
+   "blockedShare": 0.9565217391304348,
+   "blockingRelations": 171,
+   "maxBlockers": 10,
+   "longRangeBlocks": 108,
+   "depth": 27,
+   "waves": [
+    2,
+    4,
+    2,
+    2,
+    2,
+    1,
+    1,
+    4,
+    1,
+    2,
+    2,
+    4,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    1
+   ],
+   "turns": 96,
+   "ambiguousJoins": 0
+  },
+  "estimated": {
+   "averageChoices": 2.059565217391304,
+   "averageFreeShare": 0.14989126160394564,
+   "bottleneckShare": 0.027744358771053253,
+   "wrongTapsPerMove": 7.233073498964825
+  },
+  "components": [
+   {
+    "name": "search",
+    "value": 0.7833874061303389,
+    "weight": 35
+   },
+   {
+    "name": "depth",
+    "value": 0.8387096774193549,
+    "weight": 20
+   },
+   {
+    "name": "entanglement",
+    "value": 0.7125,
+    "weight": 15
+   },
+   {
+    "name": "long-range",
+    "value": 0.631578947368421,
+    "weight": 10
+   },
+   {
+    "name": "size",
+    "value": 0.696969696969697,
+    "weight": 10
+   },
+   {
+    "name": "visual",
+    "value": 0.8704225352112676,
+    "weight": 10
+   }
+  ],
+  "score": 77,
+  "category": "Very hard",
+  "lives": {
+   "random": {
+    "expectedMistakes": 38.365,
+    "winRate": 0,
+    "averageChainClears": 34.225
+   },
+   "nearSighted": {
+    "expectedMistakes": 13.66,
+    "winRate": 0,
+    "averageChainClears": 7.96
+   },
+   "deceptiveArrows": 0,
+   "riskScore": 100
+  }
+ },
+ {
+  "id": 309,
+  "exact": {
+   "rows": 22,
+   "cols": 16,
+   "arrows": 44,
+   "density": 1,
+   "meanLength": 8,
+   "largestEmptySquare": 0,
+   "initialFree": 3,
+   "blockedShare": 0.9318181818181819,
+   "blockingRelations": 143,
+   "maxBlockers": 10,
+   "longRangeBlocks": 86,
+   "depth": 25,
+   "waves": [
+    3,
+    2,
+    2,
+    3,
+    3,
+    3,
+    2,
+    4,
+    2,
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    1,
+    2,
+    1,
+    1,
+    1,
+    2,
+    1,
+    1,
+    1,
+    1
+   ],
+   "turns": 88,
+   "ambiguousJoins": 0
+  },
+  "estimated": {
+   "averageChoices": 2.1039772727272728,
+   "averageFreeShare": 0.14965801997129233,
+   "bottleneckShare": 0.030046255803803643,
+   "wrongTapsPerMove": 6.6152706980519635
+  },
+  "components": [
+   {
+    "name": "search",
+    "value": 0.7678540732965908,
+    "weight": 35
+   },
+   {
+    "name": "depth",
+    "value": 0.8275862068965517,
+    "weight": 20
+   },
+   {
+    "name": "entanglement",
+    "value": 0.6842105263157895,
+    "weight": 15
+   },
+   {
+    "name": "long-range",
+    "value": 0.6013986013986014,
+    "weight": 10
+   },
+   {
+    "name": "size",
+    "value": 0.6875,
+    "weight": 10
+   },
+   {
+    "name": "visual",
+    "value": 0.8666666666666667,
+    "weight": 10
+   }
+  ],
+  "score": 75,
+  "category": "Very hard",
+  "lives": {
+   "random": {
+    "expectedMistakes": 36.205,
+    "winRate": 0,
+    "averageChainClears": 32.25
+   },
+   "nearSighted": {
+    "expectedMistakes": 12.045,
+    "winRate": 0,
+    "averageChainClears": 7.395
+   },
+   "deceptiveArrows": 0,
+   "riskScore": 100
+  }
+ },
+ {
+  "id": 310,
+  "exact": {
+   "rows": 30,
+   "cols": 22,
+   "arrows": 86,
+   "density": 1,
+   "meanLength": 7.674418604651163,
+   "largestEmptySquare": 0,
+   "initialFree": 7,
+   "blockedShare": 0.9186046511627907,
+   "blockingRelations": 439,
+   "maxBlockers": 16,
+   "longRangeBlocks": 312,
+   "depth": 43,
+   "waves": [
+    7,
+    5,
+    4,
+    4,
+    4,
+    2,
+    2,
+    2,
+    3,
+    3,
+    1,
+    1,
+    2,
+    2,
+    4,
+    2,
+    2,
+    3,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    2,
+    1,
+    1,
+    1,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "turns": 132,
+   "ambiguousJoins": 0
+  },
+  "estimated": {
+   "averageChoices": 2.5795930232558137,
+   "averageFreeShare": 0.09555944171823808,
+   "bottleneckShare": 0.017653862100509093,
+   "wrongTapsPerMove": 11.495707595053409
+  },
+  "components": [
+   {
+    "name": "search",
+    "value": 0.8518047322888752,
+    "weight": 35
+   },
+   {
+    "name": "depth",
+    "value": 0.8936170212765957,
+    "weight": 20
+   },
+   {
+    "name": "entanglement",
+    "value": 0.772887323943662,
+    "weight": 15
+   },
+   {
+    "name": "long-range",
+    "value": 0.7107061503416856,
+    "weight": 10
+   },
+   {
+    "name": "size",
+    "value": 0.8113207547169812,
+    "weight": 10
+   },
+   {
+    "name": "visual",
+    "value": 0.8422018348623853,
+    "weight": 10
+   }
+  ],
+  "score": 83,
+  "category": "Very hard",
+  "lives": {
+   "random": {
+    "expectedMistakes": 72.4,
+    "winRate": 0,
+    "averageChainClears": 68.895
+   },
+   "nearSighted": {
+    "expectedMistakes": 22.555,
+    "winRate": 0,
+    "averageChainClears": 17.6
+   },
+   "deceptiveArrows": 0,
+   "riskScore": 100
+  }
+ },
+ {
+  "id": 311,
+  "exact": {
+   "rows": 9,
+   "cols": 7,
+   "arrows": 9,
+   "density": 0.3492063492063492,
+   "meanLength": 2.4444444444444446,
+   "largestEmptySquare": 3,
+   "initialFree": 4,
+   "blockedShare": 0.5555555555555556,
+   "blockingRelations": 5,
+   "maxBlockers": 1,
+   "longRangeBlocks": 3,
+   "depth": 3,
+   "waves": [
+    4,
+    4,
+    1
+   ],
+   "turns": 0,
+   "ambiguousJoins": 0
+  },
+  "estimated": {
+   "averageChoices": 2.945,
+   "averageFreeShare": 0.6753496472663116,
+   "bottleneckShare": 0.40450992063492014,
+   "wrongTapsPerMove": 0.48368518518518494
+  },
+  "components": [
+   {
+    "name": "search",
+    "value": 0.1947449652920167,
+    "weight": 35
+   },
+   {
+    "name": "depth",
+    "value": 0.2857142857142857,
+    "weight": 20
+   },
+   {
+    "name": "entanglement",
+    "value": 0.2702702702702703,
+    "weight": 15
+   },
+   {
+    "name": "long-range",
+    "value": 0.6,
+    "weight": 10
+   },
+   {
+    "name": "size",
+    "value": 0.3103448275862069,
+    "weight": 10
+   },
+   {
+    "name": "visual",
+    "value": 0.2095238095238095,
+    "weight": 10
+   }
+  ],
+  "score": 28,
+  "category": "Easy–medium",
+  "lives": {
+   "random": {
+    "expectedMistakes": 2.65,
+    "winRate": 0.46,
+    "averageChainClears": 2.65
+   },
+   "nearSighted": {
+    "expectedMistakes": 1.48,
+    "winRate": 0.895,
+    "averageChainClears": 1.48
+   },
+   "deceptiveArrows": 3,
+   "riskScore": 28
+  }
+ },
+ {
+  "id": 312,
+  "exact": {
+   "rows": 18,
+   "cols": 13,
+   "arrows": 34,
+   "density": 0.9572649572649573,
+   "meanLength": 6.588235294117647,
+   "largestEmptySquare": 1,
+   "initialFree": 2,
+   "blockedShare": 0.9411764705882353,
+   "blockingRelations": 107,
+   "maxBlockers": 10,
+   "longRangeBlocks": 64,
+   "depth": 18,
+   "waves": [
+    2,
+    2,
+    3,
+    2,
+    2,
+    3,
+    2,
+    2,
+    3,
+    1,
+    2,
+    2,
+    2,
+    1,
+    1,
+    2,
+    1,
+    1
+   ],
+   "turns": 55,
+   "ambiguousJoins": 0
+  },
+  "estimated": {
+   "averageChoices": 2.106470588235294,
+   "averageFreeShare": 0.19258975561863495,
+   "bottleneckShare": 0.047408722976369944,
+   "wrongTapsPerMove": 5.02580917366947
+  },
+  "components": [
+   {
+    "name": "search",
+    "value": 0.7153352801702367,
+    "weight": 35
+   },
+   {
+    "name": "depth",
+    "value": 0.7727272727272727,
+    "weight": 20
+   },
+   {
+    "name": "entanglement",
+    "value": 0.6772151898734178,
+    "weight": 15
+   },
+   {
+    "name": "long-range",
+    "value": 0.5981308411214953,
+    "weight": 10
+   },
+   {
+    "name": "size",
+    "value": 0.6296296296296297,
+    "weight": 10
+   },
+   {
+    "name": "visual",
+    "value": 0.8215499855949293,
+    "weight": 10
+   }
+  ],
+  "score": 71,
+  "category": "Very hard",
+  "lives": {
+   "random": {
+    "expectedMistakes": 27.58,
+    "winRate": 0,
+    "averageChainClears": 27.58
+   },
+   "nearSighted": {
+    "expectedMistakes": 9.975,
+    "winRate": 0,
+    "averageChainClears": 9.975
+   },
+   "deceptiveArrows": 2,
+   "riskScore": 100
+  }
+ },
+ {
+  "id": 313,
+  "exact": {
+   "rows": 22,
+   "cols": 16,
+   "arrows": 48,
+   "density": 0.9630681818181818,
+   "meanLength": 7.0625,
+   "largestEmptySquare": 1,
+   "initialFree": 3,
+   "blockedShare": 0.9375,
+   "blockingRelations": 189,
+   "maxBlockers": 13,
+   "longRangeBlocks": 128,
+   "depth": 22,
+   "waves": [
+    3,
+    4,
+    5,
+    4,
+    3,
+    6,
+    2,
+    2,
+    1,
+    1,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    3,
+    2,
+    1
+   ],
+   "turns": 85,
+   "ambiguousJoins": 0
+  },
+  "estimated": {
+   "averageChoices": 2.7236458333333333,
+   "averageFreeShare": 0.1769301777192793,
+   "bottleneckShare": 0.049703476742815014,
+   "wrongTapsPerMove": 5.782208085317461
+  },
+  "components": [
+   {
+    "name": "search",
+    "value": 0.7430035308650561,
+    "weight": 35
+   },
+   {
+    "name": "depth",
+    "value": 0.8076923076923077,
+    "weight": 20
+   },
+   {
+    "name": "entanglement",
+    "value": 0.7241379310344828,
+    "weight": 15
+   },
+   {
+    "name": "long-range",
+    "value": 0.6772486772486772,
+    "weight": 10
+   },
+   {
+    "name": "size",
+    "value": 0.7058823529411765,
+    "weight": 10
+   },
+   {
+    "name": "visual",
+    "value": 0.8334800068352699,
+    "weight": 10
+   }
+  ],
+  "score": 75,
+  "category": "Very hard",
+  "lives": {
+   "random": {
+    "expectedMistakes": 38.09,
+    "winRate": 0,
+    "averageChainClears": 38.09
+   },
+   "nearSighted": {
+    "expectedMistakes": 14.88,
+    "winRate": 0,
+    "averageChainClears": 14.88
+   },
+   "deceptiveArrows": 2,
+   "riskScore": 100
+  }
+ },
+ {
+  "id": 314,
+  "exact": {
+   "rows": 18,
+   "cols": 13,
+   "arrows": 33,
+   "density": 0.9572649572649573,
+   "meanLength": 6.787878787878788,
+   "largestEmptySquare": 1,
+   "initialFree": 3,
+   "blockedShare": 0.9090909090909091,
+   "blockingRelations": 96,
+   "maxBlockers": 7,
+   "longRangeBlocks": 55,
+   "depth": 19,
+   "waves": [
+    3,
+    2,
+    1,
+    1,
+    2,
+    3,
+    2,
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    2,
+    1,
+    1,
+    1,
+    2
+   ],
+   "turns": 53,
+   "ambiguousJoins": 0
+  },
+  "estimated": {
+   "averageChoices": 1.9434848484848486,
+   "averageFreeShare": 0.19791013067719154,
+   "bottleneckShare": 0.03862168568176637,
+   "wrongTapsPerMove": 5.274452020202038
+  },
+  "components": [
+   {
+    "name": "search",
+    "value": 0.7250652015511606,
+    "weight": 35
+   },
+   {
+    "name": "depth",
+    "value": 0.782608695652174,
+    "weight": 20
+   },
+   {
+    "name": "entanglement",
+    "value": 0.6597938144329897,
+    "weight": 15
+   },
+   {
+    "name": "long-range",
+    "value": 0.5729166666666666,
+    "weight": 10
+   },
+   {
+    "name": "size",
+    "value": 0.6226415094339622,
+    "weight": 10
+   },
+   {
+    "name": "visual",
+    "value": 0.8208706022659511,
+    "weight": 10
+   }
+  ],
+  "score": 71,
+  "category": "Very hard",
+  "lives": {
+   "random": {
+    "expectedMistakes": 25.94,
+    "winRate": 0,
+    "averageChainClears": 25.94
+   },
+   "nearSighted": {
+    "expectedMistakes": 7.995,
+    "winRate": 0,
+    "averageChainClears": 7.995
+   },
+   "deceptiveArrows": 4,
+   "riskScore": 100
+  }
+ },
+ {
+  "id": 315,
+  "exact": {
+   "rows": 22,
+   "cols": 16,
+   "arrows": 45,
+   "density": 1,
+   "meanLength": 7.822222222222222,
+   "largestEmptySquare": 0,
+   "initialFree": 3,
+   "blockedShare": 0.9333333333333333,
+   "blockingRelations": 171,
+   "maxBlockers": 10,
+   "longRangeBlocks": 108,
+   "depth": 26,
+   "waves": [
+    3,
+    3,
+    3,
+    3,
+    2,
+    2,
+    1,
+    1,
+    1,
+    2,
+    3,
+    2,
+    1,
+    4,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "turns": 85,
+   "ambiguousJoins": 0
+  },
+  "estimated": {
+   "averageChoices": 2.192888888888889,
+   "averageFreeShare": 0.14711539769460263,
+   "bottleneckShare": 0.030982301999512817,
+   "wrongTapsPerMove": 6.652393650793678
+  },
+  "components": [
+   {
+    "name": "search",
+    "value": 0.7688500915793931,
+    "weight": 35
+   },
+   {
+    "name": "depth",
+    "value": 0.8333333333333334,
+    "weight": 20
+   },
+   {
+    "name": "entanglement",
+    "value": 0.7169811320754716,
+    "weight": 15
+   },
+   {
+    "name": "long-range",
+    "value": 0.631578947368421,
+    "weight": 10
+   },
+   {
+    "name": "size",
+    "value": 0.6923076923076923,
+    "weight": 10
+   },
+   {
+    "name": "visual",
+    "value": 0.8615384615384616,
+    "weight": 10
+   }
+  ],
+  "score": 76,
+  "category": "Very hard",
+  "lives": {
+   "random": {
+    "expectedMistakes": 36.705,
+    "winRate": 0,
+    "averageChainClears": 32.615
+   },
+   "nearSighted": {
+    "expectedMistakes": 7.31,
+    "winRate": 0,
+    "averageChainClears": 6.49
+   },
+   "deceptiveArrows": 0,
+   "riskScore": 100
+  }
+ },
+ {
+  "id": 316,
+  "exact": {
+   "rows": 26,
+   "cols": 19,
+   "arrows": 69,
+   "density": 0.9534412955465587,
+   "meanLength": 6.826086956521739,
+   "largestEmptySquare": 1,
+   "initialFree": 4,
+   "blockedShare": 0.9420289855072463,
+   "blockingRelations": 271,
+   "maxBlockers": 13,
+   "longRangeBlocks": 177,
+   "depth": 36,
+   "waves": [
+    4,
+    4,
+    6,
+    3,
+    2,
+    2,
+    2,
+    2,
+    4,
+    2,
+    2,
+    2,
+    3,
+    1,
+    1,
+    1,
+    1,
+    3,
+    2,
+    1,
+    2,
+    1,
+    1,
+    1,
+    2,
+    1,
+    3,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "turns": 122,
+   "ambiguousJoins": 0
+  },
+  "estimated": {
+   "averageChoices": 2.4230434782608694,
+   "averageFreeShare": 0.10909168985492243,
+   "bottleneckShare": 0.023940347793351743,
+   "wrongTapsPerMove": 9.449338768115886
+  },
+  "components": [
+   {
+    "name": "search",
+    "value": 0.8253174230838903,
+    "weight": 35
+   },
+   {
+    "name": "depth",
+    "value": 0.875,
+    "weight": 20
+   },
+   {
+    "name": "entanglement",
+    "value": 0.7236315086782376,
+    "weight": 15
+   },
+   {
+    "name": "long-range",
+    "value": 0.6531365313653137,
+    "weight": 10
+   },
+   {
+    "name": "size",
+    "value": 0.7752808988764045,
+    "weight": 10
+   },
+   {
+    "name": "visual",
+    "value": 0.827562159526888,
+    "weight": 10
+   }
+  ],
+  "score": 80,
+  "category": "Very hard",
+  "lives": {
+   "random": {
+    "expectedMistakes": 57.765,
+    "winRate": 0,
+    "averageChainClears": 57.765
+   },
+   "nearSighted": {
+    "expectedMistakes": 12.715,
+    "winRate": 0,
+    "averageChainClears": 12.715
+   },
+   "deceptiveArrows": 3,
+   "riskScore": 100
+  }
+ },
+ {
+  "id": 317,
+  "exact": {
+   "rows": 18,
+   "cols": 13,
+   "arrows": 32,
+   "density": 0.9529914529914529,
+   "meanLength": 6.96875,
+   "largestEmptySquare": 1,
+   "initialFree": 3,
+   "blockedShare": 0.90625,
+   "blockingRelations": 100,
+   "maxBlockers": 9,
+   "longRangeBlocks": 59,
+   "depth": 21,
+   "waves": [
+    3,
+    2,
+    1,
+    3,
+    1,
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "turns": 72,
+   "ambiguousJoins": 0
+  },
+  "estimated": {
+   "averageChoices": 1.87265625,
+   "averageFreeShare": 0.17304738329678215,
+   "bottleneckShare": 0.04033234094009412,
+   "wrongTapsPerMove": 5.1185364583333275
+  },
+  "components": [
+   {
+    "name": "search",
+    "value": 0.7190433719477974,
+    "weight": 35
+   },
+   {
+    "name": "depth",
+    "value": 0.8,
+    "weight": 20
+   },
+   {
+    "name": "entanglement",
+    "value": 0.6756756756756757,
+    "weight": 15
+   },
+   {
+    "name": "long-range",
+    "value": 0.59,
+    "weight": 10
+   },
+   {
+    "name": "size",
+    "value": 0.6153846153846154,
+    "weight": 10
+   },
+   {
+    "name": "visual",
+    "value": 0.8487179487179487,
+    "weight": 10
+   }
+  ],
+  "score": 72,
+  "category": "Very hard",
+  "lives": {
+   "random": {
+    "expectedMistakes": 25.02,
+    "winRate": 0,
+    "averageChainClears": 25.02
+   },
+   "nearSighted": {
+    "expectedMistakes": 12.205,
+    "winRate": 0,
+    "averageChainClears": 12.205
+   },
+   "deceptiveArrows": 3,
+   "riskScore": 100
+  }
+ },
+ {
+  "id": 318,
+  "exact": {
+   "rows": 22,
+   "cols": 16,
+   "arrows": 51,
+   "density": 0.9659090909090909,
+   "meanLength": 6.666666666666667,
+   "largestEmptySquare": 1,
+   "initialFree": 3,
+   "blockedShare": 0.9411764705882353,
+   "blockingRelations": 193,
+   "maxBlockers": 12,
+   "longRangeBlocks": 123,
+   "depth": 26,
+   "waves": [
+    3,
+    3,
+    2,
+    2,
+    2,
+    3,
+    1,
+    1,
+    3,
+    4,
+    5,
+    2,
+    1,
+    2,
+    2,
+    3,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    1,
+    1
+   ],
+   "turns": 88,
+   "ambiguousJoins": 0
+  },
+  "estimated": {
+   "averageChoices": 2.440294117647059,
+   "averageFreeShare": 0.1538218284566289,
+   "bottleneckShare": 0.026926226462047433,
+   "wrongTapsPerMove": 7.073141223155889
+  },
+  "components": [
+   {
+    "name": "search",
+    "value": 0.7795691755689056,
+    "weight": 35
+   },
+   {
+    "name": "depth",
+    "value": 0.8333333333333334,
+    "weight": 20
+   },
+   {
+    "name": "entanglement",
+    "value": 0.7161410018552876,
+    "weight": 15
+   },
+   {
+    "name": "long-range",
+    "value": 0.6373056994818653,
+    "weight": 10
+   },
+   {
+    "name": "size",
+    "value": 0.7183098591549296,
+    "weight": 10
+   },
+   {
+    "name": "visual",
+    "value": 0.8327828646173971,
+    "weight": 10
+   }
+  ],
+  "score": 77,
+  "category": "Very hard",
+  "lives": {
+   "random": {
+    "expectedMistakes": 42.385,
+    "winRate": 0,
+    "averageChainClears": 42.385
+   },
+   "nearSighted": {
+    "expectedMistakes": 17.625,
+    "winRate": 0,
+    "averageChainClears": 17.625
+   },
+   "deceptiveArrows": 2,
+   "riskScore": 100
+  }
+ },
+ {
+  "id": 319,
+  "exact": {
+   "rows": 26,
+   "cols": 19,
+   "arrows": 69,
+   "density": 0.9979757085020243,
+   "meanLength": 7.144927536231884,
+   "largestEmptySquare": 1,
+   "initialFree": 5,
+   "blockedShare": 0.927536231884058,
+   "blockingRelations": 318,
+   "maxBlockers": 12,
+   "longRangeBlocks": 220,
+   "depth": 32,
+   "waves": [
+    5,
+    5,
+    4,
+    5,
+    3,
+    1,
+    1,
+    3,
+    1,
+    2,
+    2,
+    2,
+    3,
+    4,
+    1,
+    3,
+    3,
+    2,
+    1,
+    1,
+    1,
+    1,
+    3,
+    2,
+    1,
+    1,
+    1,
+    2,
+    2,
+    1,
+    1,
+    1
+   ],
+   "turns": 116,
+   "ambiguousJoins": 0
+  },
+  "estimated": {
+   "averageChoices": 2.5886231884057973,
+   "averageFreeShare": 0.11976497356993085,
+   "bottleneckShare": 0.02130594822304612,
+   "wrongTapsPerMove": 9.215151886358484
+  },
+  "components": [
+   {
+    "name": "search",
+    "value": 0.821669824870344,
+    "weight": 35
+   },
+   {
+    "name": "depth",
+    "value": 0.8611111111111112,
+    "weight": 20
+   },
+   {
+    "name": "entanglement",
+    "value": 0.7544483985765125,
+    "weight": 15
+   },
+   {
+    "name": "long-range",
+    "value": 0.6918238993710691,
+    "weight": 10
+   },
+   {
+    "name": "size",
+    "value": 0.7752808988764045,
+    "weight": 10
+   },
+   {
+    "name": "visual",
+    "value": 0.8495962359120255,
+    "weight": 10
+   }
+  ],
+  "score": 80,
+  "category": "Very hard",
+  "lives": {
+   "random": {
+    "expectedMistakes": 58.195,
+    "winRate": 0,
+    "averageChainClears": 54.155
+   },
+   "nearSighted": {
+    "expectedMistakes": 14.9,
+    "winRate": 0,
+    "averageChainClears": 13.34
+   },
+   "deceptiveArrows": 0,
+   "riskScore": 100
+  }
+ },
+ {
+  "id": 320,
+  "exact": {
+   "rows": 30,
+   "cols": 22,
+   "arrows": 84,
+   "density": 0.9696969696969697,
+   "meanLength": 7.619047619047619,
+   "largestEmptySquare": 1,
+   "initialFree": 7,
+   "blockedShare": 0.9166666666666666,
+   "blockingRelations": 414,
+   "maxBlockers": 16,
+   "longRangeBlocks": 293,
+   "depth": 34,
+   "waves": [
+    7,
+    5,
+    6,
+    5,
+    3,
+    3,
+    3,
+    2,
+    2,
+    3,
+    2,
+    3,
+    1,
+    1,
+    1,
+    2,
+    1,
+    1,
+    1,
+    2,
+    1,
+    2,
+    2,
+    2,
+    1,
+    4,
+    4,
+    3,
+    3,
+    2,
+    1,
+    3,
+    1,
+    1
+   ],
+   "turns": 159,
+   "ambiguousJoins": 0
+  },
+  "estimated": {
+   "averageChoices": 3.344940476190476,
+   "averageFreeShare": 0.13411546214469372,
+   "bottleneckShare": 0.022989423085710888,
+   "wrongTapsPerMove": 9.499608858568685
+  },
+  "components": [
+   {
+    "name": "search",
+    "value": 0.8260810411382172,
+    "weight": 35
+   },
+   {
+    "name": "depth",
+    "value": 0.868421052631579,
+    "weight": 20
+   },
+   {
+    "name": "entanglement",
+    "value": 0.7666666666666667,
+    "weight": 15
+   },
+   {
+    "name": "long-range",
+    "value": 0.7077294685990339,
+    "weight": 10
+   },
+   {
+    "name": "size",
+    "value": 0.8076923076923077,
+    "weight": 10
+   },
+   {
+    "name": "visual",
+    "value": 0.8435465768799102,
+    "weight": 10
+   }
+  ],
+  "score": 81,
+  "category": "Very hard",
+  "lives": {
+   "random": {
+    "expectedMistakes": 68.81,
+    "winRate": 0,
+    "averageChainClears": 68.81
+   },
+   "nearSighted": {
+    "expectedMistakes": 25.795,
+    "winRate": 0,
+    "averageChainClears": 25.795
+   },
+   "deceptiveArrows": 4,
+   "riskScore": 100
+  }
+ },
+ {
+  "id": 321,
+  "exact": {
+   "rows": 22,
+   "cols": 16,
+   "arrows": 49,
+   "density": 1,
+   "meanLength": 7.183673469387755,
+   "largestEmptySquare": 0,
+   "initialFree": 3,
+   "blockedShare": 0.9387755102040817,
+   "blockingRelations": 206,
+   "maxBlockers": 12,
+   "longRangeBlocks": 133,
+   "depth": 24,
+   "waves": [
+    3,
+    1,
+    2,
+    2,
+    3,
+    2,
+    1,
+    3,
+    3,
+    1,
+    2,
+    2,
+    5,
+    3,
+    3,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "turns": 92,
+   "ambiguousJoins": 0
+  },
+  "estimated": {
+   "averageChoices": 2.261020408163265,
+   "averageFreeShare": 0.14950088119681884,
+   "bottleneckShare": 0.024008258279352802,
+   "wrongTapsPerMove": 7.261391156462603
+  },
+  "components": [
+   {
+    "name": "search",
+    "value": 0.7840497214498494,
+    "weight": 35
+   },
+   {
+    "name": "depth",
+    "value": 0.8214285714285714,
+    "weight": 20
+   },
+   {
+    "name": "entanglement",
+    "value": 0.737030411449016,
+    "weight": 15
+   },
+   {
+    "name": "long-range",
+    "value": 0.6456310679611651,
+    "weight": 10
+   },
+   {
+    "name": "size",
+    "value": 0.7101449275362319,
+    "weight": 10
+   },
+   {
+    "name": "visual",
+    "value": 0.8609929078014185,
+    "weight": 10
+   }
+  ],
+  "score": 77,
+  "category": "Very hard",
+  "lives": {
+   "random": {
+    "expectedMistakes": 41.105,
+    "winRate": 0,
+    "averageChainClears": 36.57
+   },
+   "nearSighted": {
+    "expectedMistakes": 13.085,
+    "winRate": 0,
+    "averageChainClears": 11.095
+   },
+   "deceptiveArrows": 0,
+   "riskScore": 100
+  }
+ },
+ {
+  "id": 322,
+  "exact": {
+   "rows": 22,
+   "cols": 16,
+   "arrows": 50,
+   "density": 0.9630681818181818,
+   "meanLength": 6.78,
+   "largestEmptySquare": 1,
+   "initialFree": 3,
+   "blockedShare": 0.94,
+   "blockingRelations": 184,
+   "maxBlockers": 12,
+   "longRangeBlocks": 114,
+   "depth": 24,
+   "waves": [
+    3,
+    3,
+    2,
+    3,
+    3,
+    5,
+    2,
+    4,
+    2,
+    1,
+    4,
+    1,
+    1,
+    3,
+    1,
+    1,
+    1,
+    1,
+    3,
+    1,
+    1,
+    2,
+    1,
+    1
+   ],
+   "turns": 87,
+   "ambiguousJoins": 0
+  },
+  "estimated": {
+   "averageChoices": 2.471,
+   "averageFreeShare": 0.1559084243051133,
+   "bottleneckShare": 0.03856861179981556,
+   "wrongTapsPerMove": 6.650310357142832
+  },
+  "components": [
+   {
+    "name": "search",
+    "value": 0.7687944226939167,
+    "weight": 35
+   },
+   {
+    "name": "depth",
+    "value": 0.8214285714285714,
+    "weight": 20
+   },
+   {
+    "name": "entanglement",
+    "value": 0.7104247104247104,
+    "weight": 15
+   },
+   {
+    "name": "long-range",
+    "value": 0.6195652173913043,
+    "weight": 10
+   },
+   {
+    "name": "size",
+    "value": 0.7142857142857143,
+    "weight": 10
+   },
+   {
+    "name": "visual",
+    "value": 0.831855507631055,
+    "weight": 10
+   }
+  ],
+  "score": 76,
+  "category": "Very hard",
+  "lives": {
+   "random": {
+    "expectedMistakes": 40.965,
+    "winRate": 0,
+    "averageChainClears": 40.965
+   },
+   "nearSighted": {
+    "expectedMistakes": 11.81,
+    "winRate": 0,
+    "averageChainClears": 11.81
+   },
+   "deceptiveArrows": 3,
+   "riskScore": 100
+  }
+ },
+ {
+  "id": 323,
+  "exact": {
+   "rows": 22,
+   "cols": 16,
+   "arrows": 49,
+   "density": 1,
+   "meanLength": 7.183673469387755,
+   "largestEmptySquare": 0,
+   "initialFree": 3,
+   "blockedShare": 0.9387755102040817,
+   "blockingRelations": 205,
+   "maxBlockers": 15,
+   "longRangeBlocks": 135,
+   "depth": 26,
+   "waves": [
+    3,
+    3,
+    2,
+    1,
+    2,
+    1,
+    2,
+    2,
+    3,
+    1,
+    2,
+    1,
+    3,
+    1,
+    2,
+    1,
+    3,
+    2,
+    3,
+    3,
+    1,
+    1,
+    2,
+    2,
+    1,
+    1
+   ],
+   "turns": 80,
+   "ambiguousJoins": 0
+  },
+  "estimated": {
+   "averageChoices": 2.093877551020408,
+   "averageFreeShare": 0.14991257833662525,
+   "bottleneckShare": 0.026145310131763612,
+   "wrongTapsPerMove": 7.732564625850317
+  },
+  "components": [
+   {
+    "name": "search",
+    "value": 0.794504318554652,
+    "weight": 35
+   },
+   {
+    "name": "depth",
+    "value": 0.8333333333333334,
+    "weight": 20
+   },
+   {
+    "name": "entanglement",
+    "value": 0.7360861759425493,
+    "weight": 15
+   },
+   {
+    "name": "long-range",
+    "value": 0.6585365853658537,
+    "weight": 10
+   },
+   {
+    "name": "size",
+    "value": 0.7101449275362319,
+    "weight": 10
+   },
+   {
+    "name": "visual",
+    "value": 0.8480620155038759,
+    "weight": 10
+   }
+  ],
+  "score": 78,
+  "category": "Very hard",
+  "lives": {
+   "random": {
+    "expectedMistakes": 41.4,
+    "winRate": 0,
+    "averageChainClears": 38.13
+   },
+   "nearSighted": {
+    "expectedMistakes": 9.175,
+    "winRate": 0,
+    "averageChainClears": 5.975
+   },
+   "deceptiveArrows": 0,
+   "riskScore": 100
+  }
+ },
+ {
+  "id": 324,
+  "exact": {
+   "rows": 26,
+   "cols": 19,
+   "arrows": 71,
+   "density": 0.9655870445344129,
+   "meanLength": 6.71830985915493,
+   "largestEmptySquare": 1,
+   "initialFree": 4,
+   "blockedShare": 0.9436619718309859,
+   "blockingRelations": 311,
+   "maxBlockers": 12,
+   "longRangeBlocks": 215,
+   "depth": 38,
+   "waves": [
+    4,
+    4,
+    5,
+    3,
+    2,
+    2,
+    3,
+    3,
+    2,
+    2,
+    1,
+    2,
+    3,
+    2,
+    3,
+    2,
+    1,
+    1,
+    1,
+    1,
+    2,
+    1,
+    1,
+    2,
+    2,
+    1,
+    1,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    2,
+    1,
+    1,
+    1,
+    1
+   ],
+   "turns": 129,
+   "ambiguousJoins": 0
+  },
+  "estimated": {
+   "averageChoices": 2.387042253521127,
+   "averageFreeShare": 0.10498897861337239,
+   "bottleneckShare": 0.022026949554464645,
+   "wrongTapsPerMove": 9.774842723004646
+  },
+  "components": [
+   {
+    "name": "search",
+    "value": 0.8301463512465795,
+    "weight": 35
+   },
+   {
+    "name": "depth",
+    "value": 0.8809523809523809,
+    "weight": 20
+   },
+   {
+    "name": "entanglement",
+    "value": 0.7449101796407186,
+    "weight": 15
+   },
+   {
+    "name": "long-range",
+    "value": 0.6913183279742765,
+    "weight": 10
+   },
+   {
+    "name": "size",
+    "value": 0.7802197802197802,
+    "weight": 10
+   },
+   {
+    "name": "visual",
+    "value": 0.8373522267206477,
+    "weight": 10
+   }
+  ],
+  "score": 81,
+  "category": "Very hard",
+  "lives": {
+   "random": {
+    "expectedMistakes": 60.6,
+    "winRate": 0,
+    "averageChainClears": 60.6
+   },
+   "nearSighted": {
+    "expectedMistakes": 22.345,
+    "winRate": 0,
+    "averageChainClears": 22.345
+   },
+   "deceptiveArrows": 2,
+   "riskScore": 100
+  }
+ },
+ {
+  "id": 325,
+  "exact": {
+   "rows": 18,
+   "cols": 13,
+   "arrows": 33,
+   "density": 0.9529914529914529,
+   "meanLength": 6.757575757575758,
+   "largestEmptySquare": 1,
+   "initialFree": 3,
+   "blockedShare": 0.9090909090909091,
+   "blockingRelations": 95,
+   "maxBlockers": 7,
+   "longRangeBlocks": 50,
+   "depth": 18,
+   "waves": [
+    3,
+    3,
+    3,
+    2,
+    2,
+    2,
+    1,
+    2,
+    1,
+    3,
+    1,
+    3,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "turns": 53,
+   "ambiguousJoins": 0
+  },
+  "estimated": {
+   "averageChoices": 2.058181818181818,
+   "averageFreeShare": 0.18467311422878657,
+   "bottleneckShare": 0.04282082883205362,
+   "wrongTapsPerMove": 4.934914141414177
+  },
+  "components": [
+   {
+    "name": "search",
+    "value": 0.7116042161133148,
+    "weight": 35
+   },
+   {
+    "name": "depth",
+    "value": 0.7727272727272727,
+    "weight": 20
+   },
+   {
+    "name": "entanglement",
+    "value": 0.657439446366782,
+    "weight": 15
+   },
+   {
+    "name": "long-range",
+    "value": 0.5263157894736842,
+    "weight": 10
+   },
+   {
+    "name": "size",
+    "value": 0.6226415094339622,
+    "weight": 10
+   },
+   {
+    "name": "visual",
+    "value": 0.8183064997018485,
+    "weight": 10
+   }
+  ],
+  "score": 70,
+  "category": "Very hard",
+  "lives": {
+   "random": {
+    "expectedMistakes": 25.78,
+    "winRate": 0,
+    "averageChainClears": 25.78
+   },
+   "nearSighted": {
+    "expectedMistakes": 8.17,
+    "winRate": 0,
+    "averageChainClears": 8.17
+   },
+   "deceptiveArrows": 2,
+   "riskScore": 100
+  }
+ },
+ {
+  "id": 326,
+  "exact": {
+   "rows": 9,
+   "cols": 7,
+   "arrows": 9,
+   "density": 0.3968253968253968,
+   "meanLength": 2.7777777777777777,
+   "largestEmptySquare": 3,
+   "initialFree": 3,
+   "blockedShare": 0.6666666666666667,
+   "blockingRelations": 5,
+   "maxBlockers": 2,
+   "longRangeBlocks": 1,
+   "depth": 5,
+   "waves": [
+    3,
+    2,
+    1,
+    2,
+    1
+   ],
+   "turns": 0,
+   "ambiguousJoins": 0
+  },
+  "estimated": {
+   "averageChoices": 2.003888888888889,
+   "averageFreeShare": 0.5062519841269869,
+   "bottleneckShare": 0.23708333333333353,
+   "wrongTapsPerMove": 0.9874537037037019
+  },
+  "components": [
+   {
+    "name": "search",
+    "value": 0.33053355855506783,
+    "weight": 35
+   },
+   {
+    "name": "depth",
+    "value": 0.4444444444444444,
+    "weight": 20
+   },
+   {
+    "name": "entanglement",
+    "value": 0.2702702702702703,
+    "weight": 15
+   },
+   {
+    "name": "long-range",
+    "value": 0.2,
+    "weight": 10
+   },
+   {
+    "name": "size",
+    "value": 0.3103448275862069,
+    "weight": 10
+   },
+   {
+    "name": "visual",
+    "value": 0.23809523809523808,
+    "weight": 10
+   }
+  ],
+  "score": 32,
+  "category": "Easy–medium",
+  "lives": {
+   "random": {
+    "expectedMistakes": 4.055,
+    "winRate": 0.085,
+    "averageChainClears": 4.055
+   },
+   "nearSighted": {
+    "expectedMistakes": 2.755,
+    "winRate": 0.345,
+    "averageChainClears": 2.755
+   },
+   "deceptiveArrows": 4,
+   "riskScore": 76
+  }
+ },
+ {
+  "id": 327,
+  "exact": {
+   "rows": 22,
+   "cols": 16,
+   "arrows": 47,
+   "density": 1,
+   "meanLength": 7.48936170212766,
+   "largestEmptySquare": 0,
+   "initialFree": 3,
+   "blockedShare": 0.9361702127659575,
+   "blockingRelations": 177,
+   "maxBlockers": 10,
+   "longRangeBlocks": 110,
+   "depth": 31,
+   "waves": [
+    3,
+    2,
+    4,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    1,
+    1,
+    1,
+    2,
+    2,
+    3,
+    2,
+    3,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    1,
+    1
+   ],
+   "turns": 78,
+   "ambiguousJoins": 0
+  },
+  "estimated": {
+   "averageChoices": 1.9198936170212766,
+   "averageFreeShare": 0.1367762762300462,
+   "bottleneckShare": 0.026240337087007633,
+   "wrongTapsPerMove": 7.99477203647415
+  },
+  "components": [
+   {
+    "name": "search",
+    "value": 0.7998953860376852,
+    "weight": 35
+   },
+   {
+    "name": "depth",
+    "value": 0.8571428571428571,
+    "weight": 20
+   },
+   {
+    "name": "entanglement",
+    "value": 0.7151515151515152,
+    "weight": 15
+   },
+   {
+    "name": "long-range",
+    "value": 0.6214689265536724,
+    "weight": 10
+   },
+   {
+    "name": "size",
+    "value": 0.7014925373134329,
+    "weight": 10
+   },
+   {
+    "name": "visual",
+    "value": 0.8496,
+    "weight": 10
+   }
+  ],
+  "score": 78,
+  "category": "Very hard",
+  "lives": {
+   "random": {
+    "expectedMistakes": 39.145,
+    "winRate": 0,
+    "averageChainClears": 39.145
+   },
+   "nearSighted": {
+    "expectedMistakes": 16.21,
+    "winRate": 0,
+    "averageChainClears": 16.21
+   },
+   "deceptiveArrows": 0,
+   "riskScore": 100
+  }
+ },
+ {
+  "id": 328,
+  "exact": {
+   "rows": 18,
+   "cols": 13,
+   "arrows": 30,
+   "density": 1,
+   "meanLength": 7.8,
+   "largestEmptySquare": 0,
+   "initialFree": 3,
+   "blockedShare": 0.9,
+   "blockingRelations": 103,
+   "maxBlockers": 9,
+   "longRangeBlocks": 60,
+   "depth": 21,
+   "waves": [
+    3,
+    3,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    2,
+    1,
+    1,
+    1
+   ],
+   "turns": 54,
+   "ambiguousJoins": 0
+  },
+  "estimated": {
+   "averageChoices": 1.5295,
+   "averageFreeShare": 0.17172364998856746,
+   "bottleneckShare": 0.039651277667582085,
+   "wrongTapsPerMove": 5.639333333333342
+  },
+  "components": [
+   {
+    "name": "search",
+    "value": 0.7381970503534343,
+    "weight": 35
+   },
+   {
+    "name": "depth",
+    "value": 0.8,
+    "weight": 20
+   },
+   {
+    "name": "entanglement",
+    "value": 0.6959459459459458,
+    "weight": 15
+   },
+   {
+    "name": "long-range",
+    "value": 0.5825242718446602,
+    "weight": 10
+   },
+   {
+    "name": "size",
+    "value": 0.6,
+    "weight": 10
+   },
+   {
+    "name": "visual",
+    "value": 0.8571428571428572,
+    "weight": 10
+   }
+  ],
+  "score": 73,
+  "category": "Very hard",
+  "lives": {
+   "random": {
+    "expectedMistakes": 24.02,
+    "winRate": 0,
+    "averageChainClears": 24.02
+   },
+   "nearSighted": {
+    "expectedMistakes": 12.095,
+    "winRate": 0,
+    "averageChainClears": 12.095
+   },
+   "deceptiveArrows": 0,
+   "riskScore": 100
+  }
+ },
+ {
+  "id": 329,
+  "exact": {
+   "rows": 18,
+   "cols": 13,
+   "arrows": 31,
+   "density": 1,
+   "meanLength": 7.548387096774194,
+   "largestEmptySquare": 0,
+   "initialFree": 2,
+   "blockedShare": 0.935483870967742,
+   "blockingRelations": 96,
+   "maxBlockers": 10,
+   "longRangeBlocks": 55,
+   "depth": 25,
+   "waves": [
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    1,
+    1,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    1,
+    1,
+    1
+   ],
+   "turns": 57,
+   "ambiguousJoins": 0
+  },
+  "estimated": {
+   "averageChoices": 1.36,
+   "averageFreeShare": 0.1596648576045454,
+   "bottleneckShare": 0.035714809988723,
+   "wrongTapsPerMove": 6.3553225806451605
+  },
+  "components": [
+   {
+    "name": "search",
+    "value": 0.7606316236511398,
+    "weight": 35
+   },
+   {
+    "name": "depth",
+    "value": 0.8275862068965517,
+    "weight": 20
+   },
+   {
+    "name": "entanglement",
+    "value": 0.6736842105263158,
+    "weight": 15
+   },
+   {
+    "name": "long-range",
+    "value": 0.5729166666666666,
+    "weight": 10
+   },
+   {
+    "name": "size",
+    "value": 0.6078431372549019,
+    "weight": 10
+   },
+   {
+    "name": "visual",
+    "value": 0.8590909090909091,
+    "weight": 10
+   }
+  ],
+  "score": 74,
+  "category": "Very hard",
+  "lives": {
+   "random": {
+    "expectedMistakes": 25.405,
+    "winRate": 0,
+    "averageChainClears": 25.405
+   },
+   "nearSighted": {
+    "expectedMistakes": 10.585,
+    "winRate": 0,
+    "averageChainClears": 10.585
+   },
+   "deceptiveArrows": 1,
+   "riskScore": 100
+  }
+ },
+ {
+  "id": 330,
+  "exact": {
+   "rows": 30,
+   "cols": 22,
+   "arrows": 95,
+   "density": 1,
+   "meanLength": 6.947368421052632,
+   "largestEmptySquare": 0,
+   "initialFree": 6,
+   "blockedShare": 0.9368421052631579,
+   "blockingRelations": 468,
+   "maxBlockers": 18,
+   "longRangeBlocks": 336,
+   "depth": 43,
+   "waves": [
+    6,
+    4,
+    8,
+    5,
+    4,
+    4,
+    4,
+    2,
+    2,
+    3,
+    1,
+    1,
+    2,
+    3,
+    3,
+    2,
+    4,
+    2,
+    1,
+    1,
+    2,
+    1,
+    1,
+    2,
+    1,
+    3,
+    3,
+    1,
+    1,
+    1,
+    2,
+    2,
+    1,
+    2,
+    1,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "turns": 157,
+   "ambiguousJoins": 0
+  },
+  "estimated": {
+   "averageChoices": 3.1582105263157896,
+   "averageFreeShare": 0.09688614135746933,
+   "bottleneckShare": 0.01900556332363854,
+   "wrongTapsPerMove": 10.775703151818998
+  },
+  "components": [
+   {
+    "name": "search",
+    "value": 0.8434528435552104,
+    "weight": 35
+   },
+   {
+    "name": "depth",
+    "value": 0.8936170212765957,
+    "weight": 20
+   },
+   {
+    "name": "entanglement",
+    "value": 0.7665847665847666,
+    "weight": 15
+   },
+   {
+    "name": "long-range",
+    "value": 0.717948717948718,
+    "weight": 10
+   },
+   {
+    "name": "size",
+    "value": 0.8260869565217391,
+    "weight": 10
+   },
+   {
+    "name": "visual",
+    "value": 0.8492063492063492,
+    "weight": 10
+   }
+  ],
+  "score": 83,
+  "category": "Very hard",
+  "lives": {
+   "random": {
+    "expectedMistakes": 79.205,
+    "winRate": 0,
+    "averageChainClears": 76.615
+   },
+   "nearSighted": {
+    "expectedMistakes": 26.41,
+    "winRate": 0,
+    "averageChainClears": 22.455
+   },
+   "deceptiveArrows": 0,
+   "riskScore": 100
+  }
+ },
+ {
+  "id": 331,
+  "exact": {
+   "rows": 18,
+   "cols": 13,
+   "arrows": 30,
+   "density": 1,
+   "meanLength": 7.8,
+   "largestEmptySquare": 0,
+   "initialFree": 3,
+   "blockedShare": 0.9,
+   "blockingRelations": 96,
+   "maxBlockers": 8,
+   "longRangeBlocks": 54,
+   "depth": 20,
+   "waves": [
+    3,
+    4,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    1,
+    2,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "turns": 61,
+   "ambiguousJoins": 0
+  },
+  "estimated": {
+   "averageChoices": 1.7505,
+   "averageFreeShare": 0.1815822572930733,
+   "bottleneckShare": 0.04388954234059564,
+   "wrongTapsPerMove": 5.122530555555574
+  },
+  "components": [
+   {
+    "name": "search",
+    "value": 0.7192009238289614,
+    "weight": 35
+   },
+   {
+    "name": "depth",
+    "value": 0.7916666666666666,
+    "weight": 20
+   },
+   {
+    "name": "entanglement",
+    "value": 0.6808510638297872,
+    "weight": 15
+   },
+   {
+    "name": "long-range",
+    "value": 0.5625,
+    "weight": 10
+   },
+   {
+    "name": "size",
+    "value": 0.6,
+    "weight": 10
+   },
+   {
+    "name": "visual",
+    "value": 0.8681318681318682,
+    "weight": 10
+   }
+  ],
+  "score": 72,
+  "category": "Very hard",
+  "lives": {
+   "random": {
+    "expectedMistakes": 23.225,
+    "winRate": 0,
+    "averageChainClears": 23.225
+   },
+   "nearSighted": {
+    "expectedMistakes": 8.32,
+    "winRate": 0,
+    "averageChainClears": 8.32
+   },
+   "deceptiveArrows": 0,
+   "riskScore": 100
+  }
+ },
+ {
+  "id": 332,
+  "exact": {
+   "rows": 22,
+   "cols": 16,
+   "arrows": 43,
+   "density": 1,
+   "meanLength": 8.186046511627907,
+   "largestEmptySquare": 0,
+   "initialFree": 2,
+   "blockedShare": 0.9534883720930233,
+   "blockingRelations": 152,
+   "maxBlockers": 9,
+   "longRangeBlocks": 91,
+   "depth": 27,
+   "waves": [
+    2,
+    2,
+    2,
+    1,
+    1,
+    4,
+    3,
+    1,
+    1,
+    2,
+    2,
+    2,
+    1,
+    1,
+    2,
+    3,
+    1,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    1
+   ],
+   "turns": 90,
+   "ambiguousJoins": 0
+  },
+  "estimated": {
+   "averageChoices": 1.8134883720930233,
+   "averageFreeShare": 0.14830160528731465,
+   "bottleneckShare": 0.025809206189501433,
+   "wrongTapsPerMove": 7.484724806201609
+  },
+  "components": [
+   {
+    "name": "search",
+    "value": 0.789134630591254,
+    "weight": 35
+   },
+   {
+    "name": "depth",
+    "value": 0.8387096774193549,
+    "weight": 20
+   },
+   {
+    "name": "entanglement",
+    "value": 0.7020785219399538,
+    "weight": 15
+   },
+   {
+    "name": "long-range",
+    "value": 0.5986842105263158,
+    "weight": 10
+   },
+   {
+    "name": "size",
+    "value": 0.6825396825396826,
+    "weight": 10
+   },
+   {
+    "name": "visual",
+    "value": 0.8706766917293233,
+    "weight": 10
+   }
+  ],
+  "score": 76,
+  "category": "Very hard",
+  "lives": {
+   "random": {
+    "expectedMistakes": 37.125,
+    "winRate": 0,
+    "averageChainClears": 37.125
+   },
+   "nearSighted": {
+    "expectedMistakes": 9.975,
+    "winRate": 0,
+    "averageChainClears": 9.975
+   },
+   "deceptiveArrows": 1,
+   "riskScore": 100
+  }
+ },
+ {
+  "id": 333,
+  "exact": {
+   "rows": 26,
+   "cols": 19,
+   "arrows": 56,
+   "density": 0.9979757085020243,
+   "meanLength": 8.803571428571429,
+   "largestEmptySquare": 1,
+   "initialFree": 3,
+   "blockedShare": 0.9464285714285714,
+   "blockingRelations": 237,
+   "maxBlockers": 15,
+   "longRangeBlocks": 158,
+   "depth": 30,
+   "waves": [
+    3,
+    3,
+    3,
+    3,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    1,
+    2,
+    3,
+    2,
+    2,
+    3,
+    2,
+    2,
+    2,
+    1,
+    1,
+    1,
+    2,
+    3,
+    3,
+    1,
+    1,
+    1
+   ],
+   "turns": 119,
+   "ambiguousJoins": 0
+  },
+  "estimated": {
+   "averageChoices": 2.032857142857143,
+   "averageFreeShare": 0.13329711335079025,
+   "bottleneckShare": 0.022886475437040123,
+   "wrongTapsPerMove": 9.115476190476196
+  },
+  "components": [
+   {
+    "name": "search",
+    "value": 0.8200706865160117,
+    "weight": 35
+   },
+   {
+    "name": "depth",
+    "value": 0.8529411764705882,
+    "weight": 20
+   },
+   {
+    "name": "entanglement",
+    "value": 0.7383177570093458,
+    "weight": 15
+   },
+   {
+    "name": "long-range",
+    "value": 0.6666666666666666,
+    "weight": 10
+   },
+   {
+    "name": "size",
+    "value": 0.7368421052631579,
+    "weight": 10
+   },
+   {
+    "name": "visual",
+    "value": 0.8707854251012146,
+    "weight": 10
+   }
+  ],
+  "score": 80,
+  "category": "Very hard",
+  "lives": {
+   "random": {
+    "expectedMistakes": 47.585,
+    "winRate": 0,
+    "averageChainClears": 47.585
+   },
+   "nearSighted": {
+    "expectedMistakes": 15.97,
+    "winRate": 0,
+    "averageChainClears": 15.97
+   },
+   "deceptiveArrows": 0,
+   "riskScore": 100
+  }
+ },
+ {
+  "id": 334,
+  "exact": {
+   "rows": 22,
+   "cols": 16,
+   "arrows": 48,
+   "density": 0.9602272727272727,
+   "meanLength": 7.041666666666667,
+   "largestEmptySquare": 1,
+   "initialFree": 3,
+   "blockedShare": 0.9375,
+   "blockingRelations": 172,
+   "maxBlockers": 12,
+   "longRangeBlocks": 108,
+   "depth": 23,
+   "waves": [
+    3,
+    3,
+    2,
+    3,
+    4,
+    3,
+    3,
+    2,
+    3,
+    2,
+    3,
+    2,
+    2,
+    3,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "turns": 80,
+   "ambiguousJoins": 0
+  },
+  "estimated": {
+   "averageChoices": 2.630520833333333,
+   "averageFreeShare": 0.15759750512387558,
+   "bottleneckShare": 0.029003550999375124,
+   "wrongTapsPerMove": 6.1153500744047875
+  },
+  "components": [
+   {
+    "name": "search",
+    "value": 0.753553453435379,
+    "weight": 35
+   },
+   {
+    "name": "depth",
+    "value": 0.8148148148148148,
+    "weight": 20
+   },
+   {
+    "name": "entanglement",
+    "value": 0.7049180327868851,
+    "weight": 15
+   },
+   {
+    "name": "long-range",
+    "value": 0.627906976744186,
+    "weight": 10
+   },
+   {
+    "name": "size",
+    "value": 0.7058823529411765,
+    "weight": 10
+   },
+   {
+    "name": "visual",
+    "value": 0.8261363636363636,
+    "weight": 10
+   }
+  ],
+  "score": 75,
+  "category": "Very hard",
+  "lives": {
+   "random": {
+    "expectedMistakes": 39.45,
+    "winRate": 0,
+    "averageChainClears": 39.45
+   },
+   "nearSighted": {
+    "expectedMistakes": 10.775,
+    "winRate": 0,
+    "averageChainClears": 10.775
+   },
+   "deceptiveArrows": 2,
+   "riskScore": 100
+  }
+ },
+ {
+  "id": 335,
+  "exact": {
+   "rows": 18,
+   "cols": 13,
+   "arrows": 29,
+   "density": 1,
+   "meanLength": 8.068965517241379,
+   "largestEmptySquare": 0,
+   "initialFree": 3,
+   "blockedShare": 0.896551724137931,
+   "blockingRelations": 88,
+   "maxBlockers": 10,
+   "longRangeBlocks": 46,
+   "depth": 19,
+   "waves": [
+    3,
+    4,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2
+   ],
+   "turns": 53,
+   "ambiguousJoins": 0
+  },
+  "estimated": {
+   "averageChoices": 1.7125862068965518,
+   "averageFreeShare": 0.18730062514270648,
+   "bottleneckShare": 0.05009846220295802,
+   "wrongTapsPerMove": 4.84702011494251
+  },
+  "components": [
+   {
+    "name": "search",
+    "value": 0.7079021287471722,
+    "weight": 35
+   },
+   {
+    "name": "depth",
+    "value": 0.782608695652174,
+    "weight": 20
+   },
+   {
+    "name": "entanglement",
+    "value": 0.6692015209125475,
+    "weight": 15
+   },
+   {
+    "name": "long-range",
+    "value": 0.5227272727272727,
+    "weight": 10
+   },
+   {
+    "name": "size",
+    "value": 0.5918367346938775,
+    "weight": 10
+   },
+   {
+    "name": "visual",
+    "value": 0.8585365853658536,
+    "weight": 10
+   }
+  ],
+  "score": 70,
+  "category": "Very hard",
+  "lives": {
+   "random": {
+    "expectedMistakes": 21.94,
+    "winRate": 0,
+    "averageChainClears": 21.94
+   },
+   "nearSighted": {
+    "expectedMistakes": 9.75,
+    "winRate": 0,
+    "averageChainClears": 9.75
+   },
+   "deceptiveArrows": 0,
+   "riskScore": 100
+  }
+ },
+ {
+  "id": 336,
+  "exact": {
+   "rows": 26,
+   "cols": 19,
+   "arrows": 67,
+   "density": 1,
+   "meanLength": 7.373134328358209,
+   "largestEmptySquare": 0,
+   "initialFree": 4,
+   "blockedShare": 0.9402985074626866,
+   "blockingRelations": 290,
+   "maxBlockers": 11,
+   "longRangeBlocks": 192,
+   "depth": 38,
+   "waves": [
+    4,
+    3,
+    4,
+    3,
+    3,
+    5,
+    4,
+    1,
+    1,
+    3,
+    2,
+    2,
+    1,
+    2,
+    1,
+    1,
+    1,
+    2,
+    1,
+    1,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    1,
+    1,
+    1,
+    2,
+    1,
+    1,
+    2
+   ],
+   "turns": 127,
+   "ambiguousJoins": 0
+  },
+  "estimated": {
+   "averageChoices": 2.3002985074626867,
+   "averageFreeShare": 0.1149440264290761,
+   "bottleneckShare": 0.02447018192309893,
+   "wrongTapsPerMove": 9.553142383321516
+  },
+  "components": [
+   {
+    "name": "search",
+    "value": 0.8268869253366717,
+    "weight": 35
+   },
+   {
+    "name": "depth",
+    "value": 0.8809523809523809,
+    "weight": 20
+   },
+   {
+    "name": "entanglement",
+    "value": 0.7426376440460948,
+    "weight": 15
+   },
+   {
+    "name": "long-range",
+    "value": 0.6620689655172414,
+    "weight": 10
+   },
+   {
+    "name": "size",
+    "value": 0.7701149425287356,
+    "weight": 10
+   },
+   {
+    "name": "visual",
+    "value": 0.8618556701030928,
+    "weight": 10
+   }
+  ],
+  "score": 81,
+  "category": "Very hard",
+  "lives": {
+   "random": {
+    "expectedMistakes": 56.84,
+    "winRate": 0,
+    "averageChainClears": 53.565
+   },
+   "nearSighted": {
+    "expectedMistakes": 22.075,
+    "winRate": 0,
+    "averageChainClears": 14.81
+   },
+   "deceptiveArrows": 0,
+   "riskScore": 100
+  }
+ },
+ {
+  "id": 337,
+  "exact": {
+   "rows": 22,
+   "cols": 16,
+   "arrows": 45,
+   "density": 0.9971590909090909,
+   "meanLength": 7.8,
+   "largestEmptySquare": 1,
+   "initialFree": 2,
+   "blockedShare": 0.9555555555555556,
+   "blockingRelations": 156,
+   "maxBlockers": 15,
+   "longRangeBlocks": 86,
+   "depth": 22,
+   "waves": [
+    2,
+    1,
+    2,
+    3,
+    2,
+    2,
+    3,
+    2,
+    3,
+    2,
+    1,
+    2,
+    2,
+    4,
+    2,
+    2,
+    5,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "turns": 88,
+   "ambiguousJoins": 0
+  },
+  "estimated": {
+   "averageChoices": 2.237,
+   "averageFreeShare": 0.17480069818991703,
+   "bottleneckShare": 0.02571390013749786,
+   "wrongTapsPerMove": 7.01204550264557
+  },
+  "components": [
+   {
+    "name": "search",
+    "value": 0.7780748000647709,
+    "weight": 35
+   },
+   {
+    "name": "depth",
+    "value": 0.8076923076923077,
+    "weight": 20
+   },
+   {
+    "name": "entanglement",
+    "value": 0.697986577181208,
+    "weight": 15
+   },
+   {
+    "name": "long-range",
+    "value": 0.5512820512820513,
+    "weight": 10
+   },
+   {
+    "name": "size",
+    "value": 0.6923076923076923,
+    "weight": 10
+   },
+   {
+    "name": "visual",
+    "value": 0.8629571086807928,
+    "weight": 10
+   }
+  ],
+  "score": 75,
+  "category": "Very hard",
+  "lives": {
+   "random": {
+    "expectedMistakes": 38.69,
+    "winRate": 0,
+    "averageChainClears": 38.69
+   },
+   "nearSighted": {
+    "expectedMistakes": 11.495,
+    "winRate": 0,
+    "averageChainClears": 11.495
+   },
+   "deceptiveArrows": 1,
+   "riskScore": 100
+  }
+ },
+ {
+  "id": 338,
+  "exact": {
+   "rows": 22,
+   "cols": 16,
+   "arrows": 44,
+   "density": 0.9573863636363636,
+   "meanLength": 7.659090909090909,
+   "largestEmptySquare": 1,
+   "initialFree": 3,
+   "blockedShare": 0.9318181818181819,
+   "blockingRelations": 144,
+   "maxBlockers": 10,
+   "longRangeBlocks": 86,
+   "depth": 22,
+   "waves": [
+    3,
+    3,
+    2,
+    3,
+    2,
+    2,
+    1,
+    2,
+    4,
+    4,
+    1,
+    1,
+    1,
+    2,
+    3,
+    1,
+    1,
+    2,
+    2,
+    2,
+    1,
+    1
+   ],
+   "turns": 84,
+   "ambiguousJoins": 0
+  },
+  "estimated": {
+   "averageChoices": 2.349886363636364,
+   "averageFreeShare": 0.1822915848784542,
+   "bottleneckShare": 0.034238685588544676,
+   "wrongTapsPerMove": 6.259197646103918
+  },
+  "components": [
+   {
+    "name": "search",
+    "value": 0.7578457271883483,
+    "weight": 35
+   },
+   {
+    "name": "depth",
+    "value": 0.8076923076923077,
+    "weight": 20
+   },
+   {
+    "name": "entanglement",
+    "value": 0.6857142857142856,
+    "weight": 15
+   },
+   {
+    "name": "long-range",
+    "value": 0.5972222222222222,
+    "weight": 10
+   },
+   {
+    "name": "size",
+    "value": 0.6875,
+    "weight": 10
+   },
+   {
+    "name": "visual",
+    "value": 0.8369318181818182,
+    "weight": 10
+   }
+  ],
+  "score": 74,
+  "category": "Very hard",
+  "lives": {
+   "random": {
+    "expectedMistakes": 35.575,
+    "winRate": 0,
+    "averageChainClears": 35.575
+   },
+   "nearSighted": {
+    "expectedMistakes": 14.275,
+    "winRate": 0,
+    "averageChainClears": 14.275
+   },
+   "deceptiveArrows": 3,
+   "riskScore": 100
+  }
+ },
+ {
+  "id": 339,
+  "exact": {
+   "rows": 26,
+   "cols": 19,
+   "arrows": 64,
+   "density": 1,
+   "meanLength": 7.71875,
+   "largestEmptySquare": 0,
+   "initialFree": 5,
+   "blockedShare": 0.921875,
+   "blockingRelations": 289,
+   "maxBlockers": 16,
+   "longRangeBlocks": 203,
+   "depth": 32,
+   "waves": [
+    5,
+    3,
+    4,
+    5,
+    3,
+    3,
+    1,
+    4,
+    1,
+    2,
+    3,
+    1,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    1,
+    2,
+    1,
+    3,
+    3,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "turns": 117,
+   "ambiguousJoins": 0
+  },
+  "estimated": {
+   "averageChoices": 2.438359375,
+   "averageFreeShare": 0.12163468839559892,
+   "bottleneckShare": 0.02393580749111367,
+   "wrongTapsPerMove": 8.852774553571463
+  },
+  "components": [
+   {
+    "name": "search",
+    "value": 0.8157153278981701,
+    "weight": 35
+   },
+   {
+    "name": "depth",
+    "value": 0.8611111111111112,
+    "weight": 20
+   },
+   {
+    "name": "entanglement",
+    "value": 0.7506493506493507,
+    "weight": 15
+   },
+   {
+    "name": "long-range",
+    "value": 0.7024221453287197,
+    "weight": 10
+   },
+   {
+    "name": "size",
+    "value": 0.7619047619047619,
+    "weight": 10
+   },
+   {
+    "name": "visual",
+    "value": 0.8585635359116022,
+    "weight": 10
+   }
+  ],
+  "score": 80,
+  "category": "Very hard",
+  "lives": {
+   "random": {
+    "expectedMistakes": 53.48,
+    "winRate": 0,
+    "averageChainClears": 53.48
+   },
+   "nearSighted": {
+    "expectedMistakes": 22.34,
+    "winRate": 0,
+    "averageChainClears": 22.34
+   },
+   "deceptiveArrows": 0,
+   "riskScore": 100
+  }
+ },
+ {
+  "id": 340,
+  "exact": {
+   "rows": 30,
+   "cols": 22,
+   "arrows": 96,
+   "density": 0.9681818181818181,
+   "meanLength": 6.65625,
+   "largestEmptySquare": 1,
+   "initialFree": 7,
+   "blockedShare": 0.9270833333333334,
+   "blockingRelations": 470,
+   "maxBlockers": 18,
+   "longRangeBlocks": 338,
+   "depth": 34,
+   "waves": [
+    7,
+    8,
+    5,
+    4,
+    8,
+    5,
+    3,
+    2,
+    2,
+    3,
+    3,
+    4,
+    1,
+    1,
+    2,
+    1,
+    1,
+    2,
+    2,
+    4,
+    3,
+    3,
+    3,
+    2,
+    1,
+    1,
+    2,
+    3,
+    3,
+    1,
+    1,
+    2,
+    2,
+    1
+   ],
+   "turns": 169,
+   "ambiguousJoins": 0
+  },
+  "estimated": {
+   "averageChoices": 3.6793229166666666,
+   "averageFreeShare": 0.1179154445277486,
+   "bottleneckShare": 0.021532128488543197,
+   "wrongTapsPerMove": 9.63432351791729
+  },
+  "components": [
+   {
+    "name": "search",
+    "value": 0.8280948611305224,
+    "weight": 35
+   },
+   {
+    "name": "depth",
+    "value": 0.868421052631579,
+    "weight": 20
+   },
+   {
+    "name": "entanglement",
+    "value": 0.7654723127035831,
+    "weight": 15
+   },
+   {
+    "name": "long-range",
+    "value": 0.7191489361702128,
+    "weight": 10
+   },
+   {
+    "name": "size",
+    "value": 0.8275862068965517,
+    "weight": 10
+   },
+   {
+    "name": "visual",
+    "value": 0.8360034305317323,
+    "weight": 10
+   }
+  ],
+  "score": 82,
+  "category": "Very hard",
+  "lives": {
+   "random": {
+    "expectedMistakes": 79.44,
+    "winRate": 0,
+    "averageChainClears": 79.44
+   },
+   "nearSighted": {
+    "expectedMistakes": 28.315,
+    "winRate": 0,
+    "averageChainClears": 28.315
+   },
+   "deceptiveArrows": 5,
+   "riskScore": 100
+  }
+ },
+ {
+  "id": 341,
+  "exact": {
+   "rows": 9,
+   "cols": 7,
+   "arrows": 9,
+   "density": 0.38095238095238093,
+   "meanLength": 2.6666666666666665,
+   "largestEmptySquare": 3,
+   "initialFree": 7,
+   "blockedShare": 0.2222222222222222,
+   "blockingRelations": 2,
+   "maxBlockers": 1,
+   "longRangeBlocks": 0,
+   "depth": 2,
+   "waves": [
+    7,
+    2
+   ],
+   "turns": 0,
+   "ambiguousJoins": 0
+  },
+  "estimated": {
+   "averageChoices": 4.091111111111111,
+   "averageFreeShare": 0.8500970017636706,
+   "bottleneckShare": 0.6701428571428564,
+   "wrongTapsPerMove": 0.1620687830687825
+  },
+  "components": [
+   {
+    "name": "search",
+    "value": 0.07496004953123944,
+    "weight": 35
+   },
+   {
+    "name": "depth",
+    "value": 0.16666666666666666,
+    "weight": 20
+   },
+   {
+    "name": "entanglement",
+    "value": 0.12903225806451613,
+    "weight": 15
+   },
+   {
+    "name": "long-range",
+    "value": 0,
+    "weight": 10
+   },
+   {
+    "name": "size",
+    "value": 0.3103448275862069,
+    "weight": 10
+   },
+   {
+    "name": "visual",
+    "value": 0.22857142857142854,
+    "weight": 10
+   }
+  ],
+  "score": 13,
+  "category": "Very easy",
+  "lives": {
+   "random": {
+    "expectedMistakes": 0.59,
+    "winRate": 1,
+    "averageChainClears": 0.29
+   },
+   "nearSighted": {
+    "expectedMistakes": 0,
+    "winRate": 1,
+    "averageChainClears": 0
+   },
+   "deceptiveArrows": 0,
+   "riskScore": 0
+  }
+ },
+ {
+  "id": 342,
+  "exact": {
+   "rows": 18,
+   "cols": 13,
+   "arrows": 32,
+   "density": 0.9957264957264957,
+   "meanLength": 7.28125,
+   "largestEmptySquare": 1,
+   "initialFree": 3,
+   "blockedShare": 0.90625,
+   "blockingRelations": 110,
+   "maxBlockers": 10,
+   "longRangeBlocks": 70,
+   "depth": 21,
+   "waves": [
+    3,
+    4,
+    3,
+    1,
+    1,
+    1,
+    1,
+    2,
+    3,
+    1,
+    1,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "turns": 65,
+   "ambiguousJoins": 0
+  },
+  "estimated": {
+   "averageChoices": 1.9296875,
+   "averageFreeShare": 0.1704543568375336,
+   "bottleneckShare": 0.04098491239437573,
+   "wrongTapsPerMove": 5.0066138392857145
+  },
+  "components": [
+   {
+    "name": "search",
+    "value": 0.7145554120899164,
+    "weight": 35
+   },
+   {
+    "name": "depth",
+    "value": 0.8,
+    "weight": 20
+   },
+   {
+    "name": "entanglement",
+    "value": 0.6962025316455697,
+    "weight": 15
+   },
+   {
+    "name": "long-range",
+    "value": 0.6363636363636364,
+    "weight": 10
+   },
+   {
+    "name": "size",
+    "value": 0.6153846153846154,
+    "weight": 10
+   },
+   {
+    "name": "visual",
+    "value": 0.8654771345492995,
+    "weight": 10
+   }
+  ],
+  "score": 73,
+  "category": "Very hard",
+  "lives": {
+   "random": {
+    "expectedMistakes": 24.63,
+    "winRate": 0,
+    "averageChainClears": 19.93
+   },
+   "nearSighted": {
+    "expectedMistakes": 6.19,
+    "winRate": 0,
+    "averageChainClears": 6.175
+   },
+   "deceptiveArrows": 0,
+   "riskScore": 100
+  }
+ },
+ {
+  "id": 343,
+  "exact": {
+   "rows": 18,
+   "cols": 13,
+   "arrows": 31,
+   "density": 0.9957264957264957,
+   "meanLength": 7.516129032258065,
+   "largestEmptySquare": 1,
+   "initialFree": 3,
+   "blockedShare": 0.9032258064516129,
+   "blockingRelations": 116,
+   "maxBlockers": 11,
+   "longRangeBlocks": 71,
+   "depth": 19,
+   "waves": [
+    3,
+    1,
+    2,
+    2,
+    4,
+    1,
+    2,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    2,
+    1,
+    2,
+    1,
+    1,
+    1
+   ],
+   "turns": 55,
+   "ambiguousJoins": 0
+  },
+  "estimated": {
+   "averageChoices": 1.8906451612903226,
+   "averageFreeShare": 0.18350891701448493,
+   "bottleneckShare": 0.041422729126275516,
+   "wrongTapsPerMove": 4.9018667434715635
+  },
+  "components": [
+   {
+    "name": "search",
+    "value": 0.7102233244517813,
+    "weight": 35
+   },
+   {
+    "name": "depth",
+    "value": 0.782608695652174,
+    "weight": 20
+   },
+   {
+    "name": "entanglement",
+    "value": 0.7138461538461538,
+    "weight": 15
+   },
+   {
+    "name": "long-range",
+    "value": 0.6120689655172413,
+    "weight": 10
+   },
+   {
+    "name": "size",
+    "value": 0.6078431372549019,
+    "weight": 10
+   },
+   {
+    "name": "visual",
+    "value": 0.8532498509242694,
+    "weight": 10
+   }
+  ],
+  "score": 72,
+  "category": "Very hard",
+  "lives": {
+   "random": {
+    "expectedMistakes": 24.435,
+    "winRate": 0,
+    "averageChainClears": 18.415
+   },
+   "nearSighted": {
+    "expectedMistakes": 10.405,
+    "winRate": 0,
+    "averageChainClears": 8.64
+   },
+   "deceptiveArrows": 1,
+   "riskScore": 100
+  }
+ },
+ {
+  "id": 344,
+  "exact": {
+   "rows": 22,
+   "cols": 16,
+   "arrows": 41,
+   "density": 1,
+   "meanLength": 8.585365853658537,
+   "largestEmptySquare": 0,
+   "initialFree": 3,
+   "blockedShare": 0.926829268292683,
+   "blockingRelations": 153,
+   "maxBlockers": 12,
+   "longRangeBlocks": 97,
+   "depth": 22,
+   "waves": [
+    3,
+    5,
+    5,
+    3,
+    3,
+    1,
+    3,
+    2,
+    3,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "turns": 82,
+   "ambiguousJoins": 0
+  },
+  "estimated": {
+   "averageChoices": 2.4247560975609757,
+   "averageFreeShare": 0.15882934228817244,
+   "bottleneckShare": 0.039449294508318536,
+   "wrongTapsPerMove": 5.338294570267112
+  },
+  "components": [
+   {
+    "name": "search",
+    "value": 0.7274571113425335,
+    "weight": 35
+   },
+   {
+    "name": "depth",
+    "value": 0.8076923076923077,
+    "weight": 20
+   },
+   {
+    "name": "entanglement",
+    "value": 0.7132867132867132,
+    "weight": 15
+   },
+   {
+    "name": "long-range",
+    "value": 0.6339869281045751,
+    "weight": 10
+   },
+   {
+    "name": "size",
+    "value": 0.6721311475409836,
+    "weight": 10
+   },
+   {
+    "name": "visual",
+    "value": 0.8666666666666667,
+    "weight": 10
+   }
+  ],
+  "score": 74,
+  "category": "Very hard",
+  "lives": {
+   "random": {
+    "expectedMistakes": 32.785,
+    "winRate": 0,
+    "averageChainClears": 23.475
+   },
+   "nearSighted": {
+    "expectedMistakes": 10.415,
+    "winRate": 0,
+    "averageChainClears": 10.4
+   },
+   "deceptiveArrows": 0,
+   "riskScore": 100
+  }
+ },
+ {
+  "id": 345,
+  "exact": {
+   "rows": 22,
+   "cols": 16,
+   "arrows": 52,
+   "density": 0.9602272727272727,
+   "meanLength": 6.5,
+   "largestEmptySquare": 1,
+   "initialFree": 2,
+   "blockedShare": 0.9615384615384616,
+   "blockingRelations": 208,
+   "maxBlockers": 18,
+   "longRangeBlocks": 138,
+   "depth": 22,
+   "waves": [
+    2,
+    4,
+    4,
+    5,
+    4,
+    2,
+    2,
+    2,
+    4,
+    4,
+    4,
+    2,
+    1,
+    1,
+    1,
+    2,
+    1,
+    1,
+    2,
+    2,
+    1,
+    1
+   ],
+   "turns": 84,
+   "ambiguousJoins": 0
+  },
+  "estimated": {
+   "averageChoices": 2.98125,
+   "averageFreeShare": 0.16947876590130626,
+   "bottleneckShare": 0.03433186370687981,
+   "wrongTapsPerMove": 6.010874469280691
+  },
+  "components": [
+   {
+    "name": "search",
+    "value": 0.7503393658620664,
+    "weight": 35
+   },
+   {
+    "name": "depth",
+    "value": 0.8076923076923077,
+    "weight": 20
+   },
+   {
+    "name": "entanglement",
+    "value": 0.7272727272727273,
+    "weight": 15
+   },
+   {
+    "name": "long-range",
+    "value": 0.6634615384615384,
+    "weight": 10
+   },
+   {
+    "name": "size",
+    "value": 0.7222222222222222,
+    "weight": 10
+   },
+   {
+    "name": "visual",
+    "value": 0.8231951871657753,
+    "weight": 10
+   }
+  ],
+  "score": 75,
+  "category": "Very hard",
+  "lives": {
+   "random": {
+    "expectedMistakes": 42.98,
+    "winRate": 0,
+    "averageChainClears": 42.98
+   },
+   "nearSighted": {
+    "expectedMistakes": 17.105,
+    "winRate": 0,
+    "averageChainClears": 17.105
+   },
+   "deceptiveArrows": 4,
+   "riskScore": 100
+  }
+ },
+ {
+  "id": 346,
+  "exact": {
+   "rows": 18,
+   "cols": 13,
+   "arrows": 34,
+   "density": 1,
+   "meanLength": 6.882352941176471,
+   "largestEmptySquare": 0,
+   "initialFree": 2,
+   "blockedShare": 0.9411764705882353,
+   "blockingRelations": 105,
+   "maxBlockers": 8,
+   "longRangeBlocks": 57,
+   "depth": 18,
+   "waves": [
+    2,
+    5,
+    2,
+    2,
+    1,
+    1,
+    2,
+    1,
+    2,
+    2,
+    2,
+    4,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1
+   ],
+   "turns": 53,
+   "ambiguousJoins": 0
+  },
+  "estimated": {
+   "averageChoices": 2.135735294117647,
+   "averageFreeShare": 0.19568976175907352,
+   "bottleneckShare": 0.03946735357313118,
+   "wrongTapsPerMove": 5.251414215686259
+  },
+  "components": [
+   {
+    "name": "search",
+    "value": 0.7241917313627457,
+    "weight": 35
+   },
+   {
+    "name": "depth",
+    "value": 0.7727272727272727,
+    "weight": 20
+   },
+   {
+    "name": "entanglement",
+    "value": 0.6730769230769231,
+    "weight": 15
+   },
+   {
+    "name": "long-range",
+    "value": 0.5428571428571428,
+    "weight": 10
+   },
+   {
+    "name": "size",
+    "value": 0.6296296296296297,
+    "weight": 10
+   },
+   {
+    "name": "visual",
+    "value": 0.8436781609195403,
+    "weight": 10
+   }
+  ],
+  "score": 71,
+  "category": "Very hard",
+  "lives": {
+   "random": {
+    "expectedMistakes": 26.85,
+    "winRate": 0,
+    "averageChainClears": 22.08
+   },
+   "nearSighted": {
+    "expectedMistakes": 10.155,
+    "winRate": 0,
+    "averageChainClears": 9.95
+   },
+   "deceptiveArrows": 1,
+   "riskScore": 100
+  }
+ },
+ {
+  "id": 347,
+  "exact": {
+   "rows": 26,
+   "cols": 19,
+   "arrows": 69,
+   "density": 1,
+   "meanLength": 7.159420289855072,
+   "largestEmptySquare": 0,
+   "initialFree": 5,
+   "blockedShare": 0.927536231884058,
+   "blockingRelations": 284,
+   "maxBlockers": 12,
+   "longRangeBlocks": 193,
+   "depth": 34,
+   "waves": [
+    5,
+    4,
+    6,
+    3,
+    3,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    1,
+    2,
+    2,
+    4,
+    5,
+    5,
+    3,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    1,
+    1,
+    2,
+    1,
+    1
+   ],
+   "turns": 110,
+   "ambiguousJoins": 0
+  },
+  "estimated": {
+   "averageChoices": 2.8327536231884056,
+   "averageFreeShare": 0.1253569793105423,
+   "bottleneckShare": 0.020363095741248633,
+   "wrongTapsPerMove": 8.998636091766587
+  },
+  "components": [
+   {
+    "name": "search",
+    "value": 0.818159271448469,
+    "weight": 35
+   },
+   {
+    "name": "depth",
+    "value": 0.868421052631579,
+    "weight": 20
+   },
+   {
+    "name": "entanglement",
+    "value": 0.7329032258064516,
+    "weight": 15
+   },
+   {
+    "name": "long-range",
+    "value": 0.6795774647887324,
+    "weight": 10
+   },
+   {
+    "name": "size",
+    "value": 0.7752808988764045,
+    "weight": 10
+   },
+   {
+    "name": "visual",
+    "value": 0.8458100558659218,
+    "weight": 10
+   }
+  ],
+  "score": 80,
+  "category": "Very hard",
+  "lives": {
+   "random": {
+    "expectedMistakes": 57.285,
+    "winRate": 0,
+    "averageChainClears": 41.11
+   },
+   "nearSighted": {
+    "expectedMistakes": 12.635,
+    "winRate": 0,
+    "averageChainClears": 12.03
+   },
+   "deceptiveArrows": 0,
+   "riskScore": 100
+  }
+ },
+ {
+  "id": 348,
+  "exact": {
+   "rows": 18,
+   "cols": 13,
+   "arrows": 34,
+   "density": 0.9658119658119658,
+   "meanLength": 6.647058823529412,
+   "largestEmptySquare": 1,
+   "initialFree": 3,
+   "blockedShare": 0.9117647058823529,
+   "blockingRelations": 104,
+   "maxBlockers": 8,
+   "longRangeBlocks": 59,
+   "depth": 21,
+   "waves": [
+    3,
+    3,
+    1,
+    2,
+    2,
+    3,
+    1,
+    1,
+    2,
+    1,
+    1,
+    1,
+    1,
+    2,
+    1,
+    1,
+    1,
+    2,
+    2,
+    2,
+    1
+   ],
+   "turns": 60,
+   "ambiguousJoins": 0
+  },
+  "estimated": {
+   "averageChoices": 1.9154411764705883,
+   "averageFreeShare": 0.18565970465838644,
+   "bottleneckShare": 0.04084115879511074,
+   "wrongTapsPerMove": 5.440171218487381
+  },
+  "components": [
+   {
+    "name": "search",
+    "value": 0.7311889819107404,
+    "weight": 35
+   },
+   {
+    "name": "depth",
+    "value": 0.8,
+    "weight": 20
+   },
+   {
+    "name": "entanglement",
+    "value": 0.6709677419354838,
+    "weight": 15
+   },
+   {
+    "name": "long-range",
+    "value": 0.5673076923076923,
+    "weight": 10
+   },
+   {
+    "name": "size",
+    "value": 0.6296296296296297,
+    "weight": 10
+   },
+   {
+    "name": "visual",
+    "value": 0.8348063284233497,
+    "weight": 10
+   }
+  ],
+  "score": 72,
+  "category": "Very hard",
+  "lives": {
+   "random": {
+    "expectedMistakes": 26.86,
+    "winRate": 0,
+    "averageChainClears": 26.86
+   },
+   "nearSighted": {
+    "expectedMistakes": 9.605,
+    "winRate": 0,
+    "averageChainClears": 9.605
+   },
+   "deceptiveArrows": 1,
+   "riskScore": 100
+  }
+ },
+ {
+  "id": 349,
+  "exact": {
+   "rows": 18,
+   "cols": 13,
+   "arrows": 34,
+   "density": 1,
+   "meanLength": 6.882352941176471,
+   "largestEmptySquare": 0,
+   "initialFree": 3,
+   "blockedShare": 0.9117647058823529,
+   "blockingRelations": 95,
+   "maxBlockers": 9,
+   "longRangeBlocks": 49,
+   "depth": 18,
+   "waves": [
+    3,
+    2,
+    2,
+    3,
+    2,
+    1,
+    1,
+    1,
+    3,
+    4,
+    3,
+    2,
+    1,
+    1,
+    1,
+    2,
+    1,
+    1
+   ],
+   "turns": 55,
+   "ambiguousJoins": 0
+  },
+  "estimated": {
+   "averageChoices": 2.142205882352941,
+   "averageFreeShare": 0.18957521610610184,
+   "bottleneckShare": 0.038444629626256555,
+   "wrongTapsPerMove": 5.064717436974796
+  },
+  "components": [
+   {
+    "name": "search",
+    "value": 0.7169030441992559,
+    "weight": 35
+   },
+   {
+    "name": "depth",
+    "value": 0.7727272727272727,
+    "weight": 20
+   },
+   {
+    "name": "entanglement",
+    "value": 0.6506849315068493,
+    "weight": 15
+   },
+   {
+    "name": "long-range",
+    "value": 0.5157894736842106,
+    "weight": 10
+   },
+   {
+    "name": "size",
+    "value": 0.6296296296296297,
+    "weight": 10
+   },
+   {
+    "name": "visual",
+    "value": 0.8471910112359551,
+    "weight": 10
+   }
+  ],
+  "score": 70,
+  "category": "Very hard",
+  "lives": {
+   "random": {
+    "expectedMistakes": 27.18,
+    "winRate": 0,
+    "averageChainClears": 16.76
+   },
+   "nearSighted": {
+    "expectedMistakes": 4.085,
+    "winRate": 0.08,
+    "averageChainClears": 4.045
+   },
+   "deceptiveArrows": 0,
+   "riskScore": 95
+  }
+ },
+ {
+  "id": 350,
+  "exact": {
+   "rows": 30,
+   "cols": 22,
+   "arrows": 90,
+   "density": 0.9984848484848485,
+   "meanLength": 7.322222222222222,
+   "largestEmptySquare": 1,
+   "initialFree": 6,
+   "blockedShare": 0.9333333333333333,
+   "blockingRelations": 394,
+   "maxBlockers": 16,
+   "longRangeBlocks": 265,
+   "depth": 51,
+   "waves": [
+    6,
+    6,
+    3,
+    2,
+    4,
+    3,
+    2,
+    1,
+    1,
+    1,
+    1,
+    2,
+    4,
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1,
+    2,
+    2,
+    1,
+    2,
+    3,
+    3,
+    1,
+    1,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    3,
+    1,
+    1,
+    1,
+    2,
+    1,
+    1
+   ],
+   "turns": 160,
+   "ambiguousJoins": 0
+  },
+  "estimated": {
+   "averageChoices": 2.2845,
+   "averageFreeShare": 0.08911916885254004,
+   "bottleneckShare": 0.015772941569034013,
+   "wrongTapsPerMove": 13.422045502645602
+  },
+  "components": [
+   {
+    "name": "search",
+    "value": 0.8703155168581945,
+    "weight": 35
+   },
+   {
+    "name": "depth",
+    "value": 0.9090909090909091,
+    "weight": 20
+   },
+   {
+    "name": "entanglement",
+    "value": 0.7448015122873346,
+    "weight": 15
+   },
+   {
+    "name": "long-range",
+    "value": 0.6725888324873096,
+    "weight": 10
+   },
+   {
+    "name": "size",
+    "value": 0.8181818181818182,
+    "weight": 10
+   },
+   {
+    "name": "visual",
+    "value": 0.8550909090909091,
+    "weight": 10
+   }
+  ],
+  "score": 83,
+  "category": "Very hard",
+  "lives": {
+   "random": {
+    "expectedMistakes": 77.285,
+    "winRate": 0,
+    "averageChainClears": 77.285
+   },
+   "nearSighted": {
+    "expectedMistakes": 26.48,
+    "winRate": 0,
+    "averageChainClears": 26.48
+   },
+   "deceptiveArrows": 0,
+   "riskScore": 100
+  }
+ },
+ {
+  "id": 351,
+  "exact": {
+   "rows": 22,
+   "cols": 16,
+   "arrows": 45,
+   "density": 0.9943181818181818,
+   "meanLength": 7.777777777777778,
+   "largestEmptySquare": 1,
+   "initialFree": 3,
+   "blockedShare": 0.9333333333333333,
+   "blockingRelations": 158,
+   "maxBlockers": 8,
+   "longRangeBlocks": 98,
+   "depth": 25,
+   "waves": [
+    3,
+    3,
+    2,
+    1,
+    1,
+    3,
+    3,
+    1,
+    2,
+    4,
+    2,
+    1,
+    3,
+    1,
+    1,
+    2,
+    1,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2
+   ],
+   "turns": 91,
+   "ambiguousJoins": 0
+  },
+  "estimated": {
+   "averageChoices": 1.9242222222222223,
+   "averageFreeShare": 0.1464705585965026,
+   "bottleneckShare": 0.02818192472262674,
+   "wrongTapsPerMove": 7.306911111111106
+  },
+  "components": [
+   {
+    "name": "search",
+    "value": 0.7851059308375375,
+    "weight": 35
+   },
+   {
+    "name": "depth",
+    "value": 0.8275862068965517,
+    "weight": 20
+   },
+   {
+    "name": "entanglement",
+    "value": 0.7006651884700665,
+    "weight": 15
+   },
+   {
+    "name": "long-range",
+    "value": 0.620253164556962,
+    "weight": 10
+   },
+   {
+    "name": "size",
+    "value": 0.6923076923076923,
+    "weight": 10
+   },
+   {
+    "name": "visual",
+    "value": 0.8642379679144385,
+    "weight": 10
+   }
+  ],
+  "score": 76,
+  "category": "Very hard",
+  "lives": {
+   "random": {
+    "expectedMistakes": 37.245,
+    "winRate": 0,
+    "averageChainClears": 30.765
+   },
+   "nearSighted": {
+    "expectedMistakes": 7.75,
+    "winRate": 0,
+    "averageChainClears": 2.135
+   },
+   "deceptiveArrows": 0,
+   "riskScore": 100
+  }
+ },
+ {
+  "id": 352,
+  "exact": {
+   "rows": 22,
+   "cols": 16,
+   "arrows": 49,
+   "density": 1,
+   "meanLength": 7.183673469387755,
+   "largestEmptySquare": 0,
+   "initialFree": 2,
+   "blockedShare": 0.9591836734693877,
+   "blockingRelations": 206,
+   "maxBlockers": 12,
+   "longRangeBlocks": 135,
+   "depth": 27,
+   "waves": [
+    2,
+    3,
+    2,
+    1,
+    1,
+    4,
+    2,
+    1,
+    2,
+    3,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    3,
+    4,
+    2,
+    1,
+    2,
+    3,
+    2,
+    2,
+    1,
+    1
+   ],
+   "turns": 86,
+   "ambiguousJoins": 0
+  },
+  "estimated": {
+   "averageChoices": 2.2131632653061226,
+   "averageFreeShare": 0.16523728485466224,
+   "bottleneckShare": 0.024775854287614484,
+   "wrongTapsPerMove": 7.813073372206038
+  },
+  "components": [
+   {
+    "name": "search",
+    "value": 0.7961902531306165,
+    "weight": 35
+   },
+   {
+    "name": "depth",
+    "value": 0.8387096774193549,
+    "weight": 20
+   },
+   {
+    "name": "entanglement",
+    "value": 0.737030411449016,
+    "weight": 15
+   },
+   {
+    "name": "long-range",
+    "value": 0.6553398058252428,
+    "weight": 10
+   },
+   {
+    "name": "size",
+    "value": 0.7101449275362319,
+    "weight": 10
+   },
+   {
+    "name": "visual",
+    "value": 0.8548148148148148,
+    "weight": 10
+   }
+  ],
+  "score": 78,
+  "category": "Very hard",
+  "lives": {
+   "random": {
+    "expectedMistakes": 42.395,
+    "winRate": 0,
+    "averageChainClears": 36.615
+   },
+   "nearSighted": {
+    "expectedMistakes": 11.675,
+    "winRate": 0,
+    "averageChainClears": 11.675
+   },
+   "deceptiveArrows": 0,
+   "riskScore": 100
+  }
+ },
+ {
+  "id": 353,
+  "exact": {
+   "rows": 22,
+   "cols": 16,
+   "arrows": 48,
+   "density": 0.96875,
+   "meanLength": 7.104166666666667,
+   "largestEmptySquare": 1,
+   "initialFree": 3,
+   "blockedShare": 0.9375,
+   "blockingRelations": 163,
+   "maxBlockers": 11,
+   "longRangeBlocks": 100,
+   "depth": 28,
+   "waves": [
+    3,
+    3,
+    2,
+    2,
+    3,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    2,
+    1,
+    1,
+    4,
+    4,
+    2,
+    1,
+    1,
+    2,
+    1,
+    1
+   ],
+   "turns": 73,
+   "ambiguousJoins": 0
+  },
+  "estimated": {
+   "averageChoices": 2.1134375,
+   "averageFreeShare": 0.1609792686423102,
+   "bottleneckShare": 0.02698240408470692,
+   "wrongTapsPerMove": 7.949892237103157
+  },
+  "components": [
+   {
+    "name": "search",
+    "value": 0.7989927978775491,
+    "weight": 35
+   },
+   {
+    "name": "depth",
+    "value": 0.84375,
+    "weight": 20
+   },
+   {
+    "name": "entanglement",
+    "value": 0.6936170212765956,
+    "weight": 15
+   },
+   {
+    "name": "long-range",
+    "value": 0.6134969325153374,
+    "weight": 10
+   },
+   {
+    "name": "size",
+    "value": 0.7058823529411765,
+    "weight": 10
+   },
+   {
+    "name": "visual",
+    "value": 0.8225723140495868,
+    "weight": 10
+   }
+  ],
+  "score": 77,
+  "category": "Very hard",
+  "lives": {
+   "random": {
+    "expectedMistakes": 40.355,
+    "winRate": 0,
+    "averageChainClears": 40.355
+   },
+   "nearSighted": {
+    "expectedMistakes": 16.8,
+    "winRate": 0,
+    "averageChainClears": 16.8
+   },
+   "deceptiveArrows": 3,
+   "riskScore": 100
+  }
+ },
+ {
+  "id": 354,
+  "exact": {
+   "rows": 22,
+   "cols": 16,
+   "arrows": 48,
+   "density": 0.9971590909090909,
+   "meanLength": 7.3125,
+   "largestEmptySquare": 1,
+   "initialFree": 3,
+   "blockedShare": 0.9375,
+   "blockingRelations": 192,
+   "maxBlockers": 14,
+   "longRangeBlocks": 123,
+   "depth": 27,
+   "waves": [
+    3,
+    3,
+    4,
+    3,
+    2,
+    4,
+    1,
+    1,
+    2,
+    1,
+    1,
+    3,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    1,
+    1,
+    1,
+    1
+   ],
+   "turns": 85,
+   "ambiguousJoins": 0
+  },
+  "estimated": {
+   "averageChoices": 2.2408333333333332,
+   "averageFreeShare": 0.14112071733864143,
+   "bottleneckShare": 0.03149989919193688,
+   "wrongTapsPerMove": 6.903959573412731
+  },
+  "components": [
+   {
+    "name": "search",
+    "value": 0.7753808310212896,
+    "weight": 35
+   },
+   {
+    "name": "depth",
+    "value": 0.8387096774193549,
+    "weight": 20
+   },
+   {
+    "name": "entanglement",
+    "value": 0.7272727272727273,
+    "weight": 15
+   },
+   {
+    "name": "long-range",
+    "value": 0.640625,
+    "weight": 10
+   },
+   {
+    "name": "size",
+    "value": 0.7058823529411765,
+    "weight": 10
+   },
+   {
+    "name": "visual",
+    "value": 0.8539345522898154,
+    "weight": 10
+   }
+  ],
+  "score": 77,
+  "category": "Very hard",
+  "lives": {
+   "random": {
+    "expectedMistakes": 39.655,
+    "winRate": 0,
+    "averageChainClears": 33.82
+   },
+   "nearSighted": {
+    "expectedMistakes": 11.005,
+    "winRate": 0,
+    "averageChainClears": 7.98
+   },
+   "deceptiveArrows": 0,
+   "riskScore": 100
+  }
+ },
+ {
+  "id": 355,
+  "exact": {
+   "rows": 18,
+   "cols": 13,
+   "arrows": 35,
+   "density": 1,
+   "meanLength": 6.685714285714286,
+   "largestEmptySquare": 0,
+   "initialFree": 3,
+   "blockedShare": 0.9142857142857143,
+   "blockingRelations": 119,
+   "maxBlockers": 10,
+   "longRangeBlocks": 73,
+   "depth": 22,
+   "waves": [
+    3,
+    1,
+    1,
+    1,
+    3,
+    1,
+    1,
+    1,
+    2,
+    2,
+    1,
+    2,
+    4,
+    2,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "turns": 55,
+   "ambiguousJoins": 0
+  },
+  "estimated": {
+   "averageChoices": 1.799,
+   "averageFreeShare": 0.1728146796406936,
+   "bottleneckShare": 0.03082971672891026,
+   "wrongTapsPerMove": 6.290942857142872
+  },
+  "components": [
+   {
+    "name": "search",
+    "value": 0.7587729122657086,
+    "weight": 35
+   },
+   {
+    "name": "depth",
+    "value": 0.8076923076923077,
+    "weight": 20
+   },
+   {
+    "name": "entanglement",
+    "value": 0.693877551020408,
+    "weight": 15
+   },
+   {
+    "name": "long-range",
+    "value": 0.6134453781512605,
+    "weight": 10
+   },
+   {
+    "name": "size",
+    "value": 0.6363636363636364,
+    "weight": 10
+   },
+   {
+    "name": "visual",
+    "value": 0.8444444444444444,
+    "weight": 10
+   }
+  ],
+  "score": 74,
+  "category": "Very hard",
+  "lives": {
+   "random": {
+    "expectedMistakes": 28.53,
+    "winRate": 0,
+    "averageChainClears": 19.535
+   },
+   "nearSighted": {
+    "expectedMistakes": 4.395,
+    "winRate": 0,
+    "averageChainClears": 3.41
+   },
+   "deceptiveArrows": 0,
+   "riskScore": 100
+  }
+ },
+ {
+  "id": 356,
+  "exact": {
+   "rows": 26,
+   "cols": 19,
+   "arrows": 71,
+   "density": 0.9736842105263158,
+   "meanLength": 6.774647887323944,
+   "largestEmptySquare": 1,
+   "initialFree": 5,
+   "blockedShare": 0.9295774647887324,
+   "blockingRelations": 318,
+   "maxBlockers": 13,
+   "longRangeBlocks": 222,
+   "depth": 34,
+   "waves": [
+    5,
+    7,
+    3,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    1,
+    1,
+    1,
+    2,
+    1,
+    1,
+    2,
+    6,
+    5,
+    2,
+    2,
+    2,
+    2,
+    3,
+    2,
+    1,
+    1,
+    2
+   ],
+   "turns": 120,
+   "ambiguousJoins": 0
+  },
+  "estimated": {
+   "averageChoices": 2.5261971830985916,
+   "averageFreeShare": 0.12767370245253856,
+   "bottleneckShare": 0.018927123292241638,
+   "wrongTapsPerMove": 10.562590263805076
+  },
+  "components": [
+   {
+    "name": "search",
+    "value": 0.8407971638012954,
+    "weight": 35
+   },
+   {
+    "name": "depth",
+    "value": 0.868421052631579,
+    "weight": 20
+   },
+   {
+    "name": "entanglement",
+    "value": 0.7491166077738516,
+    "weight": 15
+   },
+   {
+    "name": "long-range",
+    "value": 0.6981132075471698,
+    "weight": 10
+   },
+   {
+    "name": "size",
+    "value": 0.7802197802197802,
+    "weight": 10
+   },
+   {
+    "name": "visual",
+    "value": 0.8355194268393498,
+    "weight": 10
+   }
+  ],
+  "score": 81,
+  "category": "Very hard",
+  "lives": {
+   "random": {
+    "expectedMistakes": 59.865,
+    "winRate": 0,
+    "averageChainClears": 50.775
+   },
+   "nearSighted": {
+    "expectedMistakes": 18.025,
+    "winRate": 0,
+    "averageChainClears": 18.025
+   },
+   "deceptiveArrows": 2,
+   "riskScore": 100
+  }
+ },
+ {
+  "id": 357,
+  "exact": {
+   "rows": 22,
+   "cols": 16,
+   "arrows": 45,
+   "density": 1,
+   "meanLength": 7.822222222222222,
+   "largestEmptySquare": 0,
+   "initialFree": 2,
+   "blockedShare": 0.9555555555555556,
+   "blockingRelations": 161,
+   "maxBlockers": 9,
+   "longRangeBlocks": 93,
+   "depth": 18,
+   "waves": [
+    2,
+    4,
+    4,
+    4,
+    4,
+    4,
+    1,
+    1,
+    1,
+    2,
+    3,
+    3,
+    4,
+    2,
+    2,
+    1,
+    1,
+    2
+   ],
+   "turns": 76,
+   "ambiguousJoins": 0
+  },
+  "estimated": {
+   "averageChoices": 2.6965555555555554,
+   "averageFreeShare": 0.1924759169894892,
+   "bottleneckShare": 0.038115625428898986,
+   "wrongTapsPerMove": 5.663402248677266
+  },
+  "components": [
+   {
+    "name": "search",
+    "value": 0.7390193108621946,
+    "weight": 35
+   },
+   {
+    "name": "depth",
+    "value": 0.7727272727272727,
+    "weight": 20
+   },
+   {
+    "name": "entanglement",
+    "value": 0.7045951859956237,
+    "weight": 15
+   },
+   {
+    "name": "long-range",
+    "value": 0.577639751552795,
+    "weight": 10
+   },
+   {
+    "name": "size",
+    "value": 0.6923076923076923,
+    "weight": 10
+   },
+   {
+    "name": "visual",
+    "value": 0.8512396694214875,
+    "weight": 10
+   }
+  ],
+  "score": 73,
+  "category": "Very hard",
+  "lives": {
+   "random": {
+    "expectedMistakes": 36.63,
+    "winRate": 0,
+    "averageChainClears": 30.25
+   },
+   "nearSighted": {
+    "expectedMistakes": 10.865,
+    "winRate": 0,
+    "averageChainClears": 9.85
+   },
+   "deceptiveArrows": 0,
+   "riskScore": 100
+  }
+ },
+ {
+  "id": 358,
+  "exact": {
+   "rows": 22,
+   "cols": 16,
+   "arrows": 45,
+   "density": 0.9772727272727273,
+   "meanLength": 7.644444444444445,
+   "largestEmptySquare": 1,
+   "initialFree": 3,
+   "blockedShare": 0.9333333333333333,
+   "blockingRelations": 180,
+   "maxBlockers": 11,
+   "longRangeBlocks": 120,
+   "depth": 22,
+   "waves": [
+    3,
+    5,
+    2,
+    2,
+    2,
+    2,
+    1,
+    3,
+    3,
+    4,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    3,
+    2,
+    1
+   ],
+   "turns": 85,
+   "ambiguousJoins": 0
+  },
+  "estimated": {
+   "averageChoices": 2.355888888888889,
+   "averageFreeShare": 0.18324694926785468,
+   "bottleneckShare": 0.03307933290804719,
+   "wrongTapsPerMove": 6.422098809523804
+  },
+  "components": [
+   {
+    "name": "search",
+    "value": 0.7625295018222326,
+    "weight": 35
+   },
+   {
+    "name": "depth",
+    "value": 0.8076923076923077,
+    "weight": 20
+   },
+   {
+    "name": "entanglement",
+    "value": 0.7272727272727273,
+    "weight": 15
+   },
+   {
+    "name": "long-range",
+    "value": 0.6666666666666666,
+    "weight": 10
+   },
+   {
+    "name": "size",
+    "value": 0.6923076923076923,
+    "weight": 10
+   },
+   {
+    "name": "visual",
+    "value": 0.8479020979020979,
+    "weight": 10
+   }
+  ],
+  "score": 76,
+  "category": "Very hard",
+  "lives": {
+   "random": {
+    "expectedMistakes": 36.425,
+    "winRate": 0,
+    "averageChainClears": 34.81
+   },
+   "nearSighted": {
+    "expectedMistakes": 18.365,
+    "winRate": 0,
+    "averageChainClears": 13.76
+   },
+   "deceptiveArrows": 3,
+   "riskScore": 100
+  }
+ },
+ {
+  "id": 359,
+  "exact": {
+   "rows": 26,
+   "cols": 19,
+   "arrows": 69,
+   "density": 0.9979757085020243,
+   "meanLength": 7.144927536231884,
+   "largestEmptySquare": 1,
+   "initialFree": 5,
+   "blockedShare": 0.927536231884058,
+   "blockingRelations": 279,
+   "maxBlockers": 12,
+   "longRangeBlocks": 180,
+   "depth": 28,
+   "waves": [
+    5,
+    2,
+    5,
+    3,
+    5,
+    7,
+    4,
+    3,
+    1,
+    1,
+    2,
+    1,
+    1,
+    1,
+    5,
+    3,
+    2,
+    1,
+    3,
+    1,
+    1,
+    1,
+    3,
+    4,
+    1,
+    1,
+    1,
+    1
+   ],
+   "turns": 101,
+   "ambiguousJoins": 0
+  },
+  "estimated": {
+   "averageChoices": 3.234492753623188,
+   "averageFreeShare": 0.15398467863304877,
+   "bottleneckShare": 0.02708291786780991,
+   "wrongTapsPerMove": 7.8628683862434325
+  },
+  "components": [
+   {
+    "name": "search",
+    "value": 0.7972192346407494,
+    "weight": 35
+   },
+   {
+    "name": "depth",
+    "value": 0.84375,
+    "weight": 20
+   },
+   {
+    "name": "entanglement",
+    "value": 0.7294117647058823,
+    "weight": 15
+   },
+   {
+    "name": "long-range",
+    "value": 0.6451612903225806,
+    "weight": 10
+   },
+   {
+    "name": "size",
+    "value": 0.7752808988764045,
+    "weight": 10
+   },
+   {
+    "name": "visual",
+    "value": 0.836432483924744,
+    "weight": 10
+   }
+  ],
+  "score": 78,
+  "category": "Very hard",
+  "lives": {
+   "random": {
+    "expectedMistakes": 56.99,
+    "winRate": 0,
+    "averageChainClears": 40.84
+   },
+   "nearSighted": {
+    "expectedMistakes": 12.04,
+    "winRate": 0,
+    "averageChainClears": 12.04
+   },
+   "deceptiveArrows": 0,
+   "riskScore": 100
+  }
+ },
+ {
+  "id": 360,
+  "exact": {
+   "rows": 30,
+   "cols": 22,
+   "arrows": 93,
+   "density": 1,
+   "meanLength": 7.096774193548387,
+   "largestEmptySquare": 0,
+   "initialFree": 5,
+   "blockedShare": 0.946236559139785,
+   "blockingRelations": 460,
+   "maxBlockers": 16,
+   "longRangeBlocks": 324,
+   "depth": 44,
+   "waves": [
+    5,
+    5,
+    3,
+    4,
+    3,
+    2,
+    4,
+    4,
+    2,
+    1,
+    3,
+    2,
+    2,
+    1,
+    1,
+    3,
+    1,
+    2,
+    2,
+    3,
+    1,
+    1,
+    3,
+    4,
+    4,
+    3,
+    3,
+    2,
+    1,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "turns": 157,
+   "ambiguousJoins": 0
+  },
+  "estimated": {
+   "averageChoices": 2.6116129032258066,
+   "averageFreeShare": 0.09016604086749179,
+   "bottleneckShare": 0.015252110932950556,
+   "wrongTapsPerMove": 12.446246415770615
+  },
+  "components": [
+   {
+    "name": "search",
+    "value": 0.8615557327184555,
+    "weight": 35
+   },
+   {
+    "name": "depth",
+    "value": 0.8958333333333334,
+    "weight": 20
+   },
+   {
+    "name": "entanglement",
+    "value": 0.7673060884070059,
+    "weight": 15
+   },
+   {
+    "name": "long-range",
+    "value": 0.7043478260869566,
+    "weight": 10
+   },
+   {
+    "name": "size",
+    "value": 0.8230088495575221,
+    "weight": 10
+   },
+   {
+    "name": "visual",
+    "value": 0.8512,
+    "weight": 10
+   }
+  ],
+  "score": 83,
+  "category": "Very hard",
+  "lives": {
+   "random": {
+    "expectedMistakes": 80.565,
+    "winRate": 0,
+    "averageChainClears": 80.565
+   },
+   "nearSighted": {
+    "expectedMistakes": 33.6,
+    "winRate": 0,
+    "averageChainClears": 33.6
+   },
+   "deceptiveArrows": 0,
+   "riskScore": 100
+  }
+ },
+ {
+  "id": 361,
+  "exact": {
+   "rows": 22,
+   "cols": 16,
+   "arrows": 52,
+   "density": 0.9971590909090909,
+   "meanLength": 6.75,
+   "largestEmptySquare": 1,
+   "initialFree": 2,
+   "blockedShare": 0.9615384615384616,
+   "blockingRelations": 215,
+   "maxBlockers": 10,
+   "longRangeBlocks": 140,
+   "depth": 36,
+   "waves": [
+    2,
+    3,
+    1,
+    3,
+    1,
+    1,
+    2,
+    1,
+    1,
+    1,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    3,
+    2,
+    2,
+    1,
+    2,
+    2,
+    2,
+    1,
+    2,
+    1,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "turns": 79,
+   "ambiguousJoins": 0
+  },
+  "estimated": {
+   "averageChoices": 1.6998076923076924,
+   "averageFreeShare": 0.12158262060259657,
+   "bottleneckShare": 0.021965287702750445,
+   "wrongTapsPerMove": 9.67469391025642
+  },
+  "components": [
+   {
+    "name": "search",
+    "value": 0.828689298805259,
+    "weight": 35
+   },
+   {
+    "name": "depth",
+    "value": 0.875,
+    "weight": 20
+   },
+   {
+    "name": "entanglement",
+    "value": 0.7337883959044369,
+    "weight": 15
+   },
+   {
+    "name": "long-range",
+    "value": 0.6511627906976745,
+    "weight": 10
+   },
+   {
+    "name": "size",
+    "value": 0.7222222222222222,
+    "weight": 10
+   },
+   {
+    "name": "visual",
+    "value": 0.8395168285912561,
+    "weight": 10
+   }
+  ],
+  "score": 80,
+  "category": "Very hard",
+  "lives": {
+   "random": {
+    "expectedMistakes": 45.465,
+    "winRate": 0,
+    "averageChainClears": 45.465
+   },
+   "nearSighted": {
+    "expectedMistakes": 17.625,
+    "winRate": 0,
+    "averageChainClears": 17.625
+   },
+   "deceptiveArrows": 1,
+   "riskScore": 100
+  }
+ },
+ {
+  "id": 362,
+  "exact": {
+   "rows": 22,
+   "cols": 16,
+   "arrows": 45,
+   "density": 1,
+   "meanLength": 7.822222222222222,
+   "largestEmptySquare": 0,
+   "initialFree": 3,
+   "blockedShare": 0.9333333333333333,
+   "blockingRelations": 157,
+   "maxBlockers": 14,
+   "longRangeBlocks": 97,
+   "depth": 25,
+   "waves": [
+    3,
+    1,
+    2,
+    1,
+    2,
+    3,
+    3,
+    3,
+    2,
+    1,
+    1,
+    2,
+    1,
+    2,
+    2,
+    3,
+    2,
+    1,
+    2,
+    2,
+    1,
+    2,
+    1,
+    1,
+    1
+   ],
+   "turns": 84,
+   "ambiguousJoins": 0
+  },
+  "estimated": {
+   "averageChoices": 2.0315555555555553,
+   "averageFreeShare": 0.15013339314071691,
+   "bottleneckShare": 0.025151427496007225,
+   "wrongTapsPerMove": 7.194491931216889
+  },
+  "components": [
+   {
+    "name": "search",
+    "value": 0.7824784648285291,
+    "weight": 35
+   },
+   {
+    "name": "depth",
+    "value": 0.8275862068965517,
+    "weight": 20
+   },
+   {
+    "name": "entanglement",
+    "value": 0.6993318485523385,
+    "weight": 15
+   },
+   {
+    "name": "long-range",
+    "value": 0.6178343949044586,
+    "weight": 10
+   },
+   {
+    "name": "size",
+    "value": 0.6923076923076923,
+    "weight": 10
+   },
+   {
+    "name": "visual",
+    "value": 0.8604651162790697,
+    "weight": 10
+   }
+  ],
+  "score": 76,
+  "category": "Very hard",
+  "lives": {
+   "random": {
+    "expectedMistakes": 37.665,
+    "winRate": 0,
+    "averageChainClears": 37.665
+   },
+   "nearSighted": {
+    "expectedMistakes": 11.44,
+    "winRate": 0,
+    "averageChainClears": 11.44
+   },
+   "deceptiveArrows": 0,
+   "riskScore": 100
+  }
+ },
+ {
+  "id": 363,
+  "exact": {
+   "rows": 22,
+   "cols": 16,
+   "arrows": 48,
+   "density": 1,
+   "meanLength": 7.333333333333333,
+   "largestEmptySquare": 0,
+   "initialFree": 3,
+   "blockedShare": 0.9375,
+   "blockingRelations": 172,
+   "maxBlockers": 11,
+   "longRangeBlocks": 102,
+   "depth": 25,
+   "waves": [
+    3,
+    3,
+    3,
+    6,
+    5,
+    4,
+    2,
+    1,
+    1,
+    2,
+    1,
+    1,
+    1,
+    2,
+    1,
+    1,
+    2,
+    1,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "turns": 87,
+   "ambiguousJoins": 0
+  },
+  "estimated": {
+   "averageChoices": 2.4952083333333333,
+   "averageFreeShare": 0.14731693244405594,
+   "bottleneckShare": 0.04237166992136993,
+   "wrongTapsPerMove": 6.187670882936505
+  },
+  "components": [
+   {
+    "name": "search",
+    "value": 0.7557302890412834,
+    "weight": 35
+   },
+   {
+    "name": "depth",
+    "value": 0.8275862068965517,
+    "weight": 20
+   },
+   {
+    "name": "entanglement",
+    "value": 0.7049180327868851,
+    "weight": 15
+   },
+   {
+    "name": "long-range",
+    "value": 0.5930232558139535,
+    "weight": 10
+   },
+   {
+    "name": "size",
+    "value": 0.7058823529411765,
+    "weight": 10
+   },
+   {
+    "name": "visual",
+    "value": 0.8577777777777778,
+    "weight": 10
+   }
+  ],
+  "score": 75,
+  "category": "Very hard",
+  "lives": {
+   "random": {
+    "expectedMistakes": 38.86,
+    "winRate": 0,
+    "averageChainClears": 30.855
+   },
+   "nearSighted": {
+    "expectedMistakes": 10.16,
+    "winRate": 0,
+    "averageChainClears": 8.27
+   },
+   "deceptiveArrows": 0,
+   "riskScore": 100
+  }
+ },
+ {
+  "id": 364,
+  "exact": {
+   "rows": 26,
+   "cols": 19,
+   "arrows": 70,
+   "density": 0.979757085020243,
+   "meanLength": 6.914285714285715,
+   "largestEmptySquare": 1,
+   "initialFree": 4,
+   "blockedShare": 0.9428571428571428,
+   "blockingRelations": 298,
+   "maxBlockers": 12,
+   "longRangeBlocks": 191,
+   "depth": 37,
+   "waves": [
+    4,
+    2,
+    2,
+    3,
+    3,
+    4,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    3,
+    1,
+    3,
+    3,
+    2,
+    1,
+    2,
+    1,
+    2,
+    3,
+    2,
+    2,
+    2,
+    1,
+    1,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "turns": 114,
+   "ambiguousJoins": 0
+  },
+  "estimated": {
+   "averageChoices": 2.2887142857142857,
+   "averageFreeShare": 0.10304651357447454,
+   "bottleneckShare": 0.021048534040533088,
+   "wrongTapsPerMove": 9.999212159863866
+  },
+  "components": [
+   {
+    "name": "search",
+    "value": 0.8333223903907796,
+    "weight": 35
+   },
+   {
+    "name": "depth",
+    "value": 0.8780487804878049,
+    "weight": 20
+   },
+   {
+    "name": "entanglement",
+    "value": 0.739454094292804,
+    "weight": 15
+   },
+   {
+    "name": "long-range",
+    "value": 0.6409395973154363,
+    "weight": 10
+   },
+   {
+    "name": "size",
+    "value": 0.7777777777777778,
+    "weight": 10
+   },
+   {
+    "name": "visual",
+    "value": 0.8356803379686675,
+    "weight": 10
+   }
+  ],
+  "score": 80,
+  "category": "Very hard",
+  "lives": {
+   "random": {
+    "expectedMistakes": 60.535,
+    "winRate": 0,
+    "averageChainClears": 57.685
+   },
+   "nearSighted": {
+    "expectedMistakes": 23.285,
+    "winRate": 0,
+    "averageChainClears": 18.25
+   },
+   "deceptiveArrows": 2,
+   "riskScore": 100
+  }
+ },
+ {
+  "id": 365,
+  "exact": {
+   "rows": 22,
+   "cols": 16,
+   "arrows": 51,
+   "density": 0.9971590909090909,
+   "meanLength": 6.882352941176471,
+   "largestEmptySquare": 1,
+   "initialFree": 3,
+   "blockedShare": 0.9411764705882353,
+   "blockingRelations": 192,
+   "maxBlockers": 11,
+   "longRangeBlocks": 125,
+   "depth": 26,
+   "waves": [
+    3,
+    3,
+    2,
+    3,
+    4,
+    5,
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    3,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1
+   ],
+   "turns": 77,
+   "ambiguousJoins": 0
+  },
+  "estimated": {
+   "averageChoices": 2.2214705882352943,
+   "averageFreeShare": 0.1494049360854048,
+   "bottleneckShare": 0.0331299287975992,
+   "wrongTapsPerMove": 7.464705415499538
+  },
+  "components": [
+   {
+    "name": "search",
+    "value": 0.7886886160529867,
+    "weight": 35
+   },
+   {
+    "name": "depth",
+    "value": 0.8333333333333334,
+    "weight": 20
+   },
+   {
+    "name": "entanglement",
+    "value": 0.7150837988826816,
+    "weight": 15
+   },
+   {
+    "name": "long-range",
+    "value": 0.6510416666666666,
+    "weight": 10
+   },
+   {
+    "name": "size",
+    "value": 0.7183098591549296,
+    "weight": 10
+   },
+   {
+    "name": "visual",
+    "value": 0.8389204545454545,
+    "weight": 10
+   }
+  ],
+  "score": 77,
+  "category": "Very hard",
+  "lives": {
+   "random": {
+    "expectedMistakes": 42.475,
+    "winRate": 0,
+    "averageChainClears": 42.475
+   },
+   "nearSighted": {
+    "expectedMistakes": 17.045,
+    "winRate": 0,
+    "averageChainClears": 17.045
+   },
+   "deceptiveArrows": 1,
+   "riskScore": 100
+  }
+ },
+ {
+  "id": 366,
+  "exact": {
+   "rows": 22,
+   "cols": 16,
+   "arrows": 42,
+   "density": 1,
+   "meanLength": 8.380952380952381,
+   "largestEmptySquare": 0,
+   "initialFree": 3,
+   "blockedShare": 0.9285714285714286,
+   "blockingRelations": 154,
+   "maxBlockers": 9,
+   "longRangeBlocks": 95,
+   "depth": 30,
+   "waves": [
+    3,
+    1,
+    1,
+    1,
+    1,
+    1,
+    3,
+    2,
+    1,
+    1,
+    1,
+    2,
+    2,
+    3,
+    2,
+    1,
+    1,
+    1,
+    1,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2
+   ],
+   "turns": 79,
+   "ambiguousJoins": 0
+  },
+  "estimated": {
+   "averageChoices": 1.676547619047619,
+   "averageFreeShare": 0.14153960200042257,
+   "bottleneckShare": 0.02644063724107632,
+   "wrongTapsPerMove": 7.657619047619059
+  },
+  "components": [
+   {
+    "name": "search",
+    "value": 0.792909619841231,
+    "weight": 35
+   },
+   {
+    "name": "depth",
+    "value": 0.8529411764705882,
+    "weight": 20
+   },
+   {
+    "name": "entanglement",
+    "value": 0.7096774193548387,
+    "weight": 15
+   },
+   {
+    "name": "long-range",
+    "value": 0.6168831168831169,
+    "weight": 10
+   },
+   {
+    "name": "size",
+    "value": 0.6774193548387096,
+    "weight": 10
+   },
+   {
+    "name": "visual",
+    "value": 0.8611570247933884,
+    "weight": 10
+   }
+  ],
+  "score": 77,
+  "category": "Very hard",
+  "lives": {
+   "random": {
+    "expectedMistakes": 35.305,
+    "winRate": 0,
+    "averageChainClears": 32.925
+   },
+   "nearSighted": {
+    "expectedMistakes": 10.915,
+    "winRate": 0,
+    "averageChainClears": 6.465
+   },
+   "deceptiveArrows": 0,
+   "riskScore": 100
+  }
+ },
+ {
+  "id": 367,
+  "exact": {
+   "rows": 26,
+   "cols": 19,
+   "arrows": 70,
+   "density": 0.9635627530364372,
+   "meanLength": 6.8,
+   "largestEmptySquare": 1,
+   "initialFree": 4,
+   "blockedShare": 0.9428571428571428,
+   "blockingRelations": 288,
+   "maxBlockers": 14,
+   "longRangeBlocks": 192,
+   "depth": 26,
+   "waves": [
+    4,
+    4,
+    3,
+    5,
+    3,
+    4,
+    4,
+    3,
+    3,
+    5,
+    2,
+    2,
+    3,
+    4,
+    3,
+    1,
+    3,
+    4,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "turns": 125,
+   "ambiguousJoins": 0
+  },
+  "estimated": {
+   "averageChoices": 2.982,
+   "averageFreeShare": 0.1299815247117598,
+   "bottleneckShare": 0.03609672909327289,
+   "wrongTapsPerMove": 7.925490504535145
+  },
+  "components": [
+   {
+    "name": "search",
+    "value": 0.7984986234094767,
+    "weight": 35
+   },
+   {
+    "name": "depth",
+    "value": 0.8333333333333334,
+    "weight": 20
+   },
+   {
+    "name": "entanglement",
+    "value": 0.732824427480916,
+    "weight": 15
+   },
+   {
+    "name": "long-range",
+    "value": 0.6666666666666666,
+    "weight": 10
+   },
+   {
+    "name": "size",
+    "value": 0.7777777777777778,
+    "weight": 10
+   },
+   {
+    "name": "visual",
+    "value": 0.8345479082321188,
+    "weight": 10
+   }
+  ],
+  "score": 78,
+  "category": "Very hard",
+  "lives": {
+   "random": {
+    "expectedMistakes": 58.695,
+    "winRate": 0,
+    "averageChainClears": 58.695
+   },
+   "nearSighted": {
+    "expectedMistakes": 22.145,
+    "winRate": 0,
+    "averageChainClears": 22.145
+   },
+   "deceptiveArrows": 2,
+   "riskScore": 100
+  }
+ },
+ {
+  "id": 368,
+  "exact": {
+   "rows": 22,
+   "cols": 16,
+   "arrows": 49,
+   "density": 1,
+   "meanLength": 7.183673469387755,
+   "largestEmptySquare": 0,
+   "initialFree": 3,
+   "blockedShare": 0.9387755102040817,
+   "blockingRelations": 184,
+   "maxBlockers": 12,
+   "longRangeBlocks": 117,
+   "depth": 27,
+   "waves": [
+    3,
+    5,
+    2,
+    1,
+    1,
+    1,
+    2,
+    2,
+    3,
+    2,
+    1,
+    1,
+    2,
+    1,
+    1,
+    2,
+    4,
+    1,
+    1,
+    2,
+    3,
+    1,
+    1,
+    1,
+    1,
+    2,
+    2
+   ],
+   "turns": 85,
+   "ambiguousJoins": 0
+  },
+  "estimated": {
+   "averageChoices": 2.0375510204081633,
+   "averageFreeShare": 0.15205496177770805,
+   "bottleneckShare": 0.0248145397196317,
+   "wrongTapsPerMove": 7.964059523809544
+  },
+  "components": [
+   {
+    "name": "search",
+    "value": 0.7992785977220515,
+    "weight": 35
+   },
+   {
+    "name": "depth",
+    "value": 0.8387096774193549,
+    "weight": 20
+   },
+   {
+    "name": "entanglement",
+    "value": 0.7145631067961165,
+    "weight": 15
+   },
+   {
+    "name": "long-range",
+    "value": 0.6358695652173914,
+    "weight": 10
+   },
+   {
+    "name": "size",
+    "value": 0.7101449275362319,
+    "weight": 10
+   },
+   {
+    "name": "visual",
+    "value": 0.853731343283582,
+    "weight": 10
+   }
+  ],
+  "score": 77,
+  "category": "Very hard",
+  "lives": {
+   "random": {
+    "expectedMistakes": 41.44,
+    "winRate": 0,
+    "averageChainClears": 41.44
+   },
+   "nearSighted": {
+    "expectedMistakes": 17.835,
+    "winRate": 0,
+    "averageChainClears": 17.835
+   },
+   "deceptiveArrows": 0,
+   "riskScore": 100
+  }
+ },
+ {
+  "id": 369,
+  "exact": {
+   "rows": 22,
+   "cols": 16,
+   "arrows": 45,
+   "density": 0.9971590909090909,
+   "meanLength": 7.8,
+   "largestEmptySquare": 1,
+   "initialFree": 3,
+   "blockedShare": 0.9333333333333333,
+   "blockingRelations": 169,
+   "maxBlockers": 13,
+   "longRangeBlocks": 105,
+   "depth": 21,
+   "waves": [
+    3,
+    5,
+    7,
+    5,
+    2,
+    2,
+    3,
+    3,
+    1,
+    1,
+    1,
+    1,
+    2,
+    1,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "turns": 81,
+   "ambiguousJoins": 0
+  },
+  "estimated": {
+   "averageChoices": 2.875777777777778,
+   "averageFreeShare": 0.1650115815588041,
+   "bottleneckShare": 0.049522952100191336,
+   "wrongTapsPerMove": 5.127129308962631
+  },
+  "components": [
+   {
+    "name": "search",
+    "value": 0.7193821083777833,
+    "weight": 35
+   },
+   {
+    "name": "depth",
+    "value": 0.8,
+    "weight": 20
+   },
+   {
+    "name": "entanglement",
+    "value": 0.7145877378435518,
+    "weight": 15
+   },
+   {
+    "name": "long-range",
+    "value": 0.621301775147929,
+    "weight": 10
+   },
+   {
+    "name": "size",
+    "value": 0.6923076923076923,
+    "weight": 10
+   },
+   {
+    "name": "visual",
+    "value": 0.8554383116883117,
+    "weight": 10
+   }
+  ],
+  "score": 74,
+  "category": "Very hard",
+  "lives": {
+   "random": {
+    "expectedMistakes": 34.45,
+    "winRate": 0,
+    "averageChainClears": 29.265
+   },
+   "nearSighted": {
+    "expectedMistakes": 8.86,
+    "winRate": 0,
+    "averageChainClears": 8.27
+   },
+   "deceptiveArrows": 0,
+   "riskScore": 100
+  }
+ },
+ {
+  "id": 370,
+  "exact": {
+   "rows": 30,
+   "cols": 22,
+   "arrows": 99,
+   "density": 0.9757575757575757,
+   "meanLength": 6.505050505050505,
+   "largestEmptySquare": 1,
+   "initialFree": 7,
+   "blockedShare": 0.9292929292929293,
+   "blockingRelations": 440,
+   "maxBlockers": 18,
+   "longRangeBlocks": 304,
+   "depth": 48,
+   "waves": [
+    7,
+    5,
+    4,
+    4,
+    3,
+    5,
+    3,
+    2,
+    3,
+    2,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    2,
+    1,
+    1,
+    1,
+    1,
+    3,
+    1,
+    1,
+    1,
+    2,
+    3,
+    4,
+    1,
+    2,
+    2,
+    2,
+    3,
+    1,
+    1,
+    2,
+    2,
+    1,
+    1,
+    1,
+    3,
+    2,
+    2,
+    1,
+    1,
+    1,
+    2,
+    1
+   ],
+   "turns": 149,
+   "ambiguousJoins": 0
+  },
+  "estimated": {
+   "averageChoices": 2.74,
+   "averageFreeShare": 0.09653912376518196,
+   "bottleneckShare": 0.016072611912353152,
+   "wrongTapsPerMove": 13.23072543071404
+  },
+  "components": [
+   {
+    "name": "search",
+    "value": 0.8686864910605747,
+    "weight": 35
+   },
+   {
+    "name": "depth",
+    "value": 0.9038461538461539,
+    "weight": 20
+   },
+   {
+    "name": "entanglement",
+    "value": 0.7476635514018691,
+    "weight": 15
+   },
+   {
+    "name": "long-range",
+    "value": 0.6909090909090909,
+    "weight": 10
+   },
+   {
+    "name": "size",
+    "value": 0.8319327731092437,
+    "weight": 10
+   },
+   {
+    "name": "visual",
+    "value": 0.8257771260997067,
+    "weight": 10
+   }
+  ],
+  "score": 83,
+  "category": "Very hard",
+  "lives": {
+   "random": {
+    "expectedMistakes": 84.16,
+    "winRate": 0,
+    "averageChainClears": 79.255
+   },
+   "nearSighted": {
+    "expectedMistakes": 28.48,
+    "winRate": 0,
+    "averageChainClears": 28.48
+   },
+   "deceptiveArrows": 3,
+   "riskScore": 100
+  }
+ },
+ {
+  "id": 371,
+  "exact": {
+   "rows": 22,
+   "cols": 16,
+   "arrows": 44,
+   "density": 1,
+   "meanLength": 8,
+   "largestEmptySquare": 0,
+   "initialFree": 3,
+   "blockedShare": 0.9318181818181819,
+   "blockingRelations": 166,
+   "maxBlockers": 11,
+   "longRangeBlocks": 100,
+   "depth": 29,
+   "waves": [
+    3,
+    3,
+    4,
+    1,
+    2,
+    3,
+    1,
+    1,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    1,
+    2,
+    1,
+    1,
+    2,
+    1
+   ],
+   "turns": 81,
+   "ambiguousJoins": 0
+  },
+  "estimated": {
+   "averageChoices": 1.8560227272727272,
+   "averageFreeShare": 0.1427266440938822,
+   "bottleneckShare": 0.033474597623743774,
+   "wrongTapsPerMove": 7.217056277056285
+  },
+  "components": [
+   {
+    "name": "search",
+    "value": 0.7830109809594487,
+    "weight": 35
+   },
+   {
+    "name": "depth",
+    "value": 0.8484848484848485,
+    "weight": 20
+   },
+   {
+    "name": "entanglement",
+    "value": 0.7155172413793103,
+    "weight": 15
+   },
+   {
+    "name": "long-range",
+    "value": 0.6024096385542169,
+    "weight": 10
+   },
+   {
+    "name": "size",
+    "value": 0.6875,
+    "weight": 10
+   },
+   {
+    "name": "visual",
+    "value": 0.8592,
+    "weight": 10
+   }
+  ],
+  "score": 77,
+  "category": "Very hard",
+  "lives": {
+   "random": {
+    "expectedMistakes": 35.44,
+    "winRate": 0,
+    "averageChainClears": 32.06
+   },
+   "nearSighted": {
+    "expectedMistakes": 11.985,
+    "winRate": 0,
+    "averageChainClears": 9.15
+   },
+   "deceptiveArrows": 0,
+   "riskScore": 100
+  }
+ },
+ {
+  "id": 372,
+  "exact": {
+   "rows": 22,
+   "cols": 16,
+   "arrows": 47,
+   "density": 0.96875,
+   "meanLength": 7.25531914893617,
+   "largestEmptySquare": 1,
+   "initialFree": 3,
+   "blockedShare": 0.9361702127659575,
+   "blockingRelations": 134,
+   "maxBlockers": 12,
+   "longRangeBlocks": 72,
+   "depth": 18,
+   "waves": [
+    3,
+    5,
+    5,
+    4,
+    4,
+    2,
+    3,
+    4,
+    2,
+    1,
+    1,
+    2,
+    2,
+    1,
+    1,
+    3,
+    2,
+    2
+   ],
+   "turns": 85,
+   "ambiguousJoins": 0
+  },
+  "estimated": {
+   "averageChoices": 3.1843617021276596,
+   "averageFreeShare": 0.20610125124567466,
+   "bottleneckShare": 0.04262443078310534,
+   "wrongTapsPerMove": 5.046376182033107
+  },
+  "components": [
+   {
+    "name": "search",
+    "value": 0.7161661613951846,
+    "weight": 35
+   },
+   {
+    "name": "depth",
+    "value": 0.7727272727272727,
+    "weight": 20
+   },
+   {
+    "name": "entanglement",
+    "value": 0.6552567237163813,
+    "weight": 15
+   },
+   {
+    "name": "long-range",
+    "value": 0.5373134328358209,
+    "weight": 10
+   },
+   {
+    "name": "size",
+    "value": 0.7014925373134329,
+    "weight": 10
+   },
+   {
+    "name": "visual",
+    "value": 0.8388257575757575,
+    "weight": 10
+   }
+  ],
+  "score": 71,
+  "category": "Very hard",
+  "lives": {
+   "random": {
+    "expectedMistakes": 35.82,
+    "winRate": 0,
+    "averageChainClears": 30.105
+   },
+   "nearSighted": {
+    "expectedMistakes": 10.135,
+    "winRate": 0,
+    "averageChainClears": 9.965
+   },
+   "deceptiveArrows": 4,
+   "riskScore": 100
+  }
+ },
+ {
+  "id": 373,
+  "exact": {
+   "rows": 26,
+   "cols": 19,
+   "arrows": 73,
+   "density": 1,
+   "meanLength": 6.767123287671233,
+   "largestEmptySquare": 0,
+   "initialFree": 4,
+   "blockedShare": 0.9452054794520548,
+   "blockingRelations": 365,
+   "maxBlockers": 16,
+   "longRangeBlocks": 255,
+   "depth": 38,
+   "waves": [
+    4,
+    5,
+    3,
+    2,
+    1,
+    1,
+    3,
+    2,
+    1,
+    1,
+    3,
+    1,
+    1,
+    1,
+    2,
+    1,
+    1,
+    2,
+    1,
+    1,
+    1,
+    2,
+    4,
+    1,
+    1,
+    4,
+    3,
+    1,
+    2,
+    2,
+    2,
+    3,
+    3,
+    1,
+    1,
+    2,
+    2,
+    1
+   ],
+   "turns": 110,
+   "ambiguousJoins": 0
+  },
+  "estimated": {
+   "averageChoices": 2.26,
+   "averageFreeShare": 0.12280046105584486,
+   "bottleneckShare": 0.017033608681615176,
+   "wrongTapsPerMove": 11.497027723418096
+  },
+  "components": [
+   {
+    "name": "search",
+    "value": 0.8518192270932445,
+    "weight": 35
+   },
+   {
+    "name": "depth",
+    "value": 0.8809523809523809,
+    "weight": 20
+   },
+   {
+    "name": "entanglement",
+    "value": 0.7692307692307693,
+    "weight": 15
+   },
+   {
+    "name": "long-range",
+    "value": 0.6986301369863014,
+    "weight": 10
+   },
+   {
+    "name": "size",
+    "value": 0.7849462365591398,
+    "weight": 10
+   },
+   {
+    "name": "visual",
+    "value": 0.8404371584699454,
+    "weight": 10
+   }
+  ],
+  "score": 82,
+  "category": "Very hard",
+  "lives": {
+   "random": {
+    "expectedMistakes": 63.33,
+    "winRate": 0,
+    "averageChainClears": 63.33
+   },
+   "nearSighted": {
+    "expectedMistakes": 27.83,
+    "winRate": 0,
+    "averageChainClears": 27.83
+   },
+   "deceptiveArrows": 1,
+   "riskScore": 100
+  }
+ },
+ {
+  "id": 374,
+  "exact": {
+   "rows": 22,
+   "cols": 16,
+   "arrows": 49,
+   "density": 0.9545454545454546,
+   "meanLength": 6.857142857142857,
+   "largestEmptySquare": 1,
+   "initialFree": 3,
+   "blockedShare": 0.9387755102040817,
+   "blockingRelations": 204,
+   "maxBlockers": 17,
+   "longRangeBlocks": 133,
+   "depth": 27,
+   "waves": [
+    3,
+    3,
+    3,
+    6,
+    4,
+    5,
+    2,
+    2,
+    1,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "turns": 86,
+   "ambiguousJoins": 0
+  },
+  "estimated": {
+   "averageChoices": 2.493673469387755,
+   "averageFreeShare": 0.13723366291740993,
+   "bottleneckShare": 0.042361776523725976,
+   "wrongTapsPerMove": 6.341248056365373
+  },
+  "components": [
+   {
+    "name": "search",
+    "value": 0.7602277277350887,
+    "weight": 35
+   },
+   {
+    "name": "depth",
+    "value": 0.8387096774193549,
+    "weight": 20
+   },
+   {
+    "name": "entanglement",
+    "value": 0.7351351351351352,
+    "weight": 15
+   },
+   {
+    "name": "long-range",
+    "value": 0.6519607843137255,
+    "weight": 10
+   },
+   {
+    "name": "size",
+    "value": 0.7101449275362319,
+    "weight": 10
+   },
+   {
+    "name": "visual",
+    "value": 0.8275420875420876,
+    "weight": 10
+   }
+  ],
+  "score": 76,
+  "category": "Very hard",
+  "lives": {
+   "random": {
+    "expectedMistakes": 39.8,
+    "winRate": 0,
+    "averageChainClears": 39.8
+   },
+   "nearSighted": {
+    "expectedMistakes": 16.2,
+    "winRate": 0,
+    "averageChainClears": 16.2
+   },
+   "deceptiveArrows": 5,
+   "riskScore": 100
+  }
+ },
+ {
+  "id": 375,
+  "exact": {
+   "rows": 18,
+   "cols": 13,
+   "arrows": 33,
+   "density": 1,
+   "meanLength": 7.090909090909091,
+   "largestEmptySquare": 0,
+   "initialFree": 2,
+   "blockedShare": 0.9393939393939394,
+   "blockingRelations": 117,
+   "maxBlockers": 9,
+   "longRangeBlocks": 70,
+   "depth": 18,
+   "waves": [
+    2,
+    3,
+    2,
+    3,
+    3,
+    3,
+    3,
+    1,
+    1,
+    2,
+    1,
+    3,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "turns": 46,
+   "ambiguousJoins": 0
+  },
+  "estimated": {
+   "averageChoices": 2.168939393939394,
+   "averageFreeShare": 0.19339809225454313,
+   "bottleneckShare": 0.04332079071776941,
+   "wrongTapsPerMove": 4.745200216450193
+  },
+  "components": [
+   {
+    "name": "search",
+    "value": 0.7034928636925557,
+    "weight": 35
+   },
+   {
+    "name": "depth",
+    "value": 0.7727272727272727,
+    "weight": 20
+   },
+   {
+    "name": "entanglement",
+    "value": 0.7027027027027027,
+    "weight": 15
+   },
+   {
+    "name": "long-range",
+    "value": 0.5982905982905983,
+    "weight": 10
+   },
+   {
+    "name": "size",
+    "value": 0.6226415094339622,
+    "weight": 10
+   },
+   {
+    "name": "visual",
+    "value": 0.8329113924050633,
+    "weight": 10
+   }
+  ],
+  "score": 71,
+  "category": "Very hard",
+  "lives": {
+   "random": {
+    "expectedMistakes": 26.495,
+    "winRate": 0,
+    "averageChainClears": 21.595
+   },
+   "nearSighted": {
+    "expectedMistakes": 8.04,
+    "winRate": 0,
+    "averageChainClears": 7.125
+   },
+   "deceptiveArrows": 0,
+   "riskScore": 100
+  }
+ },
+ {
+  "id": 376,
+  "exact": {
+   "rows": 26,
+   "cols": 19,
+   "arrows": 63,
+   "density": 1,
+   "meanLength": 7.841269841269841,
+   "largestEmptySquare": 0,
+   "initialFree": 5,
+   "blockedShare": 0.9206349206349207,
+   "blockingRelations": 310,
+   "maxBlockers": 15,
+   "longRangeBlocks": 220,
+   "depth": 29,
+   "waves": [
+    5,
+    5,
+    4,
+    3,
+    2,
+    3,
+    3,
+    2,
+    2,
+    2,
+    1,
+    1,
+    2,
+    4,
+    3,
+    3,
+    4,
+    1,
+    1,
+    1,
+    1,
+    2,
+    1,
+    1,
+    1,
+    2,
+    1,
+    1,
+    1
+   ],
+   "turns": 116,
+   "ambiguousJoins": 0
+  },
+  "estimated": {
+   "averageChoices": 2.7236507936507937,
+   "averageFreeShare": 0.13410347879183868,
+   "bottleneckShare": 0.025384753709388683,
+   "wrongTapsPerMove": 8.005077601410957
+  },
+  "components": [
+   {
+    "name": "search",
+    "value": 0.8001015004903158,
+    "weight": 35
+   },
+   {
+    "name": "depth",
+    "value": 0.8484848484848485,
+    "weight": 20
+   },
+   {
+    "name": "entanglement",
+    "value": 0.7663782447466008,
+    "weight": 15
+   },
+   {
+    "name": "long-range",
+    "value": 0.7096774193548387,
+    "weight": 10
+   },
+   {
+    "name": "size",
+    "value": 0.7590361445783133,
+    "weight": 10
+   },
+   {
+    "name": "visual",
+    "value": 0.8592178770949721,
+    "weight": 10
+   }
+  ],
+  "score": 80,
+  "category": "Very hard",
+  "lives": {
+   "random": {
+    "expectedMistakes": 51.885,
+    "winRate": 0,
+    "averageChainClears": 46.93
+   },
+   "nearSighted": {
+    "expectedMistakes": 14.18,
+    "winRate": 0,
+    "averageChainClears": 13.675
+   },
+   "deceptiveArrows": 0,
+   "riskScore": 100
+  }
+ },
+ {
+  "id": 377,
+  "exact": {
+   "rows": 22,
+   "cols": 16,
+   "arrows": 49,
+   "density": 1,
+   "meanLength": 7.183673469387755,
+   "largestEmptySquare": 0,
+   "initialFree": 1,
+   "blockedShare": 0.9795918367346939,
+   "blockingRelations": 200,
+   "maxBlockers": 13,
+   "longRangeBlocks": 132,
+   "depth": 32,
+   "waves": [
+    1,
+    2,
+    5,
+    4,
+    2,
+    1,
+    1,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    3,
+    2,
+    1,
+    1,
+    2,
+    1,
+    1,
+    1
+   ],
+   "turns": 75,
+   "ambiguousJoins": 0
+  },
+  "estimated": {
+   "averageChoices": 1.8185714285714285,
+   "averageFreeShare": 0.1301640376755977,
+   "bottleneckShare": 0.02040816326530603,
+   "wrongTapsPerMove": 8.625065111758975
+  },
+  "components": [
+   {
+    "name": "search",
+    "value": 0.8117658594123287,
+    "weight": 35
+   },
+   {
+    "name": "depth",
+    "value": 0.8611111111111112,
+    "weight": 20
+   },
+   {
+    "name": "entanglement",
+    "value": 0.7312614259597806,
+    "weight": 15
+   },
+   {
+    "name": "long-range",
+    "value": 0.66,
+    "weight": 10
+   },
+   {
+    "name": "size",
+    "value": 0.7101449275362319,
+    "weight": 10
+   },
+   {
+    "name": "visual",
+    "value": 0.8419354838709677,
+    "weight": 10
+   }
+  ],
+  "score": 79,
+  "category": "Very hard",
+  "lives": {
+   "random": {
+    "expectedMistakes": 42.89,
+    "winRate": 0,
+    "averageChainClears": 42.89
+   },
+   "nearSighted": {
+    "expectedMistakes": 11.52,
+    "winRate": 0,
+    "averageChainClears": 11.52
+   },
+   "deceptiveArrows": 2,
+   "riskScore": 100
+  }
+ },
+ {
+  "id": 378,
+  "exact": {
+   "rows": 22,
+   "cols": 16,
+   "arrows": 51,
+   "density": 1,
+   "meanLength": 6.901960784313726,
+   "largestEmptySquare": 0,
+   "initialFree": 2,
+   "blockedShare": 0.9607843137254902,
+   "blockingRelations": 197,
+   "maxBlockers": 12,
+   "longRangeBlocks": 128,
+   "depth": 25,
+   "waves": [
+    2,
+    3,
+    3,
+    2,
+    2,
+    2,
+    2,
+    3,
+    4,
+    2,
+    1,
+    1,
+    1,
+    3,
+    1,
+    3,
+    3,
+    5,
+    1,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "turns": 88,
+   "ambiguousJoins": 0
+  },
+  "estimated": {
+   "averageChoices": 2.5193137254901963,
+   "averageFreeShare": 0.1607225027868754,
+   "bottleneckShare": 0.024221707362268217,
+   "wrongTapsPerMove": 7.116511087768428
+  },
+  "components": [
+   {
+    "name": "search",
+    "value": 0.7806178283835591,
+    "weight": 35
+   },
+   {
+    "name": "depth",
+    "value": 0.8275862068965517,
+    "weight": 20
+   },
+   {
+    "name": "entanglement",
+    "value": 0.7202925045703839,
+    "weight": 15
+   },
+   {
+    "name": "long-range",
+    "value": 0.649746192893401,
+    "weight": 10
+   },
+   {
+    "name": "size",
+    "value": 0.7183098591549296,
+    "weight": 10
+   },
+   {
+    "name": "visual",
+    "value": 0.8532374100719424,
+    "weight": 10
+   }
+  ],
+  "score": 77,
+  "category": "Very hard",
+  "lives": {
+   "random": {
+    "expectedMistakes": 43.07,
+    "winRate": 0,
+    "averageChainClears": 34.665
+   },
+   "nearSighted": {
+    "expectedMistakes": 12.295,
+    "winRate": 0,
+    "averageChainClears": 11.295
+   },
+   "deceptiveArrows": 0,
+   "riskScore": 100
+  }
+ },
+ {
+  "id": 379,
+  "exact": {
+   "rows": 26,
+   "cols": 19,
+   "arrows": 70,
+   "density": 1,
+   "meanLength": 7.057142857142857,
+   "largestEmptySquare": 0,
+   "initialFree": 5,
+   "blockedShare": 0.9285714285714286,
+   "blockingRelations": 265,
+   "maxBlockers": 14,
+   "longRangeBlocks": 167,
+   "depth": 34,
+   "waves": [
+    5,
+    4,
+    5,
+    4,
+    1,
+    2,
+    1,
+    2,
+    1,
+    1,
+    2,
+    3,
+    3,
+    1,
+    1,
+    1,
+    2,
+    2,
+    2,
+    1,
+    1,
+    3,
+    4,
+    2,
+    1,
+    3,
+    2,
+    2,
+    1,
+    1,
+    2,
+    2,
+    1,
+    1
+   ],
+   "turns": 131,
+   "ambiguousJoins": 0
+  },
+  "estimated": {
+   "averageChoices": 2.4685,
+   "averageFreeShare": 0.11986106377918523,
+   "bottleneckShare": 0.019451549822917146,
+   "wrongTapsPerMove": 9.904857312925111
+  },
+  "components": [
+   {
+    "name": "search",
+    "value": 0.8320013463892089,
+    "weight": 35
+   },
+   {
+    "name": "depth",
+    "value": 0.868421052631579,
+    "weight": 20
+   },
+   {
+    "name": "entanglement",
+    "value": 0.7162162162162162,
+    "weight": 15
+   },
+   {
+    "name": "long-range",
+    "value": 0.630188679245283,
+    "weight": 10
+   },
+   {
+    "name": "size",
+    "value": 0.7777777777777778,
+    "weight": 10
+   },
+   {
+    "name": "visual",
+    "value": 0.8606965174129353,
+    "weight": 10
+   }
+  ],
+  "score": 80,
+  "category": "Very hard",
+  "lives": {
+   "random": {
+    "expectedMistakes": 58.355,
+    "winRate": 0,
+    "averageChainClears": 46.59
+   },
+   "nearSighted": {
+    "expectedMistakes": 19.46,
+    "winRate": 0,
+    "averageChainClears": 14.72
+   },
+   "deceptiveArrows": 0,
+   "riskScore": 100
+  }
+ },
+ {
+  "id": 380,
+  "exact": {
+   "rows": 30,
+   "cols": 22,
+   "arrows": 94,
+   "density": 1,
+   "meanLength": 7.0212765957446805,
+   "largestEmptySquare": 0,
+   "initialFree": 6,
+   "blockedShare": 0.9361702127659575,
+   "blockingRelations": 417,
+   "maxBlockers": 15,
+   "longRangeBlocks": 278,
+   "depth": 38,
+   "waves": [
+    6,
+    9,
+    9,
+    9,
+    6,
+    1,
+    2,
+    1,
+    2,
+    2,
+    1,
+    3,
+    2,
+    2,
+    3,
+    2,
+    1,
+    3,
+    3,
+    3,
+    3,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    1,
+    2,
+    1,
+    1,
+    1,
+    2,
+    1,
+    1,
+    2,
+    1
+   ],
+   "turns": 149,
+   "ambiguousJoins": 0
+  },
+  "estimated": {
+   "averageChoices": 3.807340425531915,
+   "averageFreeShare": 0.11324626413290156,
+   "bottleneckShare": 0.019733954815186344,
+   "wrongTapsPerMove": 9.433752909472334
+  },
+  "components": [
+   {
+    "name": "search",
+    "value": 0.8250793054708142,
+    "weight": 35
+   },
+   {
+    "name": "depth",
+    "value": 0.8809523809523809,
+    "weight": 20
+   },
+   {
+    "name": "entanglement",
+    "value": 0.7473118279569892,
+    "weight": 15
+   },
+   {
+    "name": "long-range",
+    "value": 0.6666666666666666,
+    "weight": 10
+   },
+   {
+    "name": "size",
+    "value": 0.8245614035087719,
+    "weight": 10
+   },
+   {
+    "name": "visual",
+    "value": 0.8452674897119341,
+    "weight": 10
+   }
+  ],
+  "score": 81,
+  "category": "Very hard",
+  "lives": {
+   "random": {
+    "expectedMistakes": 76.59,
+    "winRate": 0,
+    "averageChainClears": 63.705
+   },
+   "nearSighted": {
+    "expectedMistakes": 23.19,
+    "winRate": 0,
+    "averageChainClears": 23.12
+   },
+   "deceptiveArrows": 0,
+   "riskScore": 100
+  }
+ },
+ {
+  "id": 381,
+  "exact": {
+   "rows": 22,
+   "cols": 16,
+   "arrows": 44,
+   "density": 0.9971590909090909,
+   "meanLength": 7.9772727272727275,
+   "largestEmptySquare": 1,
+   "initialFree": 2,
+   "blockedShare": 0.9545454545454546,
+   "blockingRelations": 157,
+   "maxBlockers": 10,
+   "longRangeBlocks": 95,
+   "depth": 20,
+   "waves": [
+    2,
+    7,
+    4,
+    3,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    2,
+    2,
+    4,
+    2,
+    2,
+    2,
+    1
+   ],
+   "turns": 91,
+   "ambiguousJoins": 0
+  },
+  "estimated": {
+   "averageChoices": 2.6506818181818184,
+   "averageFreeShare": 0.20159506843534972,
+   "bottleneckShare": 0.04170642146736608,
+   "wrongTapsPerMove": 5.780841314935069
+  },
+  "components": [
+   {
+    "name": "search",
+    "value": 0.7429583872683452,
+    "weight": 35
+   },
+   {
+    "name": "depth",
+    "value": 0.7916666666666666,
+    "weight": 20
+   },
+   {
+    "name": "entanglement",
+    "value": 0.7040358744394619,
+    "weight": 15
+   },
+   {
+    "name": "long-range",
+    "value": 0.6050955414012739,
+    "weight": 10
+   },
+   {
+    "name": "size",
+    "value": 0.6875,
+    "weight": 10
+   },
+   {
+    "name": "visual",
+    "value": 0.8679250841750841,
+    "weight": 10
+   }
+  ],
+  "score": 74,
+  "category": "Very hard",
+  "lives": {
+   "random": {
+    "expectedMistakes": 34.865,
+    "winRate": 0,
+    "averageChainClears": 28.2
+   },
+   "nearSighted": {
+    "expectedMistakes": 10.2,
+    "winRate": 0,
+    "averageChainClears": 9.205
+   },
+   "deceptiveArrows": 1,
+   "riskScore": 100
+  }
+ },
+ {
+  "id": 382,
+  "exact": {
+   "rows": 22,
+   "cols": 16,
+   "arrows": 48,
+   "density": 1,
+   "meanLength": 7.333333333333333,
+   "largestEmptySquare": 0,
+   "initialFree": 3,
+   "blockedShare": 0.9375,
+   "blockingRelations": 160,
+   "maxBlockers": 11,
+   "longRangeBlocks": 97,
+   "depth": 28,
+   "waves": [
+    3,
+    5,
+    3,
+    2,
+    2,
+    2,
+    1,
+    1,
+    2,
+    2,
+    4,
+    1,
+    2,
+    1,
+    1,
+    1,
+    1,
+    2,
+    1,
+    1,
+    1,
+    2,
+    1,
+    1,
+    2,
+    1,
+    1,
+    1
+   ],
+   "turns": 80,
+   "ambiguousJoins": 0
+  },
+  "estimated": {
+   "averageChoices": 2.1659375,
+   "averageFreeShare": 0.14052553131802573,
+   "bottleneckShare": 0.0296646063031675,
+   "wrongTapsPerMove": 7.117823412698424
+  },
+  "components": [
+   {
+    "name": "search",
+    "value": 0.7806494039778624,
+    "weight": 35
+   },
+   {
+    "name": "depth",
+    "value": 0.84375,
+    "weight": 20
+   },
+   {
+    "name": "entanglement",
+    "value": 0.689655172413793,
+    "weight": 15
+   },
+   {
+    "name": "long-range",
+    "value": 0.60625,
+    "weight": 10
+   },
+   {
+    "name": "size",
+    "value": 0.7058823529411765,
+    "weight": 10
+   },
+   {
+    "name": "visual",
+    "value": 0.85,
+    "weight": 10
+   }
+  ],
+  "score": 76,
+  "category": "Very hard",
+  "lives": {
+   "random": {
+    "expectedMistakes": 39.1,
+    "winRate": 0,
+    "averageChainClears": 35.72
+   },
+   "nearSighted": {
+    "expectedMistakes": 11.215,
+    "winRate": 0,
+    "averageChainClears": 6.27
+   },
+   "deceptiveArrows": 0,
+   "riskScore": 100
+  }
+ },
+ {
+  "id": 383,
+  "exact": {
+   "rows": 22,
+   "cols": 16,
+   "arrows": 44,
+   "density": 0.9545454545454546,
+   "meanLength": 7.636363636363637,
+   "largestEmptySquare": 1,
+   "initialFree": 3,
+   "blockedShare": 0.9318181818181819,
+   "blockingRelations": 160,
+   "maxBlockers": 13,
+   "longRangeBlocks": 103,
+   "depth": 22,
+   "waves": [
+    3,
+    3,
+    3,
+    2,
+    3,
+    3,
+    3,
+    4,
+    1,
+    1,
+    3,
+    2,
+    3,
+    1,
+    1,
+    1,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "turns": 97,
+   "ambiguousJoins": 0
+  },
+  "estimated": {
+   "averageChoices": 2.383068181818182,
+   "averageFreeShare": 0.15907415808458442,
+   "bottleneckShare": 0.035240582911374836,
+   "wrongTapsPerMove": 5.966053841991328
+  },
+  "components": [
+   {
+    "name": "search",
+    "value": 0.7489346620459137,
+    "weight": 35
+   },
+   {
+    "name": "depth",
+    "value": 0.8076923076923077,
+    "weight": 20
+   },
+   {
+    "name": "entanglement",
+    "value": 0.7079646017699114,
+    "weight": 15
+   },
+   {
+    "name": "long-range",
+    "value": 0.64375,
+    "weight": 10
+   },
+   {
+    "name": "size",
+    "value": 0.6875,
+    "weight": 10
+   },
+   {
+    "name": "visual",
+    "value": 0.8479045776918117,
+    "weight": 10
+   }
+  ],
+  "score": 75,
+  "category": "Very hard",
+  "lives": {
+   "random": {
+    "expectedMistakes": 36.02,
+    "winRate": 0,
+    "averageChainClears": 36.02
+   },
+   "nearSighted": {
+    "expectedMistakes": 5.49,
+    "winRate": 0.005,
+    "averageChainClears": 5.49
+   },
+   "deceptiveArrows": 0,
+   "riskScore": 100
+  }
+ },
+ {
+  "id": 384,
+  "exact": {
+   "rows": 26,
+   "cols": 19,
+   "arrows": 62,
+   "density": 1,
+   "meanLength": 7.967741935483871,
+   "largestEmptySquare": 0,
+   "initialFree": 4,
+   "blockedShare": 0.935483870967742,
+   "blockingRelations": 265,
+   "maxBlockers": 13,
+   "longRangeBlocks": 177,
+   "depth": 34,
+   "waves": [
+    4,
+    4,
+    3,
+    2,
+    2,
+    3,
+    2,
+    4,
+    1,
+    1,
+    2,
+    3,
+    2,
+    2,
+    1,
+    2,
+    1,
+    1,
+    1,
+    3,
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    1,
+    1,
+    3,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "turns": 129,
+   "ambiguousJoins": 0
+  },
+  "estimated": {
+   "averageChoices": 2.2806451612903227,
+   "averageFreeShare": 0.1188707173050325,
+   "bottleneckShare": 0.024491700161653758,
+   "wrongTapsPerMove": 8.89716724270356
+  },
+  "components": [
+   {
+    "name": "search",
+    "value": 0.8164660635690304,
+    "weight": 35
+   },
+   {
+    "name": "depth",
+    "value": 0.868421052631579,
+    "weight": 20
+   },
+   {
+    "name": "entanglement",
+    "value": 0.7402234636871509,
+    "weight": 15
+   },
+   {
+    "name": "long-range",
+    "value": 0.6679245283018868,
+    "weight": 10
+   },
+   {
+    "name": "size",
+    "value": 0.7560975609756098,
+    "weight": 10
+   },
+   {
+    "name": "visual",
+    "value": 0.8701570680628272,
+    "weight": 10
+   }
+  ],
+  "score": 80,
+  "category": "Very hard",
+  "lives": {
+   "random": {
+    "expectedMistakes": 50.735,
+    "winRate": 0,
+    "averageChainClears": 48
+   },
+   "nearSighted": {
+    "expectedMistakes": 15.335,
+    "winRate": 0,
+    "averageChainClears": 12.855
+   },
+   "deceptiveArrows": 0,
+   "riskScore": 100
+  }
+ },
+ {
+  "id": 385,
+  "exact": {
+   "rows": 22,
+   "cols": 16,
+   "arrows": 42,
+   "density": 1,
+   "meanLength": 8.380952380952381,
+   "largestEmptySquare": 0,
+   "initialFree": 2,
+   "blockedShare": 0.9523809523809523,
+   "blockingRelations": 158,
+   "maxBlockers": 12,
+   "longRangeBlocks": 95,
+   "depth": 27,
+   "waves": [
+    2,
+    3,
+    5,
+    2,
+    1,
+    1,
+    2,
+    3,
+    2,
+    1,
+    1,
+    1,
+    1,
+    2,
+    1,
+    1,
+    1,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "turns": 81,
+   "ambiguousJoins": 0
+  },
+  "estimated": {
+   "averageChoices": 1.974404761904762,
+   "averageFreeShare": 0.14272429342034362,
+   "bottleneckShare": 0.0349783324884244,
+   "wrongTapsPerMove": 6.589480583900224
+  },
+  "components": [
+   {
+    "name": "search",
+    "value": 0.7671570497814828,
+    "weight": 35
+   },
+   {
+    "name": "depth",
+    "value": 0.8387096774193549,
+    "weight": 20
+   },
+   {
+    "name": "entanglement",
+    "value": 0.7149321266968326,
+    "weight": 15
+   },
+   {
+    "name": "long-range",
+    "value": 0.6012658227848101,
+    "weight": 10
+   },
+   {
+    "name": "size",
+    "value": 0.6774193548387096,
+    "weight": 10
+   },
+   {
+    "name": "visual",
+    "value": 0.8634146341463413,
+    "weight": 10
+   }
+  ],
+  "score": 76,
+  "category": "Very hard",
+  "lives": {
+   "random": {
+    "expectedMistakes": 34.195,
+    "winRate": 0,
+    "averageChainClears": 32.495
+   },
+   "nearSighted": {
+    "expectedMistakes": 10.335,
+    "winRate": 0,
+    "averageChainClears": 9.3
+   },
+   "deceptiveArrows": 0,
+   "riskScore": 100
+  }
+ },
+ {
+  "id": 386,
+  "exact": {
+   "rows": 22,
+   "cols": 16,
+   "arrows": 52,
+   "density": 1,
+   "meanLength": 6.769230769230769,
+   "largestEmptySquare": 0,
+   "initialFree": 3,
+   "blockedShare": 0.9423076923076923,
+   "blockingRelations": 207,
+   "maxBlockers": 14,
+   "longRangeBlocks": 134,
+   "depth": 26,
+   "waves": [
+    3,
+    2,
+    3,
+    4,
+    2,
+    2,
+    2,
+    3,
+    2,
+    3,
+    2,
+    1,
+    1,
+    2,
+    1,
+    2,
+    1,
+    3,
+    4,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "turns": 85,
+   "ambiguousJoins": 0
+  },
+  "estimated": {
+   "averageChoices": 2.310192307692308,
+   "averageFreeShare": 0.14785523351254662,
+   "bottleneckShare": 0.0253063611149585,
+   "wrongTapsPerMove": 7.617005036630046
+  },
+  "components": [
+   {
+    "name": "search",
+    "value": 0.7920350470461194,
+    "weight": 35
+   },
+   {
+    "name": "depth",
+    "value": 0.8333333333333334,
+    "weight": 20
+   },
+   {
+    "name": "entanglement",
+    "value": 0.7263157894736842,
+    "weight": 15
+   },
+   {
+    "name": "long-range",
+    "value": 0.6473429951690821,
+    "weight": 10
+   },
+   {
+    "name": "size",
+    "value": 0.7222222222222222,
+    "weight": 10
+   },
+   {
+    "name": "visual",
+    "value": 0.8481751824817518,
+    "weight": 10
+   }
+  ],
+  "score": 77,
+  "category": "Very hard",
+  "lives": {
+   "random": {
+    "expectedMistakes": 44,
+    "winRate": 0,
+    "averageChainClears": 44
+   },
+   "nearSighted": {
+    "expectedMistakes": 13.14,
+    "winRate": 0,
+    "averageChainClears": 13.14
+   },
+   "deceptiveArrows": 0,
+   "riskScore": 100
+  }
+ },
+ {
+  "id": 387,
+  "exact": {
+   "rows": 26,
+   "cols": 19,
+   "arrows": 64,
+   "density": 0.9696356275303644,
+   "meanLength": 7.484375,
+   "largestEmptySquare": 1,
+   "initialFree": 5,
+   "blockedShare": 0.921875,
+   "blockingRelations": 262,
+   "maxBlockers": 11,
+   "longRangeBlocks": 169,
+   "depth": 36,
+   "waves": [
+    5,
+    3,
+    1,
+    1,
+    2,
+    2,
+    3,
+    4,
+    2,
+    2,
+    2,
+    1,
+    2,
+    2,
+    1,
+    2,
+    2,
+    3,
+    1,
+    3,
+    1,
+    2,
+    1,
+    1,
+    1,
+    2,
+    1,
+    1,
+    1,
+    1,
+    2,
+    1,
+    1,
+    2,
+    1,
+    1
+   ],
+   "turns": 126,
+   "ambiguousJoins": 0
+  },
+  "estimated": {
+   "averageChoices": 2.122265625,
+   "averageFreeShare": 0.11464879851066319,
+   "bottleneckShare": 0.01986050658582625,
+   "wrongTapsPerMove": 9.804908761160764
+  },
+  "components": [
+   {
+    "name": "search",
+    "value": 0.830578953174108,
+    "weight": 35
+   },
+   {
+    "name": "depth",
+    "value": 0.875,
+    "weight": 20
+   },
+   {
+    "name": "entanglement",
+    "value": 0.7318435754189944,
+    "weight": 15
+   },
+   {
+    "name": "long-range",
+    "value": 0.6450381679389313,
+    "weight": 10
+   },
+   {
+    "name": "size",
+    "value": 0.7619047619047619,
+    "weight": 10
+   },
+   {
+    "name": "visual",
+    "value": 0.8470445344129554,
+    "weight": 10
+   }
+  ],
+  "score": 80,
+  "category": "Very hard",
+  "lives": {
+   "random": {
+    "expectedMistakes": 53.76,
+    "winRate": 0,
+    "averageChainClears": 53.76
+   },
+   "nearSighted": {
+    "expectedMistakes": 22.48,
+    "winRate": 0,
+    "averageChainClears": 22.48
+   },
+   "deceptiveArrows": 3,
+   "riskScore": 100
+  }
+ },
+ {
+  "id": 388,
+  "exact": {
+   "rows": 22,
+   "cols": 16,
+   "arrows": 45,
+   "density": 1,
+   "meanLength": 7.822222222222222,
+   "largestEmptySquare": 0,
+   "initialFree": 3,
+   "blockedShare": 0.9333333333333333,
+   "blockingRelations": 146,
+   "maxBlockers": 15,
+   "longRangeBlocks": 84,
+   "depth": 27,
+   "waves": [
+    3,
+    3,
+    3,
+    3,
+    2,
+    1,
+    1,
+    1,
+    1,
+    2,
+    3,
+    1,
+    2,
+    1,
+    1,
+    1,
+    2,
+    2,
+    1,
+    3,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "turns": 83,
+   "ambiguousJoins": 0
+  },
+  "estimated": {
+   "averageChoices": 1.9955555555555555,
+   "averageFreeShare": 0.14765662143651187,
+   "bottleneckShare": 0.028470895251100536,
+   "wrongTapsPerMove": 7.229188888888874
+  },
+  "components": [
+   {
+    "name": "search",
+    "value": 0.7832962328457896,
+    "weight": 35
+   },
+   {
+    "name": "depth",
+    "value": 0.8387096774193549,
+    "weight": 20
+   },
+   {
+    "name": "entanglement",
+    "value": 0.6838407494145199,
+    "weight": 15
+   },
+   {
+    "name": "long-range",
+    "value": 0.5753424657534246,
+    "weight": 10
+   },
+   {
+    "name": "size",
+    "value": 0.6923076923076923,
+    "weight": 10
+   },
+   {
+    "name": "visual",
+    "value": 0.859375,
+    "weight": 10
+   }
+  ],
+  "score": 76,
+  "category": "Very hard",
+  "lives": {
+   "random": {
+    "expectedMistakes": 37.045,
+    "winRate": 0,
+    "averageChainClears": 30.46
+   },
+   "nearSighted": {
+    "expectedMistakes": 10.09,
+    "winRate": 0,
+    "averageChainClears": 10.09
+   },
+   "deceptiveArrows": 0,
+   "riskScore": 100
+  }
+ },
+ {
+  "id": 389,
+  "exact": {
+   "rows": 22,
+   "cols": 16,
+   "arrows": 50,
+   "density": 0.9715909090909091,
+   "meanLength": 6.84,
+   "largestEmptySquare": 1,
+   "initialFree": 3,
+   "blockedShare": 0.94,
+   "blockingRelations": 197,
+   "maxBlockers": 11,
+   "longRangeBlocks": 129,
+   "depth": 22,
+   "waves": [
+    3,
+    5,
+    4,
+    4,
+    4,
+    2,
+    3,
+    3,
+    1,
+    1,
+    2,
+    3,
+    2,
+    2,
+    2,
+    1,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1
+   ],
+   "turns": 87,
+   "ambiguousJoins": 0
+  },
+  "estimated": {
+   "averageChoices": 2.6276,
+   "averageFreeShare": 0.1575392937902462,
+   "bottleneckShare": 0.036847512077352734,
+   "wrongTapsPerMove": 6.234166666666683
+  },
+  "components": [
+   {
+    "name": "search",
+    "value": 0.7571096042910641,
+    "weight": 35
+   },
+   {
+    "name": "depth",
+    "value": 0.8076923076923077,
+    "weight": 20
+   },
+   {
+    "name": "entanglement",
+    "value": 0.724264705882353,
+    "weight": 15
+   },
+   {
+    "name": "long-range",
+    "value": 0.6548223350253807,
+    "weight": 10
+   },
+   {
+    "name": "size",
+    "value": 0.7142857142857143,
+    "weight": 10
+   },
+   {
+    "name": "visual",
+    "value": 0.8369691439946914,
+    "weight": 10
+   }
+  ],
+  "score": 76,
+  "category": "Very hard",
+  "lives": {
+   "random": {
+    "expectedMistakes": 40.445,
+    "winRate": 0,
+    "averageChainClears": 40.445
+   },
+   "nearSighted": {
+    "expectedMistakes": 14.695,
+    "winRate": 0,
+    "averageChainClears": 14.695
+   },
+   "deceptiveArrows": 1,
+   "riskScore": 100
+  }
+ },
+ {
+  "id": 390,
+  "exact": {
+   "rows": 30,
+   "cols": 22,
+   "arrows": 91,
+   "density": 0.9984848484848485,
+   "meanLength": 7.241758241758242,
+   "largestEmptySquare": 1,
+   "initialFree": 4,
+   "blockedShare": 0.9560439560439561,
+   "blockingRelations": 458,
+   "maxBlockers": 14,
+   "longRangeBlocks": 319,
+   "depth": 43,
+   "waves": [
+    4,
+    5,
+    5,
+    2,
+    2,
+    1,
+    4,
+    5,
+    4,
+    3,
+    4,
+    3,
+    1,
+    2,
+    3,
+    2,
+    2,
+    2,
+    2,
+    2,
+    4,
+    3,
+    2,
+    1,
+    1,
+    2,
+    1,
+    1,
+    1,
+    2,
+    1,
+    1,
+    1,
+    2,
+    1,
+    1,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "turns": 150,
+   "ambiguousJoins": 0
+  },
+  "estimated": {
+   "averageChoices": 2.682142857142857,
+   "averageFreeShare": 0.09160093113689922,
+   "bottleneckShare": 0.015000320161816502,
+   "wrongTapsPerMove": 11.698545416884723
+  },
+  "components": [
+   {
+    "name": "search",
+    "value": 0.853999097047573,
+    "weight": 35
+   },
+   {
+    "name": "depth",
+    "value": 0.8936170212765957,
+    "weight": 20
+   },
+   {
+    "name": "entanglement",
+    "value": 0.7703952901597981,
+    "weight": 15
+   },
+   {
+    "name": "long-range",
+    "value": 0.6965065502183406,
+    "weight": 10
+   },
+   {
+    "name": "size",
+    "value": 0.8198198198198198,
+    "weight": 10
+   },
+   {
+    "name": "visual",
+    "value": 0.8480535646925689,
+    "weight": 10
+   }
+  ],
+  "score": 83,
+  "category": "Very hard",
+  "lives": {
+   "random": {
+    "expectedMistakes": 80.23,
+    "winRate": 0,
+    "averageChainClears": 65.39
+   },
+   "nearSighted": {
+    "expectedMistakes": 23.915,
+    "winRate": 0,
+    "averageChainClears": 22.44
+   },
+   "deceptiveArrows": 1,
+   "riskScore": 100
+  }
+ },
+ {
+  "id": 391,
+  "exact": {
+   "rows": 22,
+   "cols": 16,
+   "arrows": 49,
+   "density": 1,
+   "meanLength": 7.183673469387755,
+   "largestEmptySquare": 0,
+   "initialFree": 3,
+   "blockedShare": 0.9387755102040817,
+   "blockingRelations": 214,
+   "maxBlockers": 14,
+   "longRangeBlocks": 138,
+   "depth": 26,
+   "waves": [
+    3,
+    3,
+    1,
+    2,
+    3,
+    1,
+    1,
+    2,
+    4,
+    2,
+    4,
+    3,
+    1,
+    2,
+    3,
+    3,
+    1,
+    1,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "turns": 75,
+   "ambiguousJoins": 0
+  },
+  "estimated": {
+   "averageChoices": 2.2574489795918367,
+   "averageFreeShare": 0.14181629166173473,
+   "bottleneckShare": 0.02383955385649596,
+   "wrongTapsPerMove": 7.271419825072937
+  },
+  "components": [
+   {
+    "name": "search",
+    "value": 0.7842833095971613,
+    "weight": 35
+   },
+   {
+    "name": "depth",
+    "value": 0.8333333333333334,
+    "weight": 20
+   },
+   {
+    "name": "entanglement",
+    "value": 0.7443478260869565,
+    "weight": 15
+   },
+   {
+    "name": "long-range",
+    "value": 0.6448598130841121,
+    "weight": 10
+   },
+   {
+    "name": "size",
+    "value": 0.7101449275362319,
+    "weight": 10
+   },
+   {
+    "name": "visual",
+    "value": 0.8419354838709677,
+    "weight": 10
+   }
+  ],
+  "score": 77,
+  "category": "Very hard",
+  "lives": {
+   "random": {
+    "expectedMistakes": 41.35,
+    "winRate": 0,
+    "averageChainClears": 38.9
+   },
+   "nearSighted": {
+    "expectedMistakes": 10.475,
+    "winRate": 0,
+    "averageChainClears": 7.415
+   },
+   "deceptiveArrows": 0,
+   "riskScore": 100
+  }
+ },
+ {
+  "id": 392,
+  "exact": {
+   "rows": 22,
+   "cols": 16,
+   "arrows": 48,
+   "density": 0.9630681818181818,
+   "meanLength": 7.0625,
+   "largestEmptySquare": 1,
+   "initialFree": 3,
+   "blockedShare": 0.9375,
+   "blockingRelations": 164,
+   "maxBlockers": 10,
+   "longRangeBlocks": 99,
+   "depth": 23,
+   "waves": [
+    3,
+    6,
+    6,
+    5,
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2
+   ],
+   "turns": 87,
+   "ambiguousJoins": 0
+  },
+  "estimated": {
+   "averageChoices": 2.7422916666666666,
+   "averageFreeShare": 0.15824771298186663,
+   "bottleneckShare": 0.04036607482438812,
+   "wrongTapsPerMove": 5.793171502976181
+  },
+  "components": [
+   {
+    "name": "search",
+    "value": 0.7433650729698162,
+    "weight": 35
+   },
+   {
+    "name": "depth",
+    "value": 0.8148148148148148,
+    "weight": 20
+   },
+   {
+    "name": "entanglement",
+    "value": 0.6949152542372882,
+    "weight": 15
+   },
+   {
+    "name": "long-range",
+    "value": 0.6036585365853658,
+    "weight": 10
+   },
+   {
+    "name": "size",
+    "value": 0.7058823529411765,
+    "weight": 10
+   },
+   {
+    "name": "visual",
+    "value": 0.8356186868686868,
+    "weight": 10
+   }
+  ],
+  "score": 74,
+  "category": "Very hard",
+  "lives": {
+   "random": {
+    "expectedMistakes": 37.475,
+    "winRate": 0,
+    "averageChainClears": 37.475
+   },
+   "nearSighted": {
+    "expectedMistakes": 13.84,
+    "winRate": 0,
+    "averageChainClears": 13.84
+   },
+   "deceptiveArrows": 2,
+   "riskScore": 100
+  }
+ },
+ {
+  "id": 393,
+  "exact": {
+   "rows": 26,
+   "cols": 19,
+   "arrows": 72,
+   "density": 1,
+   "meanLength": 6.861111111111111,
+   "largestEmptySquare": 0,
+   "initialFree": 5,
+   "blockedShare": 0.9305555555555556,
+   "blockingRelations": 292,
+   "maxBlockers": 16,
+   "longRangeBlocks": 192,
+   "depth": 27,
+   "waves": [
+    5,
+    8,
+    9,
+    5,
+    3,
+    2,
+    4,
+    3,
+    1,
+    1,
+    1,
+    3,
+    3,
+    1,
+    2,
+    3,
+    1,
+    2,
+    2,
+    2,
+    1,
+    2,
+    3,
+    2,
+    1,
+    1,
+    1
+   ],
+   "turns": 114,
+   "ambiguousJoins": 0
+  },
+  "estimated": {
+   "averageChoices": 3.566597222222222,
+   "averageFreeShare": 0.14095731036046347,
+   "bottleneckShare": 0.03069856178585715,
+   "wrongTapsPerMove": 7.318925444732785
+  },
+  "components": [
+   {
+    "name": "search",
+    "value": 0.7853829809175656,
+    "weight": 35
+   },
+   {
+    "name": "depth",
+    "value": 0.8387096774193549,
+    "weight": 20
+   },
+   {
+    "name": "entanglement",
+    "value": 0.73,
+    "weight": 15
+   },
+   {
+    "name": "long-range",
+    "value": 0.6575342465753424,
+    "weight": 10
+   },
+   {
+    "name": "size",
+    "value": 0.782608695652174,
+    "weight": 10
+   },
+   {
+    "name": "visual",
+    "value": 0.8451612903225807,
+    "weight": 10
+   }
+  ],
+  "score": 78,
+  "category": "Very hard",
+  "lives": {
+   "random": {
+    "expectedMistakes": 58.16,
+    "winRate": 0,
+    "averageChainClears": 58.16
+   },
+   "nearSighted": {
+    "expectedMistakes": 19.46,
+    "winRate": 0,
+    "averageChainClears": 19.46
+   },
+   "deceptiveArrows": 0,
+   "riskScore": 100
+  }
+ },
+ {
+  "id": 394,
+  "exact": {
+   "rows": 22,
+   "cols": 16,
+   "arrows": 48,
+   "density": 1,
+   "meanLength": 7.333333333333333,
+   "largestEmptySquare": 0,
+   "initialFree": 2,
+   "blockedShare": 0.9583333333333334,
+   "blockingRelations": 177,
+   "maxBlockers": 10,
+   "longRangeBlocks": 115,
+   "depth": 18,
+   "waves": [
+    2,
+    5,
+    6,
+    7,
+    4,
+    2,
+    1,
+    1,
+    5,
+    4,
+    3,
+    1,
+    1,
+    1,
+    1,
+    2,
+    1,
+    1
+   ],
+   "turns": 88,
+   "ambiguousJoins": 0
+  },
+  "estimated": {
+   "averageChoices": 3.474270833333333,
+   "averageFreeShare": 0.20138139068924743,
+   "bottleneckShare": 0.04031524470153508,
+   "wrongTapsPerMove": 4.897323780964425
+  },
+  "components": [
+   {
+    "name": "search",
+    "value": 0.7100324613555624,
+    "weight": 35
+   },
+   {
+    "name": "depth",
+    "value": 0.7727272727272727,
+    "weight": 20
+   },
+   {
+    "name": "entanglement",
+    "value": 0.7108433734939759,
+    "weight": 15
+   },
+   {
+    "name": "long-range",
+    "value": 0.6497175141242938,
+    "weight": 10
+   },
+   {
+    "name": "size",
+    "value": 0.7058823529411765,
+    "weight": 10
+   },
+   {
+    "name": "visual",
+    "value": 0.8588235294117648,
+    "weight": 10
+   }
+  ],
+  "score": 73,
+  "category": "Very hard",
+  "lives": {
+   "random": {
+    "expectedMistakes": 38.145,
+    "winRate": 0,
+    "averageChainClears": 31.4
+   },
+   "nearSighted": {
+    "expectedMistakes": 9.81,
+    "winRate": 0,
+    "averageChainClears": 9.81
+   },
+   "deceptiveArrows": 0,
+   "riskScore": 100
+  }
+ },
+ {
+  "id": 395,
+  "exact": {
+   "rows": 22,
+   "cols": 16,
+   "arrows": 45,
+   "density": 0.9659090909090909,
+   "meanLength": 7.555555555555555,
+   "largestEmptySquare": 1,
+   "initialFree": 3,
+   "blockedShare": 0.9333333333333333,
+   "blockingRelations": 155,
+   "maxBlockers": 9,
+   "longRangeBlocks": 94,
+   "depth": 19,
+   "waves": [
+    3,
+    3,
+    4,
+    4,
+    3,
+    3,
+    2,
+    2,
+    1,
+    1,
+    1,
+    2,
+    2,
+    4,
+    4,
+    2,
+    2,
+    1,
+    1
+   ],
+   "turns": 80,
+   "ambiguousJoins": 0
+  },
+  "estimated": {
+   "averageChoices": 2.6892222222222224,
+   "averageFreeShare": 0.19711361651988746,
+   "bottleneckShare": 0.043841668633121486,
+   "wrongTapsPerMove": 5.655978218694904
+  },
+  "components": [
+   {
+    "name": "search",
+    "value": 0.7387662369367431,
+    "weight": 35
+   },
+   {
+    "name": "depth",
+    "value": 0.782608695652174,
+    "weight": 20
+   },
+   {
+    "name": "entanglement",
+    "value": 0.6966292134831461,
+    "weight": 15
+   },
+   {
+    "name": "long-range",
+    "value": 0.6064516129032258,
+    "weight": 10
+   },
+   {
+    "name": "size",
+    "value": 0.6923076923076923,
+    "weight": 10
+   },
+   {
+    "name": "visual",
+    "value": 0.8355454545454546,
+    "weight": 10
+   }
+  ],
+  "score": 73,
+  "category": "Very hard",
+  "lives": {
+   "random": {
+    "expectedMistakes": 37.285,
+    "winRate": 0,
+    "averageChainClears": 37.285
+   },
+   "nearSighted": {
+    "expectedMistakes": 11.455,
+    "winRate": 0,
+    "averageChainClears": 11.455
+   },
+   "deceptiveArrows": 1,
+   "riskScore": 100
+  }
+ },
+ {
+  "id": 396,
+  "exact": {
+   "rows": 26,
+   "cols": 19,
+   "arrows": 69,
+   "density": 1,
+   "meanLength": 7.159420289855072,
+   "largestEmptySquare": 0,
+   "initialFree": 4,
+   "blockedShare": 0.9420289855072463,
+   "blockingRelations": 276,
+   "maxBlockers": 11,
+   "longRangeBlocks": 182,
+   "depth": 32,
+   "waves": [
+    4,
+    5,
+    4,
+    4,
+    3,
+    2,
+    3,
+    3,
+    2,
+    2,
+    3,
+    1,
+    1,
+    1,
+    3,
+    2,
+    2,
+    1,
+    3,
+    5,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    1,
+    1,
+    1
+   ],
+   "turns": 130,
+   "ambiguousJoins": 0
+  },
+  "estimated": {
+   "averageChoices": 2.762608695652174,
+   "averageFreeShare": 0.12626940486226376,
+   "bottleneckShare": 0.024263702418981598,
+   "wrongTapsPerMove": 8.725203559926394
+  },
+  "components": [
+   {
+    "name": "search",
+    "value": 0.8135233528366034,
+    "weight": 35
+   },
+   {
+    "name": "depth",
+    "value": 0.8611111111111112,
+    "weight": 20
+   },
+   {
+    "name": "entanglement",
+    "value": 0.7272727272727273,
+    "weight": 15
+   },
+   {
+    "name": "long-range",
+    "value": 0.6594202898550725,
+    "weight": 10
+   },
+   {
+    "name": "size",
+    "value": 0.7752808988764045,
+    "weight": 10
+   },
+   {
+    "name": "visual",
+    "value": 0.8613065326633165,
+    "weight": 10
+   }
+  ],
+  "score": 80,
+  "category": "Very hard",
+  "lives": {
+   "random": {
+    "expectedMistakes": 57.3,
+    "winRate": 0,
+    "averageChainClears": 42.805
+   },
+   "nearSighted": {
+    "expectedMistakes": 13.025,
+    "winRate": 0,
+    "averageChainClears": 11.01
+   },
+   "deceptiveArrows": 0,
+   "riskScore": 100
+  }
+ },
+ {
+  "id": 397,
+  "exact": {
+   "rows": 22,
+   "cols": 16,
+   "arrows": 46,
+   "density": 1,
+   "meanLength": 7.6521739130434785,
+   "largestEmptySquare": 0,
+   "initialFree": 2,
+   "blockedShare": 0.9565217391304348,
+   "blockingRelations": 147,
+   "maxBlockers": 14,
+   "longRangeBlocks": 85,
+   "depth": 21,
+   "waves": [
+    2,
+    4,
+    4,
+    5,
+    2,
+    3,
+    3,
+    2,
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    2,
+    3,
+    1,
+    1,
+    2,
+    2,
+    2
+   ],
+   "turns": 81,
+   "ambiguousJoins": 0
+  },
+  "estimated": {
+   "averageChoices": 2.6415217391304346,
+   "averageFreeShare": 0.18257132009793645,
+   "bottleneckShare": 0.040162090431618246,
+   "wrongTapsPerMove": 5.806177191166294
+  },
+  "components": [
+   {
+    "name": "search",
+    "value": 0.7437926463848066,
+    "weight": 35
+   },
+   {
+    "name": "depth",
+    "value": 0.8,
+    "weight": 20
+   },
+   {
+    "name": "entanglement",
+    "value": 0.6805555555555556,
+    "weight": 15
+   },
+   {
+    "name": "long-range",
+    "value": 0.5782312925170068,
+    "weight": 10
+   },
+   {
+    "name": "size",
+    "value": 0.696969696969697,
+    "weight": 10
+   },
+   {
+    "name": "visual",
+    "value": 0.8551181102362204,
+    "weight": 10
+   }
+  ],
+  "score": 74,
+  "category": "Very hard",
+  "lives": {
+   "random": {
+    "expectedMistakes": 36.485,
+    "winRate": 0,
+    "averageChainClears": 36.485
+   },
+   "nearSighted": {
+    "expectedMistakes": 15.77,
+    "winRate": 0,
+    "averageChainClears": 15.77
+   },
+   "deceptiveArrows": 0,
+   "riskScore": 100
+  }
+ },
+ {
+  "id": 398,
+  "exact": {
+   "rows": 22,
+   "cols": 16,
+   "arrows": 43,
+   "density": 0.96875,
+   "meanLength": 7.930232558139535,
+   "largestEmptySquare": 1,
+   "initialFree": 3,
+   "blockedShare": 0.9302325581395349,
+   "blockingRelations": 151,
+   "maxBlockers": 21,
+   "longRangeBlocks": 92,
+   "depth": 20,
+   "waves": [
+    3,
+    5,
+    3,
+    2,
+    1,
+    2,
+    3,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    1,
+    2,
+    6,
+    5,
+    1,
+    1
+   ],
+   "turns": 89,
+   "ambiguousJoins": 0
+  },
+  "estimated": {
+   "averageChoices": 2.6888372093023256,
+   "averageFreeShare": 0.21618157780647382,
+   "bottleneckShare": 0.0353617704139622,
+   "wrongTapsPerMove": 5.996215946843852
+  },
+  "components": [
+   {
+    "name": "search",
+    "value": 0.7498816923785794,
+    "weight": 35
+   },
+   {
+    "name": "depth",
+    "value": 0.7916666666666666,
+    "weight": 20
+   },
+   {
+    "name": "entanglement",
+    "value": 0.7006960556844548,
+    "weight": 15
+   },
+   {
+    "name": "long-range",
+    "value": 0.609271523178808,
+    "weight": 10
+   },
+   {
+    "name": "size",
+    "value": 0.6825396825396826,
+    "weight": 10
+   },
+   {
+    "name": "visual",
+    "value": 0.8509469696969696,
+    "weight": 10
+   }
+  ],
+  "score": 74,
+  "category": "Very hard",
+  "lives": {
+   "random": {
+    "expectedMistakes": 33.29,
+    "winRate": 0,
+    "averageChainClears": 28.02
+   },
+   "nearSighted": {
+    "expectedMistakes": 7.89,
+    "winRate": 0,
+    "averageChainClears": 6.465
+   },
+   "deceptiveArrows": 1,
+   "riskScore": 100
+  }
+ },
+ {
+  "id": 399,
+  "exact": {
+   "rows": 26,
+   "cols": 19,
+   "arrows": 68,
+   "density": 0.9696356275303644,
+   "meanLength": 7.044117647058823,
+   "largestEmptySquare": 1,
+   "initialFree": 3,
+   "blockedShare": 0.9558823529411765,
+   "blockingRelations": 305,
+   "maxBlockers": 15,
+   "longRangeBlocks": 211,
+   "depth": 38,
+   "waves": [
+    3,
+    4,
+    3,
+    2,
+    2,
+    1,
+    1,
+    1,
+    2,
+    1,
+    2,
+    2,
+    1,
+    1,
+    2,
+    4,
+    3,
+    1,
+    1,
+    1,
+    3,
+    3,
+    2,
+    1,
+    1,
+    1,
+    1,
+    3,
+    2,
+    2,
+    2,
+    2,
+    1,
+    2,
+    1,
+    1,
+    1,
+    1
+   ],
+   "turns": 121,
+   "ambiguousJoins": 0
+  },
+  "estimated": {
+   "averageChoices": 2.0933823529411764,
+   "averageFreeShare": 0.10953785196842707,
+   "bottleneckShare": 0.017791909864313362,
+   "wrongTapsPerMove": 10.89556985294115
+  },
+  "components": [
+   {
+    "name": "search",
+    "value": 0.8449079782586071,
+    "weight": 35
+   },
+   {
+    "name": "depth",
+    "value": 0.8809523809523809,
+    "weight": 20
+   },
+   {
+    "name": "entanglement",
+    "value": 0.7493857493857494,
+    "weight": 15
+   },
+   {
+    "name": "long-range",
+    "value": 0.6918032786885245,
+    "weight": 10
+   },
+   {
+    "name": "size",
+    "value": 0.7727272727272727,
+    "weight": 10
+   },
+   {
+    "name": "visual",
+    "value": 0.8378660326028746,
+    "weight": 10
+   }
+  ],
+  "score": 81,
+  "category": "Very hard",
+  "lives": {
+   "random": {
+    "expectedMistakes": 59.19,
+    "winRate": 0,
+    "averageChainClears": 45.355
+   },
+   "nearSighted": {
+    "expectedMistakes": 21.835,
+    "winRate": 0,
+    "averageChainClears": 21.56
+   },
+   "deceptiveArrows": 7,
+   "riskScore": 100
+  }
+ },
+ {
+  "id": 400,
+  "exact": {
+   "rows": 30,
+   "cols": 22,
+   "arrows": 99,
+   "density": 0.9712121212121212,
+   "meanLength": 6.474747474747475,
+   "largestEmptySquare": 1,
+   "initialFree": 5,
+   "blockedShare": 0.9494949494949495,
+   "blockingRelations": 453,
+   "maxBlockers": 21,
+   "longRangeBlocks": 325,
+   "depth": 41,
+   "waves": [
+    5,
+    7,
+    8,
+    5,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1,
+    3,
+    4,
+    2,
+    2,
+    1,
+    2,
+    3,
+    3,
+    1,
+    1,
+    2,
+    4,
+    4,
+    1,
+    2,
+    1,
+    1,
+    1,
+    2,
+    3,
+    3,
+    3,
+    2,
+    2,
+    1,
+    2,
+    3,
+    1,
+    2,
+    1,
+    1
+   ],
+   "turns": 162,
+   "ambiguousJoins": 0
+  },
+  "estimated": {
+   "averageChoices": 3.1327777777777777,
+   "averageFreeShare": 0.10760014949117795,
+   "bottleneckShare": 0.015250661895813835,
+   "wrongTapsPerMove": 12.146381329388824
+  },
+  "components": [
+   {
+    "name": "search",
+    "value": 0.8586210880767762,
+    "weight": 35
+   },
+   {
+    "name": "depth",
+    "value": 0.8888888888888888,
+    "weight": 20
+   },
+   {
+    "name": "entanglement",
+    "value": 0.7531172069825437,
+    "weight": 15
+   },
+   {
+    "name": "long-range",
+    "value": 0.717439293598234,
+    "weight": 10
+   },
+   {
+    "name": "size",
+    "value": 0.8319327731092437,
+    "weight": 10
+   },
+   {
+    "name": "visual",
+    "value": 0.8310031347962381,
+    "weight": 10
+   }
+  ],
+  "score": 83,
+  "category": "Very hard",
+  "lives": {
+   "random": {
+    "expectedMistakes": 81.54,
+    "winRate": 0,
+    "averageChainClears": 76.875
+   },
+   "nearSighted": {
+    "expectedMistakes": 28.055,
+    "winRate": 0,
+    "averageChainClears": 18.725
+   },
+   "deceptiveArrows": 8,
+   "riskScore": 100
+  }
  }
 ]

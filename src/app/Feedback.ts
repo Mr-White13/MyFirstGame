@@ -28,7 +28,13 @@ export type FeedbackEvent =
   /** A booster (Hint, Reveal, Extra Heart) was used. */
   | { readonly type: 'booster' }
   /** A Shop item was bought (it is already saved). */
-  | { readonly type: 'purchase' };
+  | { readonly type: 'purchase' }
+  /** Holding an armoured arrow: the ice cracks a step further (`step` 0 = the press). */
+  | { readonly type: 'crackTick'; readonly step: number }
+  /** The hold lasted long enough: the ice armour shatters (the arrow is played next). */
+  | { readonly type: 'iceBreak' }
+  /** An armoured arrow was let go before its ice broke: nothing happens (the HUD explains the hold). */
+  | { readonly type: 'holdTooShort' };
 
 export interface SoundPlayer {
   play(id: SoundId, options?: SoundOptions & { delay?: number }): boolean;
@@ -117,6 +123,17 @@ export class Feedback {
       case 'purchase':
         this.sound.play('achievement');
         this.haptics.play('reward');
+        return;
+      case 'crackTick':
+        this.sound.play('crackTick', { step: event.step });
+        this.haptics.play('crackTick');
+        return;
+      case 'iceBreak':
+        this.sound.play('iceBreak');
+        this.haptics.play('iceBreak');
+        return;
+      case 'holdTooShort':
+        this.sound.play('nudge');
         return;
     }
   }

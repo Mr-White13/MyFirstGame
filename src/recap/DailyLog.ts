@@ -63,7 +63,7 @@ export function recordDayAttempt(log: DailyLog, day: DayKey, attempt: AttemptSta
     runs: r.runs + 1,
     wins: r.wins + (won ? 1 : 0),
     flawless: r.flawless + (won && attempt.mistakes === 0 ? 1 : 0),
-    arrows: r.arrows + attempt.directClears + attempt.autoClears + (attempt.bonusClears ?? 0),
+    arrows: r.arrows + attempt.directClears + attempt.autoClears + (attempt.bonusClears ?? 0) + (attempt.coreClears ?? 0) + (attempt.blastClears ?? 0),
   }));
 }
 

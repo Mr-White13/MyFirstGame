@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
+import { playSolution } from '../testing/play';
 import { GameState } from '../core/GameState';
-import { findSolution } from '../core/solver';
 import type { GameSnapshot } from '../core/types';
 import { LEVELS } from '../levels';
 import { levelFromMap } from '../levels/levelMap';
@@ -182,12 +182,9 @@ describe('applyAttempt', () => {
     const state = new GameState(level);
     tracker.begin(level.id, level.revision ?? 1);
     tracker.interactive();
-    for (const id of findSolution(level)!) {
-      state.tryMove(id);
-      t.advance(400);
-    }
+    const taps = playSolution(state, level, () => t.advance(400));
     const summary = tracker.finish('won', state.snapshot())!;
     const { records } = applyAttempt(freshRecords(), summary, LEVEL_COUNT);
-    expect(records.progress.completed[level.id]).toMatchObject({ bestStars: 3, bestTimeMs: level.arrows.length * 400 });
+    expect(records.progress.completed[level.id]).toMatchObject({ bestStars: 3, bestTimeMs: taps * 400 });
   });
 });

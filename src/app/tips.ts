@@ -6,12 +6,15 @@ import type { FeedbackEvent } from './Feedback';
  * first matters, never a blocking tutorial. Each is shown once ever (saved
  * in the rewards record, see Rewards.markTipSeen).
  */
-export type TipId = RuleTipId | 'zoom';
+export type TipId = RuleTipId | 'zoom' | MechanicId;
+
+/** New board mechanics, each introduced once ever by a dialog (App.introduceMechanic). */
+export type MechanicId = 'core' | 'mirrors' | 'locks' | 'bombs';
 
 /** Tips shown as toasts. `zoom` is a one-time dialog instead (App.zoomHint), shown to every player. */
 export type RuleTipId = 'tap' | 'blocked' | 'chain' | 'streak';
 
-export const TIP_IDS: readonly TipId[] = ['tap', 'blocked', 'chain', 'streak', 'zoom'];
+export const TIP_IDS: readonly TipId[] = ['tap', 'blocked', 'chain', 'streak', 'zoom', 'core', 'mirrors', 'locks', 'bombs'];
 
 const TIP_KEYS: Readonly<Record<RuleTipId, MessageKey>> = {
   tap: 'game.tipTap',

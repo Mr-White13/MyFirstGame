@@ -21,6 +21,34 @@ export interface ArrowData {
    * rules never read this flag. Only the league awards a point when one is removed.
    */
   readonly energy?: boolean;
+  /**
+   * The Core Arrow (Levels 301+): at most one per level. It moves, blocks and
+   * turns red like any other arrow, but the moment it leaves the board (a tap
+   * or a chain release) every arrow still on the board leaves with it and the
+   * level is won. A streak bonus never takes it.
+   */
+  readonly core?: boolean;
+  /**
+   * Locks and keys (Levels 341+): the id of this arrow's key. While the key
+   * arrow is on the board, this arrow can't leave, even with a clear way out:
+   * a tap is blocked by the key (a life lost, the arrow turns red, as for any
+   * blocked tap), and it still blocks other arrows. Once the key has left, it
+   * plays like any other arrow (a red one is released by the chain rule).
+   */
+  readonly lockedBy?: string;
+  /**
+   * A bomb (Levels 361+): the moment it leaves the board, however it leaves,
+   * every arrow touching its body side by side is destroyed too (a destroyed
+   * bomb explodes in turn). Destroyed arrows count in `blastClears`.
+   */
+  readonly bomb?: boolean;
+  /**
+   * Armour (Levels 361+): the first tap with a clear way out only cracks the
+   * armour (no move, no life lost); the next one sends the arrow off. A
+   * blocked tap is a blocked tap as for any arrow, and a red armoured arrow
+   * is released by the chain rule as usual (armour only stops taps).
+   */
+  readonly armored?: boolean;
 }
 
 /** How hard a level is meant to be, as shown to the player (level select, HUD). */
@@ -56,7 +84,33 @@ export interface LevelData {
   readonly rows: number;
   readonly cols: number;
   readonly arrows: readonly ArrowData[];
+  /**
+   * Walls and mirrors (Levels 321+): fixed board pieces on cells no arrow
+   * covers. They never move and never leave. Missing = none.
+   */
+  readonly fixtures?: readonly Fixture[];
 }
+
+/**
+ * A mirror's slope, as drawn: `/` turns an arrow going right to up (and up
+ * to right, left to down, down to left); `\` turns right to down (and down
+ * to right, left to up, up to left).
+ */
+export type MirrorSlope = '/' | '\\';
+
+/**
+ * A fixed board piece.
+ * - A wall stops every arrow: an arrow whose way out runs into one can never
+ *   leave (level validation makes sure no arrow is left that way).
+ * - A mirror turns a flying arrow by 90° (see MirrorSlope); its way out goes
+ *   on from the mirror's cell, and its body follows the bend.
+ */
+export type Fixture =
+  | { readonly kind: 'wall'; readonly cell: Cell }
+  | { readonly kind: 'mirror'; readonly cell: Cell; readonly slope: MirrorSlope };
+
+/** The blocker id reported when an arrow's way out ends at a wall (or circles between mirrors forever). */
+export const WALL_BLOCKER = '#wall';
 
 /** Lives at the start of every level. */
 export const STARTING_LIVES = 3;
@@ -98,6 +152,18 @@ export type MoveResult =
       readonly bonus: readonly Removal[];
       /** Activated arrows released because the bonus freed them (after `bonus`). */
       readonly bonusChain: readonly Removal[];
+      /**
+       * Every arrow still on the board when the Core Arrow left during this
+       * move (after `chain` and `bonusChain`), in level-data order; they all
+       * leave at once. Empty unless the core left.
+       */
+      readonly collapse: readonly Removal[];
+      /**
+       * Arrows destroyed by bombs during this move, in the order they went
+       * (counted in `blastClears`). They don't fly: `exitPath` is empty.
+       * Empty unless a bomb left.
+       */
+      readonly blast: readonly Removal[];
       /** True if this move (with its chain and bonus) emptied the board. */
       readonly won: boolean;
     }
@@ -116,6 +182,8 @@ export type MoveResult =
       /** True if this tap used up the last life. */
       readonly failed: boolean;
     }
+  /** The first tap on an armoured arrow with a clear way out: its armour cracks, nothing moves. */
+  | { readonly kind: 'cracked'; readonly arrowId: string }
   | { readonly kind: 'ignored'; readonly reason: 'unknown-arrow' | 'level-over' };
 
 export type LevelStatus = 'playing' | 'won' | 'failed';
@@ -127,6 +195,8 @@ export type LevelStatus = 'playing' | 'won' | 'failed';
  * - `directClears`: arrows the player removed by tapping them.
  * - `autoClears`: activated arrows released automatically by chain reactions.
  * - `bonusClears`: normal arrows cleared automatically by streak bonuses.
+ * - `coreClears`: arrows that left together with the Core Arrow (see ArrowData.core).
+ * - `blastClears`: arrows destroyed by bombs (see ArrowData.bomb); not in `autoClears`.
  * - `streak`: successful manual taps in the rolling window ending at the
  *   last one (0..STREAK_TAPS; reset by a blocked tap, a bonus or a restart).
  * - `streakAt`: clock time of the streak's last tap (ms), or null.
@@ -145,6 +215,8 @@ export interface GameSnapshot {
   readonly directClears: number;
   readonly autoClears: number;
   readonly bonusClears: number;
+  readonly coreClears: number;
+  readonly blastClears: number;
   readonly streak: number;
   readonly streakAt: number | null;
   readonly bonusCooldown: number;

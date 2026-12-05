@@ -64,15 +64,15 @@ describe('daily challenges', () => {
 
   it('never uses the same layout twice in a day, and only levels with 10+ arrows', () => {
     expect(challengePool(LEVELS, 1).map((l) => l.id)).toEqual([4, 5, 6, 7, 8, 9, 10]); // the original pool
-    const pool = challengePool(LEVELS).map((l) => l.id);
+    const pool = challengePool(LEVELS, 6).map((l) => l.id);
     expect(challengePool(LEVELS, 2).map((l) => l.id)).toEqual([4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]); // before the rebalance
     expect(challengePool(LEVELS, 3).map((l) => l.id)).toEqual([6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]); // Step 12
     expect(challengePool(LEVELS, 4).map((l) => l.id)).toEqual([5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21]); // Step 13
     expect(challengePool(LEVELS, 5).map((l) => l.id)).toEqual([4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21]); // Step 14 (archived)
-    // Current: the 100-level campaign's boards up to 11 × 15 (normal and hard levels of chapters 1–2).
+    // Pool 6: the 100-level campaign's boards up to 11 × 15 (normal and hard levels of chapters 1–2).
     expect(pool).toEqual([...Array.from({ length: 23 }, (_, i) => i + 4), 28, 29, 31, 32]);
     for (let i = 0; i < 400; i++) {
-      const set = dailyChallenges(addDays('2026-01-01', i), LEVELS);
+      const set = dailyChallenges(addDays('2026-01-01', i), LEVELS, 6);
       expect(new Set(set.map((c) => c.sourceLevelId)).size).toBe(3);
       for (const c of set) expect(pool).toContain(c.sourceLevelId);
     }
@@ -100,7 +100,40 @@ describe('daily challenges', () => {
     const step12 = challengePool(LEVELS, 3);
     expect(step12.every((l) => STEP_12_LEVELS.includes(l))).toBe(true);
     expect(STEP_12_LEVELS.map((l) => l.revision ?? 1)).toEqual([3, 3, 3, 3, 3, 3, 3, ...Array(10).fill(1)]);
-    for (const l of challengePool(LEVELS)) expect(l).toBe(LEVELS[l.id - 1]);
+    for (const l of challengePool(LEVELS, 6)) expect(l).toBe(LEVELS[l.id - 1]);
+  });
+
+  it('pool 7 ramps up: one challenge each from levels 33–100, 101–300 and 302–400', () => {
+    const bands: [number, number][] = [
+      [33, 100],
+      [101, 300],
+      [302, 400],
+    ];
+    const seen = bands.map(() => new Set<number>());
+    for (let i = 0; i < 400; i++) {
+      const set = dailyChallenges(addDays('2026-12-01', i), LEVELS, 7);
+      expect(set.map((c) => c.number)).toEqual([1, 2, 3]);
+      set.forEach((c, n) => {
+        const [from, to] = bands[n];
+        expect(c.sourceLevelId).toBeGreaterThanOrEqual(from);
+        expect(c.sourceLevelId).toBeLessThanOrEqual(to);
+        seen[n].add(c.sourceLevelId);
+        const source = LEVELS[c.sourceLevelId - 1];
+        expect(source.tier).not.toBe('very hard'); // no giant boards
+        expect(c.level.arrows.some((a) => a.core)).toBe(false); // the core would end it before the Energy Arrows
+        expect(c.level.lives).toBeUndefined(); // one-life levels play with the normal lives
+        expect(c.level.arrows.map((a) => ({ ...a, energy: undefined }))).toEqual(source.arrows.map((a) => ({ ...a, energy: undefined }))); // layout unchanged
+        expect(c.energyArrowIds).toHaveLength(ENERGY_PER_CHALLENGE);
+      });
+    }
+    // Variety: each band uses many different layouts over a year.
+    for (const s of seen) expect(s.size).toBeGreaterThan(30);
+    // The third challenge brings the special pieces the earlier pools never had.
+    const third = challengePool(LEVELS, 7).filter((l) => l.id >= 302);
+    expect(third.some((l) => l.fixtures?.length)).toBe(true);
+    expect(third.some((l) => l.arrows.some((a) => a.lockedBy !== undefined))).toBe(true);
+    expect(third.some((l) => l.arrows.some((a) => a.bomb || a.armored))).toBe(true);
+    expect(third.every((l) => l.arrows.length >= 30)).toBe(true); // no small teaching boards
   });
 
   it('days that began before an update keep exactly the same challenges and Energy Arrows (golden copy)', () => {
@@ -136,7 +169,8 @@ describe('daily challenges', () => {
     const strip = (r: MoveResult) => JSON.parse(JSON.stringify(r));
     for (let i = 0; i < 20; i++) {
       for (const c of dailyChallenges(addDays(DAY, i), LEVELS)) {
-        const source = LEVELS[c.sourceLevelId - 1];
+        // Challenges always have the normal lives (pool 7 uses one-life levels too): compare with that.
+        const { lives: _lives, ...source } = LEVELS[c.sourceLevelId - 1];
         expect(() => validateLevel(c.level)).not.toThrow();
         expect(findSolution(c.level)).toEqual(findSolution(source));
         // The same taps (including mistakes and chains) give exactly the same results.
@@ -154,7 +188,7 @@ describe('daily challenges', () => {
       const state = new GameState(c.level);
       const removed: string[] = [];
       state.onRemove((arrow) => arrow.energy && removed.push(arrow.id));
-      for (const id of findSolution(c.level)!) state.tryMove(id);
+      for (const id of findSolution(c.level)!) if (state.has(id) && state.tryMove(id).kind === 'cracked') state.tryMove(id);
       expect(state.isWon).toBe(true);
       expect(removed.sort()).toEqual([...c.energyArrowIds].sort());
     }
