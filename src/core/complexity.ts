@@ -15,8 +15,8 @@
 import type { DifficultyReport } from './difficulty';
 import type { LevelData } from './types';
 
-/** Levels already on Google Play (closed testing): their layouts are final. */
-export const RELEASED_LEVELS = 300;
+/** Levels already on Google Play (1.2.0): their layouts are final. */
+export const RELEASED_LEVELS = 400;
 
 export interface ComplexityComponent {
   readonly name: 'search' | 'depth' | 'reading' | 'rules' | 'pressure';

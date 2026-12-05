@@ -21,7 +21,7 @@ const withFlags = (level: LevelData, flags: Partial<LevelData['arrows'][number]>
 
 describe('complexityIndex', () => {
   it('is deterministic and stays within 0..100', () => {
-    for (const level of [small, LEVELS[0], LEVELS[RELEASED_LEVELS]]) {
+    for (const level of [small, LEVELS[0], LEVELS[300], LEVELS[RELEASED_LEVELS - 1]]) {
       const r = analyzeDifficulty(level, { lives: false });
       const ci = complexityIndex(level, r);
       expect(ci).toEqual(complexityIndex(level, r));
