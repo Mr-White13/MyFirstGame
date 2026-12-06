@@ -4,6 +4,9 @@ import type { ArrowData, Direction, Fixture, LevelData } from '../core/types';
 /** Map tokens of the fixed board pieces (see LevelData.fixtures). */
 const FIXTURE_TOKENS = new Set(['#', '/', '\\']);
 
+/** A portal: `@` and the pair's digit; the two cells with the same digit are linked. */
+const PORTAL_TOKEN = /^@([0-9])$/;
+
 const HEAD_MARKS: Readonly<Record<string, Direction>> = { '^': 'up', v: 'down', '<': 'left', '>': 'right' };
 /** An arrow label: one letter, optionally followed by one digit (a, B, a1, Z9…). */
 const TOKEN = /^([a-zA-Z][0-9]?)([\^v<>])?$/;
@@ -27,6 +30,7 @@ export function arrowLabel(index: number): string {
  * - `.` is an empty cell.
  * - `#` is a wall, `/` and `\` are mirrors (see LevelData.fixtures). In a
  *   TypeScript string a `\` mirror is written `\\`.
+ * - `@0` … `@9` are portals: the two cells with the same digit are a pair.
  * - A label is a body cell of the arrow with that label (case-sensitive): a
  *   letter, or a letter and one digit (`a1`) for boards with more than 52 arrows.
  * - A label followed by `^ v < >` marks that arrow's head and direction.
@@ -47,7 +51,8 @@ export function arrowLabel(index: number): string {
  * `{ curls: true }` for a level with spiral or hook arrows (see below),
  * `{ core: 'k' }` to make the arrow labelled `k` the level's Core Arrow (see ArrowData.core),
  * `{ locks: { b: 'k' } }` to lock the arrow labelled `b` with the key arrow `k` (see ArrowData.lockedBy),
- * `{ bombs: ['c'] }` and `{ armored: ['d'] }` for bomb and armoured arrows (see ArrowData.bomb, armored).
+ * `{ bombs: ['c'] }` and `{ armored: ['d'] }` for bomb and armoured arrows (see ArrowData.bomb, armored),
+ * `{ twins: [['e', 'f']] }` to link the arrows labelled `e` and `f` as twins (see ArrowData.twin).
  *
  * The body order (tail → head) is recovered by walking back from the head,
  * so every arrow must be a simple, unbranched chain. With `curls`, an arrow
@@ -61,7 +66,7 @@ export function arrowLabel(index: number): string {
 export function levelFromMap(
   id: number,
   map: readonly string[],
-  options: { revision?: number; name?: string; outline?: boolean; tier?: LevelData['tier']; lives?: number; curls?: boolean; core?: string; locks?: Readonly<Record<string, string>>; bombs?: readonly string[]; armored?: readonly string[] } = {},
+  options: { revision?: number; name?: string; outline?: boolean; tier?: LevelData['tier']; lives?: number; curls?: boolean; core?: string; locks?: Readonly<Record<string, string>>; bombs?: readonly string[]; armored?: readonly string[]; twins?: readonly (readonly [string, string])[] } = {},
 ): LevelData {
   const grid = map.map((row) => row.trim().split(/\s+/));
   const rows = grid.length;
@@ -71,6 +76,7 @@ export function levelFromMap(
   const bodies = new Map<string, { row: number; col: number }[]>();
   const heads = new Map<string, { row: number; col: number; direction: Direction }>();
   const fixtures: Fixture[] = [];
+  const portals = new Map<string, { row: number; col: number }[]>();
 
   grid.forEach((cells, row) => {
     if (cells.length !== cols) throw new Error(`Level ${id}: row ${row} has ${cells.length} cells, expected ${cols}`);
@@ -78,6 +84,12 @@ export function levelFromMap(
       if (token === '.') return;
       if (FIXTURE_TOKENS.has(token)) {
         fixtures.push(token === '#' ? { kind: 'wall', cell: { row, col } } : { kind: 'mirror', cell: { row, col }, slope: token === '/' ? '/' : '\\' });
+        return;
+      }
+      const portal = PORTAL_TOKEN.exec(token);
+      if (portal) {
+        portals.set(portal[1], [...(portals.get(portal[1]) ?? []), { row, col }]);
+        fixtures.push({ kind: 'portal', cell: { row, col }, to: { row: -1, col: -1 } }); // linked below
         return;
       }
       const match = TOKEN.exec(token);
@@ -91,6 +103,16 @@ export function levelFromMap(
       list.push({ row, col });
       bodies.set(letter, list);
     });
+  });
+
+  for (const [digit, cells] of portals) {
+    if (cells.length !== 2) throw new Error(`Level ${id}: portal @${digit} needs exactly two cells, found ${cells.length}`);
+  }
+  fixtures.forEach((f, i) => {
+    if (f.kind !== 'portal') return;
+    const pair = [...portals.values()].find((cells) => cells.some((c) => c.row === f.cell.row && c.col === f.cell.col))!;
+    const to = pair.find((c) => c.row !== f.cell.row || c.col !== f.cell.col)!;
+    fixtures[i] = { kind: 'portal', cell: f.cell, to };
   });
 
   const arrows: ArrowData[] = [];
@@ -112,6 +134,13 @@ export function levelFromMap(
     const index = arrows.findIndex((a) => a.id === lock);
     if (index < 0 || !bodies.has(key)) throw new Error(`Level ${id}: lock "${lock}" or key "${key}" is not an arrow`);
     arrows[index] = { ...arrows[index], lockedBy: key };
+  }
+  for (const [a, b] of options.twins ?? []) {
+    const ia = arrows.findIndex((x) => x.id === a);
+    const ib = arrows.findIndex((x) => x.id === b);
+    if (ia < 0 || ib < 0 || a === b) throw new Error(`Level ${id}: twins "${a}" and "${b}" are not two arrows`);
+    arrows[ia] = { ...arrows[ia], twin: b };
+    arrows[ib] = { ...arrows[ib], twin: a };
   }
   // Stable order (by letter) keeps ids and the intro animation predictable.
   arrows.sort((a, b) => (a.id < b.id ? -1 : 1));
@@ -139,7 +168,18 @@ const MARK_FOR: Readonly<Record<Direction, string>> = { up: '^', down: 'v', left
 export function levelToMap(level: LevelData): string[] {
   if (level.arrows.length > MAX_MAP_ARROWS) throw new Error(`Level ${level.id}: too many arrows for a text map`);
   const grid: string[][] = Array.from({ length: level.rows }, () => Array.from({ length: level.cols }, () => '.'));
-  for (const f of level.fixtures ?? []) grid[f.cell.row][f.cell.col] = f.kind === 'wall' ? '#' : f.slope;
+  const pairs: { row: number; col: number }[] = [];
+  for (const f of level.fixtures ?? []) {
+    if (f.kind === 'portal') {
+      let n = pairs.findIndex((c) => c.row === f.cell.row && c.col === f.cell.col);
+      if (n < 0) {
+        n = pairs.length / 2;
+        pairs.push(f.cell, f.to);
+      } else n = Math.floor(n / 2);
+      if (n > 9) throw new Error(`Level ${level.id}: more than ten portal pairs for a text map`);
+      grid[f.cell.row][f.cell.col] = `@${n}`;
+    } else grid[f.cell.row][f.cell.col] = f.kind === 'wall' ? '#' : f.slope;
+  }
   level.arrows.forEach((a, i) => {
     const label = arrowLabel(i);
     a.cells.forEach((c, k) => {

@@ -12,7 +12,7 @@ interface Mechanic {
   readonly items: readonly { readonly icon: ItemIcon; readonly text: MessageKey }[];
 }
 
-/** In the order the campaign introduces them (Levels 301, 311, 326, 341). */
+/** In the order the campaign introduces them (Levels 301, 311, 326, 341, 401, 416). */
 const MECHANICS: readonly Mechanic[] = [
   {
     id: 'core',
@@ -26,7 +26,7 @@ const MECHANICS: readonly Mechanic[] = [
   },
   {
     id: 'mirrors',
-    present: (l) => (l.fixtures?.length ?? 0) > 0,
+    present: (l) => (l.fixtures ?? []).some((f) => f.kind !== 'portal'),
     title: 'game.mirrorIntroTitle',
     text: 'game.mirrorIntroText',
     items: [
@@ -54,6 +54,26 @@ const MECHANICS: readonly Mechanic[] = [
       { icon: 'armor', text: 'game.bombIntroArmor' },
     ],
   },
+  {
+    id: 'portals',
+    present: (l) => (l.fixtures ?? []).some((f) => f.kind === 'portal'),
+    title: 'game.portalIntroTitle',
+    text: 'game.portalIntroText',
+    items: [
+      { icon: 'portal', text: 'game.portalIntroPortal' },
+      { icon: 'portalBlock', text: 'game.portalIntroBlock' },
+    ],
+  },
+  {
+    id: 'twins',
+    present: (l) => l.arrows.some((a) => a.twin !== undefined),
+    title: 'game.twinIntroTitle',
+    text: 'game.twinIntroText',
+    items: [
+      { icon: 'twin', text: 'game.twinIntroTwin' },
+      { icon: 'twinBlock', text: 'game.twinIntroBlock' },
+    ],
+  },
 ];
 
 const items = (m: Mechanic) => m.items.map((item) => ({ icon: item.icon, text: t(item.text) }));
@@ -61,7 +81,7 @@ const items = (m: Mechanic) => m.items.map((item) => ({ icon: item.icon, text: t
 /**
  * The intro dialog for a level's new mechanic, if the player hasn't seen it
  * yet: the Core Arrow first, then walls and mirrors, then locks and keys,
- * then bombs and armour. Null when the level has none of them, or they were
+ * then bombs and armour, then portals, then twins. Null when the level has none of them, or they were
  * all introduced. Pure (text is translated now, at the moment it is shown).
  */
 export function mechanicIntro(level: LevelData, seen: readonly TipId[]): { id: MechanicId; question: ConfirmQuestion } | null {

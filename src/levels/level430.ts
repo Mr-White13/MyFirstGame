@@ -1,0 +1,35 @@
+import { levelFromMap } from './levelMap';
+
+/** Level 430 — World 5, THE MIRROR TWINS, a World 5 boss: twins, portals, locks, generated from tools/level-plan.json (seed 52915, attempt 8), score 80 (Very hard). */
+export default levelFromMap(
+  430,
+  [
+    'A<  A   C<  C   C   C   C   I   I   I   I   I   I   h   M   M   M   M   M',
+    'E^  A   E   E   G^  I<  I   I   @0  K<  K   K   I   h   M   M   M   Y   Mv',
+    'E   O   O>  E   G   G   G   G   G   G   Q^  K   I   h   M   M   M   Y   g0',
+    'E   O   E   E   @1  c0  c0  c0  c0  G   Q   K   I   h   M   M   M   Y   g0',
+    'E   O   E   c0  c0  c0  S^  W   c0  G   Q   K   I   h   h   M   M   Y   g0',
+    'E   O   E   U   U>  @2  S   W   c0  G   Q   K   I   I   h   M   M   Y   g0',
+    'E   E   E   U   c   c   W<  W   c0  c0  Q   K   K   K   h   h   Y<  Y   g0',
+    'b   b   b   U   U   c   k0  k0  k0  c0  Q   m0  m0  a0^ c0^ h   e0< e0  g0v',
+    'b   p0  b   b   b   c   k0  h0< h0  c0  Q   m0  n0  a0  c0  h   h   h   h',
+    'b   p0  i0^ j0< j0  c   k0v l0  h0  c0  Q   m0  n0  a0  c0  a   a   a   h',
+    'b   p0  i0  i0  j0  c   l0< l0  h0  c0  m0< m0  n0v a0  c0  a   o0< o0  h',
+    'b   p0v @0  j0  j0  c   c   c   h0  c0  c0  c0  c0  c0  c0  a   a   a>  h',
+    'b   b>  l   l   l   l   @3  c   h0  c   c   c   c   c   c   c   c   c>  h',
+    'p   p   l   d   d   d   d>  c   c   c   e^  f^  g   g   g>  o   o   o   hv',
+    'p   s   l   i^  j<  j   j   j   j   j   e   f   g   k<  k   k   k   o   y',
+    'p   s   lv  i   i   i   i   m   m>  j   e   f   n   n   n   n>  k   o   y',
+    'p   s   Z   Z   Z   Z   i   z   z   j   e   f   r   r   r   r   r   ov  y',
+    'pv  s   Z   w   w   Z   q^  z   u   j   e   f   e   j   j   j   r   r>  y',
+    'D   sv  Z   w   t<  t   q   z   u   j   e   e   e   j   B   j   j   y   y',
+    'D   P   Z   w   @1  t   q   z   uv  j   j   j   j   j   B   v   v>  y   f0',
+    'D   P   Z   w   w>  q   q   z   z   x   x   x   x   x>  B   v   @3  yv  f0',
+    'D   P   Z   Z   Z   Z   Z   Z   zv  F   F   F   F   F   B   B   B>  V   f0',
+    'Dv  P   P   P   P   P   P   Z   T   Fv  H^  J   J>  F   d0  d0  d0  V   f0',
+    'N   L<  L   L   L   L   P   Z   T   R   H   H   H   H   d0  @2  d0  V   f0',
+    'N   N   N   N   N>  X   Pv  Z   T   R   R   R   R>  T   T   T>  d0  Vv  f0',
+    'X<  X   X   X   X   X   Z<  Z   T   T   T   T   T   T   b0  b0> d0  d0> f0v',
+  ],
+  { revision: 1, name: 'THE MIRROR TWINS', tier: 'very hard', curls: true, twins: [['d', 'z'], ['f', 'a0'], ['i', 'u'], ['k', 'v'], ['B', 'k0']], locks: { a: 'j', o: 'h0', r: 'e', F: 'm0' } },
+);

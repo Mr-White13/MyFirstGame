@@ -1,12 +1,12 @@
 import { cellKey } from './Arrow';
 import type { ArrowData, Cell, Fixture } from './types';
 
-/** Tracks which arrow (if any) occupies each cell of the board, and the board's fixed walls and mirrors. */
+/** Tracks which arrow (if any) occupies each cell of the board, and the board's fixed walls, mirrors and portals. */
 export class Grid {
   private readonly occupancy = new Map<string, string>();
   private readonly fixed = new Map<string, Fixture>();
   /** Ids of the arrows on the board (a locked arrow asks whether its key is still here). */
-  private readonly placed = new Set<string>();
+  private readonly placed = new Map<string, ArrowData>();
 
   constructor(
     readonly rows: number,
@@ -15,6 +15,7 @@ export class Grid {
   ) {
     for (const f of fixtures) {
       if (!this.inBounds(f.cell)) throw new Error(`A ${f.kind} is outside the board at ${cellKey(f.cell)}`);
+      if (f.kind === 'portal' && !this.inBounds(f.to)) throw new Error(`A portal leads outside the board at ${cellKey(f.to)}`);
       if (this.fixed.has(cellKey(f.cell))) throw new Error(`Two fixtures share the cell ${cellKey(f.cell)}`);
       this.fixed.set(cellKey(f.cell), f);
     }
@@ -46,12 +47,17 @@ export class Grid {
       if (fixture) throw new Error(`Arrow "${arrow.id}" covers a ${fixture.kind} at ${cellKey(cell)}`);
     }
     for (const cell of arrow.cells) this.occupancy.set(cellKey(cell), arrow.id);
-    this.placed.add(arrow.id);
+    this.placed.set(arrow.id, arrow);
   }
 
   /** True while the arrow with this id is on the board. */
   has(id: string): boolean {
     return this.placed.has(id);
+  }
+
+  /** The arrow with this id while it is on the board. */
+  arrow(id: string): ArrowData | undefined {
+    return this.placed.get(id);
   }
 
   remove(arrow: ArrowData): void {

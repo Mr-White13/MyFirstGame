@@ -35,7 +35,7 @@ describe('chapter 20: mixed mechanics', () => {
 
   it('include THE GAUNTLET and end World 4 on THE FINALE', () => {
     expect(MIXED.filter((l) => l.tier === 'very hard').map((l) => l.name).sort()).toEqual(['THE FINALE', 'THE GAUNTLET']);
-    expect(LEVELS.at(-1)?.name).toBe('THE FINALE');
+    expect(LEVELS[399].name).toBe('THE FINALE');
   });
 
   it('never put a bomb next to the Core Arrow (its blast would win at once)', () => {

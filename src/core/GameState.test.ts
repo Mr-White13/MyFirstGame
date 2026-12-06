@@ -57,9 +57,10 @@ describe('lives and mistakes', () => {
     expect([undefined, 1]).toContain(level.lives);
   });
 
-  it('exactly twenty-five levels are one-life levels, all after Level 100 and on normal boards', () => {
+  it('one-life levels are slots 5 and 15 of every chapter after Level 200 (and 5 of chapters 6–10), on normal boards', () => {
     const oneLife = LEVELS.filter((l) => l.lives === 1);
-    expect(oneLife.map((l) => l.id)).toEqual([105, 125, 145, 165, 185, 205, 215, 225, 235, 245, 255, 265, 275, 285, 295, 305, 315, 325, 335, 345, 355, 365, 375, 385, 395]);
+    const after200 = Array.from({ length: (LEVELS.length - 200) / 10 }, (_, i) => 205 + i * 10);
+    expect(oneLife.map((l) => l.id)).toEqual([105, 125, 145, 165, 185, ...after200]);
     expect(oneLife.every((l) => l.tier === undefined && l.name === undefined)).toBe(true);
   });
 
@@ -316,8 +317,9 @@ describe('all levels', () => {
     playSolution(state, level);
     const s = state.snapshot();
     expect(s).toMatchObject({ won: true, stars: 3, mistakes: 0 });
-    // No mistake makes an arrow red, so nothing is released by the chain rule.
-    expect(s.autoClears).toBe(0);
-    expect(s.moves + s.bonusClears + s.coreClears + s.blastClears).toBe(level.arrows.length);
+    // No mistake makes an arrow red, so nothing is released by the chain rule: only twins leave without a tap of their own.
+    const twins = level.arrows.filter((a) => a.twin !== undefined).length / 2;
+    expect(s.autoClears).toBeLessThanOrEqual(twins);
+    expect(s.moves + s.autoClears + s.bonusClears + s.coreClears + s.blastClears).toBe(level.arrows.length);
   });
 });

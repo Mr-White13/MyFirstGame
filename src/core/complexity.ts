@@ -29,9 +29,9 @@ export interface ComplexityReport {
   /** 0..100, one decimal. */
   readonly value: number;
   readonly components: readonly ComplexityComponent[];
-  /** Distinct mechanics used: Core, walls/mirrors, locks, bombs, armour. */
+  /** Distinct mechanics used: Core, walls/mirrors, locks, bombs, armour, portals, twins. */
   readonly mechanicKinds: number;
-  /** Special pieces: core, lock pairs, bombs, armoured arrows, walls, mirrors. */
+  /** Special pieces: core, lock pairs, bombs, armoured arrows, walls, mirrors, portal pairs, twin pairs. */
   readonly specialPieces: number;
 }
 
@@ -46,9 +46,12 @@ export function complexityIndex(level: LevelData, report: DifficultyReport): Com
   const locks = level.arrows.filter((a) => a.lockedBy !== undefined).length;
   const bombs = level.arrows.filter((a) => a.bomb).length;
   const armor = level.arrows.filter((a) => a.armored).length;
-  const boardPieces = fixtures.length;
-  const kinds = [core > 0, boardPieces > 0, locks > 0, bombs > 0, armor > 0].filter(Boolean).length;
-  const pieces = core + locks + bombs + armor + boardPieces;
+  const portals = fixtures.filter((f) => f.kind === 'portal').length / 2;
+  const boardPieces = fixtures.length - portals * 2;
+  const twins = level.arrows.filter((a) => a.twin !== undefined).length / 2;
+  const kinds = [core > 0, boardPieces > 0, locks > 0, bombs > 0, armor > 0, portals > 0, twins > 0].filter(Boolean).length;
+  // A portal pair or a twin pair counts as one piece.
+  const pieces = core + locks + bombs + armor + boardPieces + portals + twins;
 
   const rules = Math.min(1, 0.22 * kinds + 0.12 * Math.max(0, kinds - 1) + 0.3 * saturate(pieces, 12));
   const components: ComplexityComponent[] = [
@@ -73,15 +76,18 @@ export interface ComplexityTarget {
 
 /**
  * Target curve per world of 100 levels (docs/complexity-curve.md): chapter
- * averages rise linearly from `start` to `end` across the world.
+ * averages rise linearly from `start` to `end` across the world. Raised in
+ * December 2026 (about +4 on averages, +5 on floors) after closed testers
+ * found the early campaign too easy: from Level 401 on, even breathers and
+ * tutorials ask more.
  */
 export const WORLD_TARGETS: readonly { readonly first: number; readonly start: number; readonly end: number; readonly floor: number; readonly ceiling: number }[] = [
-  { first: 401, start: 62, end: 66, floor: 45, ceiling: 80 },
-  { first: 501, start: 65, end: 69, floor: 48, ceiling: 82 },
-  { first: 601, start: 68, end: 72, floor: 50, ceiling: 85 },
-  { first: 701, start: 71, end: 75, floor: 52, ceiling: 87 },
-  { first: 801, start: 74, end: 78, floor: 54, ceiling: 89 },
-  { first: 901, start: 77, end: 82, floor: 56, ceiling: 92 },
+  { first: 401, start: 66, end: 70, floor: 50, ceiling: 84 },
+  { first: 501, start: 69, end: 73, floor: 53, ceiling: 86 },
+  { first: 601, start: 72, end: 76, floor: 55, ceiling: 88 },
+  { first: 701, start: 75, end: 79, floor: 57, ceiling: 90 },
+  { first: 801, start: 78, end: 82, floor: 59, ceiling: 92 },
+  { first: 901, start: 81, end: 86, floor: 61, ceiling: 95 },
 ];
 
 /** The planned CI for a level, or null for Levels 1–400 (measured, not planned) and beyond 1000. */

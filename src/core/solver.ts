@@ -14,6 +14,7 @@ export function clearInWaves(level: LevelData): { waves: ArrowData[][]; stuck: A
   const waves: ArrowData[][] = [];
   let remaining = [...level.arrows];
   while (remaining.length > 0) {
+    // A twin is free exactly when its twin is (same joint check), so pairs stay together.
     const wave = remaining.filter((a) => checkExitPath(grid, a).clear);
     if (wave.length === 0) break;
     wave.forEach((a) => grid.remove(a));
@@ -43,6 +44,13 @@ export function findSolution(level: LevelData): string[] | null {
     const [next] = remaining.splice(index, 1);
     grid.remove(next);
     order.push(next.id);
+    // Its twin leaves with it (one tap): listed right after it.
+    const twin = next.twin === undefined ? -1 : remaining.findIndex((a) => a.id === next.twin);
+    if (twin >= 0) {
+      const [partner] = remaining.splice(twin, 1);
+      grid.remove(partner);
+      order.push(partner.id);
+    }
   }
   return order;
 }
@@ -100,6 +108,12 @@ export function routeTo(
   const stack: ArrowData[] = [target];
   while (stack.length > 0) {
     const arrow = stack.pop()!;
+    // A twin leaves with its twin: everything in the twin's way must go first too.
+    const twin = arrow.twin;
+    if (twin !== undefined && grid.has(twin) && twin !== target.id && !needed.has(twin)) {
+      needed.add(twin);
+      stack.push(arrowById(twin));
+    }
     // A locked arrow waits for its key too.
     const key = arrow.lockedBy;
     if (key !== undefined && grid.has(key) && key !== target.id && !needed.has(key)) {
@@ -240,7 +254,7 @@ export function withBombs(level: LevelData, count: number, random: () => number)
     const w = waveOf.get(a.id) ?? 0;
     const near = neighbours(a);
     // Never next to the core: its blast would win the level at once.
-    return w >= depth * 0.25 && w <= depth * 0.75 && !a.core && near.size >= 2 && (coreId === undefined || !near.has(coreId));
+    return w >= depth * 0.25 && w <= depth * 0.75 && !a.core && a.twin === undefined && near.size >= 2 && (coreId === undefined || !near.has(coreId));
   });
   for (let i = candidates.length - 1; i > 0; i--) {
     const j = Math.floor(random() * (i + 1));
@@ -263,11 +277,60 @@ export function withBombs(level: LevelData, count: number, random: () => number)
  */
 export function withArmor(level: LevelData, count: number, random: () => number): LevelData {
   const { waves } = clearInWaves(level);
-  const early = waves.slice(0, Math.max(1, Math.ceil(waves.length / 2))).flat().filter((a) => !a.bomb && !a.core);
+  const early = waves.slice(0, Math.max(1, Math.ceil(waves.length / 2))).flat().filter((a) => !a.bomb && !a.core && a.twin === undefined);
   for (let i = early.length - 1; i > 0; i--) {
     const j = Math.floor(random() * (i + 1));
     [early[i], early[j]] = [early[j], early[i]];
   }
   const armored = new Set(early.slice(0, count).map((a) => a.id));
   return { ...level, arrows: level.arrows.map((a) => (armored.has(a.id) ? { ...a, armored: true } : a)) };
+}
+
+/** Shortest arrow that becomes a twin in generated levels: the linked-rings glyph needs room. */
+export const MIN_TWIN_CELLS = 3;
+
+/**
+ * Links `count` twin pairs in a generated level (level tools): one twin
+ * free early in the solve (first third of the waves) with one that only
+ * gets free late (second half), so the early one is held back and the pair
+ * changes the order. Never the core, a lock or a key (apply bombs and armour
+ * after). Tried in a seeded random order; a pair is kept only if the level
+ * stays solvable. Null if fewer than `count` pairs fit.
+ */
+export function withTwins(level: LevelData, count: number, random: () => number): LevelData | null {
+  const { waves } = clearInWaves(level);
+  const waveOf = new Map<string, number>();
+  waves.forEach((wave, i) => wave.forEach((a) => waveOf.set(a.id, i)));
+  const depth = waves.length;
+  const keys = new Set(level.arrows.flatMap((a) => (a.lockedBy === undefined ? [] : [a.lockedBy])));
+  const shuffle = <T>(items: T[]): T[] => {
+    for (let i = items.length - 1; i > 0; i--) {
+      const j = Math.floor(random() * (i + 1));
+      [items[i], items[j]] = [items[j], items[i]];
+    }
+    return items;
+  };
+  const usable = level.arrows.filter((a) => a.cells.length >= MIN_TWIN_CELLS && !a.core && a.lockedBy === undefined && !keys.has(a.id) && a.twin === undefined);
+  const early = shuffle(usable.filter((a) => (waveOf.get(a.id) ?? 0) <= Math.floor(depth * 0.35)).map((a) => a.id));
+  const late = shuffle(usable.filter((a) => (waveOf.get(a.id) ?? 0) >= Math.ceil(depth * 0.5)).map((a) => a.id));
+  let current = level;
+  const used = new Set<string>();
+  let made = 0;
+  for (const a of early) {
+    if (made >= count) break;
+    if (used.has(a)) continue;
+    for (const b of late) {
+      if (used.has(b) || b === a) continue;
+      const candidate: LevelData = {
+        ...current,
+        arrows: current.arrows.map((x) => (x.id === a ? { ...x, twin: b } : x.id === b ? { ...x, twin: a } : x)),
+      };
+      if (findSolution(candidate) === null) continue;
+      current = candidate;
+      used.add(a).add(b);
+      made++;
+      break;
+    }
+  }
+  return made >= count ? current : null;
 }

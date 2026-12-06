@@ -191,7 +191,7 @@
   },
   "unreachable score": {
    "ok": false,
-   "reason": "no filled 6×5 level scored 99–100 in 2 attempts (closest score 37)",
+   "reason": "no filled 6×5 level scored 99–100 in 2 attempts (closest score 37, depth 5)",
    "attempts": 2,
    "closestScore": 37
   }

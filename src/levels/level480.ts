@@ -1,0 +1,35 @@
+import { levelFromMap } from './levelMap';
+
+/** Level 480 — World 5, THE ECLIPSE, a World 5 boss: twins, portals, locks, core, generated from tools/level-plan.json (seed 57938, attempt 2), score 81 (Very hard). */
+export default levelFromMap(
+  480,
+  [
+    'm0  m0  A<  A   A   A   A   p0  C<  C   C   C   C   C   E<  E   G   G>  E',
+    'U   m0  O   I   @0  I^  A   p0  p0  M   K<  K   M^  C   @1  E   E   E   E',
+    'U   m0  Ov  I   I   I   A   A   p0  M   M   M   M   p0  p0  p0  p0  p0  p0',
+    'U   m0  g0  g0  g0  i0  i0  A   p0  p0  p0  p0  p0  p0  Q<  Q   S<  S   p0',
+    'Uv  m0  g0  e0  i0  i0  W^  h   h   h   Y   Y>  k0  k0  k0  Q   Q   S   p0',
+    'm0  m0  g0  e0  i0  W   W   h   a0^ h   Y   @2  c0< c0  k0  k0  S   S   p0',
+    'm0  e0^ g0v e0  i0v h   h   h   a0  h   Y   s0  s0  c0  c0  k0v S   o0  p0',
+    'm0v e0  e0  e0  a0  a0  a0  a0  a0  h   Y   s0  t0  t0  c0  a   o0< o0  p0v',
+    'k   k   k   k   k   q0< q0  q0  h   h   r0^ s0  s0> t0v c0  a   a   a   a>',
+    'k   b<  b   b   k   y   c^  q0  h   r0  r0  e   e   e   c0  @3  j0  j0  j0',
+    'k   d<  d   b   k   y   c   q0  h   r0  e<  e   p   e   e   e   j0  f^  j0',
+    'k   g^  d   b   b   y   q0  q0  hv  r0  r0  j   p   p   i^  e   j0  f   j0',
+    'k   g   d   d   g   y   j<  j   j   j   j   j   o   p   i   f   f   f   j0',
+    'kv  g   g   g   g   y   l   l>  q   q   q   o   o   p   i   f   m   m>  j0',
+    'y   y   y   y   y   y   l   n^  q   @1  b0  ov  p<  p   i   u   u   j0  j0',
+    'y   z   z   z   z   D   l   n   qv  b0  b0  r   r   r>  i   u   u   j0  x',
+    'y   z   s<  s   v   D   l   n   N   b0  n0  r   t   t   t   t>  uv  j0  x',
+    'y   z   v<  v   v   D   l   n   N   b0  n0  r   w   w   w   w   w>  j0  x',
+    'y   z   B   B   B   D   n   n   N   b0  n0  n0  T   T   T   T   T   j0  xv',
+    'yv  zv  B   l0  Bv  D   D>  N   N   b0  @3  n0  n0  n0  n0  n0  T   j0  j0',
+    'l0  l0  l0  l0  F<  F   N   N   J   b0  b0  b0  H   H   H>  n0  T   V   j0',
+    'l0  Z   X   X   X   F   N   J<  J   @2  P   b0  H   n0  n0  n0  T   V   j0',
+    'l0  Z   X   L   L>  F   N   N>  f0  f0  Pv  b0  H   n0  h0  h0  T   V   j0',
+    'l0  Z   X   @0  F   F   R<  R   R   f0  f0  b0  H   n0  h0  h0  Tv  Vv  j0',
+    'l0  Z   Xv  Z^  F   b0< b0  d0< d0  d0  f0v b0  H   n0  h0  h0  h0  h0> j0v',
+    'l0v Z   Z   Z   F   F   b0  b0  b0  b0  b0  b0  H   n0  n0  n0  n0  n0  n0>',
+  ],
+  { revision: 1, name: 'THE ECLIPSE', tier: 'very hard', curls: true, core: 'c', twins: [['r', 't'], ['u', 'W'], ['w', 'Y'], ['M', 'S'], ['Q', 'k0']], locks: { D: 'a0', E: 'e', c0: 'i0', q0: 'r0' } },
+);

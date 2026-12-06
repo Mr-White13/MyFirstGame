@@ -1,0 +1,35 @@
+import { levelFromMap } from './levelMap';
+
+/** Level 470 — World 5, THE PARALLAX, a World 5 boss: twins, mirrors, locks, bombs, armor (second pass: looser depth, score and CI floors), generated from tools/level-plan.json (seed 107000, attempt 13), score 81 (Very hard). */
+export default levelFromMap(
+  470,
+  [
+    'a   i<  i   i   i   i   i   q   q   q   q   q   q>  y   y   y   y   y   y>',
+    'a   d   N<  N   N   \\   i   q   l   b0^ k0  k0  j0^ y   y   y   K^  a0^ o0^',
+    'a   d   E   E   i   i   i   q   l   b0  k0  k0  j0  K   K   K   K   a0  o0',
+    'a   dv  E   E   i   q   q   q   l   l   l>  k0  j0  K   r   r   t^  a0  o0',
+    'a   E   E   Ev  i   q   U   U   j0  j0  j0  k0v j0  K   r   t   t   a0  o0',
+    'a   a   a   a   i   q   q   U   b   b>  j0  j0  j0  K   r   r>  a0  a0  o0',
+    'R   R   R   a   i   U<  U   U   b   H   H   H   H>  K   K   K   K   o0  o0',
+    'X   X>  R   av  i   i   i   i   b   /   g   g   g   g   g   g   K   K   K',
+    'R   R   R   A   A   A   .   i   b   J   J   J   \\   Z   \\   g   g>  o^  K',
+    'R   n0  A   A   w   w   w   w>  b   Y   .   Jv  h0  Z   Z>  h0^ /   o   K',
+    'R   n0  A   w   w   b   b   b   b   Y   Y   Y   h0  h0  h0  h0  s   o   o',
+    'R   n0  Av  w   #   I   I   I>  /   Q^  n   Y   Y   Y>  L   L   s   s   g0^',
+    'R   n0  n0> w   B   B   f   f   f   Q   n   D   D   D   D   L   r0^ s   g0',
+    'R   R   w   w   c   B   fv  Q   f   Q   n   n   n>  v^  Dv  Lv  r0  s   g0',
+    'T   R   c<  c   c   B   B   Q   Q   Q   p0  p0  p0  v   k   k>  /   sv  g0',
+    'Tv  R   /   d0< d0  d0  Bv  #   #   e   p0  v   v   v   k   g0  g0  g0  g0',
+    'R   R   O   O   O   d0  d0  d0  W   e   p0  k   k   k   k   F   F   F   F',
+    'Rv  G   G   G   O   e0  e0  d0  W   e   p0  c0  c0  c0  c0  l0< l0  l0  F',
+    'p   Gv  C   O<  O   m0  e0  W<  W   e   p0  c0  #   #   c0  f0  f0  l0  F',
+    'p   i0  C   m0  m0  m0  e0v /   q0  e   p0  c0  u   u   u   u   f0  l0  F',
+    'p   i0  C   m0v q0< q0  q0  q0  q0  ev  p0  c0  m   m   m>  uv  f0  l0  Fv',
+    'p   i0  C   s0  s0  s0  s0  s0  s0  M   p0  c0  V<  V   V   V   f0  f0  f0>',
+    'p   i0  C   C   C   C   C   C>  s0  M   p0  c0  S   S   S   S   S   S>  h',
+    'p   i0v x   x   x   x   x   s0< s0  M   p0  c0  c0  h<  h   h   h   h   h',
+    'pv  x<  x   j   j   j   M<  M   M   M   p0  p0  c0  c0  c0  c0> p0  p0  p0>',
+    'j<  j   j   j   z<  z   z   z   z   z   z   p0  p0  p0  p0  p0  p0  P<  P',
+  ],
+  { revision: 1, name: 'THE PARALLAX', tier: 'very hard', curls: true, bombs: ['v', 'L', 'l0', 'q0'], armored: ['C', 'O', 'd0', 'g0'], twins: [['c', 'n'], ['f', 'w'], ['l', 'B'], ['q', 'Z'], ['H', 'J']], locks: { b: 'k0', r: 'Y', h0: 'k', j0: 'Q' } },
+);

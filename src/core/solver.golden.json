@@ -3998,5 +3998,1005 @@
    "depth": 41,
    "maxBlockers": 21
   }
+ },
+ {
+  "id": 401,
+  "solution": "c d e b f a h i j k g l",
+  "stats": {
+   "arrows": 12,
+   "initialFree": 5,
+   "depth": 4,
+   "maxBlockers": 4
+  }
+ },
+ {
+  "id": 402,
+  "solution": "h m n o q C c j i e l k K g H I F r v s t u E w x y L a b G B d f p A J z D",
+  "stats": {
+   "arrows": 38,
+   "initialFree": 2,
+   "depth": 26,
+   "maxBlockers": 8
+  }
+ },
+ {
+  "id": 403,
+  "solution": "j l k m n o u t v w y z x A B G E C D F H c e f g i h s q I p b a d r",
+  "stats": {
+   "arrows": 35,
+   "initialFree": 3,
+   "depth": 21,
+   "maxBlockers": 13
+  }
+ },
+ {
+  "id": 404,
+  "solution": "B A E F H R c d b j q m s l u o e v p w x i t r n k h f g L a W O Q M z J V U X T S P y I C D G N K",
+  "stats": {
+   "arrows": 50,
+   "initialFree": 3,
+   "depth": 31,
+   "maxBlockers": 16
+  }
+ },
+ {
+  "id": 405,
+  "solution": "f g i j q v w r u c d y E C D b a e m x B z A h k p l n s t o",
+  "stats": {
+   "arrows": 31,
+   "initialFree": 1,
+   "depth": 22,
+   "maxBlockers": 9
+  }
+ },
+ {
+  "id": 406,
+  "solution": "p f L I P g o q C m G s r b F d n l c R S M N t u v A h i k e O B K J Q H a j z w x y E D",
+  "stats": {
+   "arrows": 45,
+   "initialFree": 3,
+   "depth": 23,
+   "maxBlockers": 12
+  }
+ },
+ {
+  "id": 407,
+  "solution": "V U T w j Q e d v t x K y A z E D H J G I N P c h g C B F M L O S R a W b f k n q p u r l s i o m",
+  "stats": {
+   "arrows": 49,
+   "initialFree": 3,
+   "depth": 25,
+   "maxBlockers": 18
+  }
+ },
+ {
+  "id": 408,
+  "solution": "h D j a f c g I e i F A G H E k b d s l z y w B C o t p x m n q r v u",
+  "stats": {
+   "arrows": 35,
+   "initialFree": 3,
+   "depth": 21,
+   "maxBlockers": 13
+  }
+ },
+ {
+  "id": 409,
+  "solution": "t s p u v w x y C N a G H O S T U X W V d i z A B F E P Q K c j l n D L o h b e m k f I M J R g q r",
+  "stats": {
+   "arrows": 50,
+   "initialFree": 3,
+   "depth": 21,
+   "maxBlockers": 14
+  }
+ },
+ {
+  "id": 410,
+  "solution": "A C M c h n0 f0 p0 q0 g r v X h0 a0 a c0 U j0 l0 t0 o q H R T P N Z d0 F E G I K O S Q Y b0 V k0 o0 m0 s0 t W e0 g0 w L J D B y z b f j k e l m u s x p n i d r0 i0",
+  "stats": {
+   "arrows": 72,
+   "initialFree": 4,
+   "depth": 34,
+   "maxBlockers": 13
+  }
+ },
+ {
+  "id": 411,
+  "solution": "d a D e f B x p w y z A v t r b s u q m j g h i k C F l n c E o",
+  "stats": {
+   "arrows": 32,
+   "initialFree": 2,
+   "depth": 20,
+   "maxBlockers": 10
+  }
+ },
+ {
+  "id": 412,
+  "solution": "g q o l m h t s x D G i p n e a f R r j k w v u y z L A B C F K I d c b N O M P E J H Q",
+  "stats": {
+   "arrows": 44,
+   "initialFree": 3,
+   "depth": 25,
+   "maxBlockers": 11
+  }
+ },
+ {
+  "id": 413,
+  "solution": "W J A v s X O G y M N z B D H I R V U T e h p u o l L Q P g j S F E C K b d c f i r w m n q x k t a",
+  "stats": {
+   "arrows": 50,
+   "initialFree": 2,
+   "depth": 31,
+   "maxBlockers": 12
+  }
+ },
+ {
+  "id": 414,
+  "solution": "s t p i U a b c j n D u k r m e o h g v x G N q w A C B F E S y O Q P l T d f R M J L I z H K",
+  "stats": {
+   "arrows": 47,
+   "initialFree": 3,
+   "depth": 22,
+   "maxBlockers": 17
+  }
+ },
+ {
+  "id": 415,
+  "solution": "c E C a b A d B D e u t m o y z s w q x v h g f i j k n l p r",
+  "stats": {
+   "arrows": 31,
+   "initialFree": 3,
+   "depth": 17,
+   "maxBlockers": 8
+  }
+ },
+ {
+  "id": 416,
+  "solution": "d j i k c a b e h l",
+  "stats": {
+   "arrows": 10,
+   "initialFree": 3,
+   "depth": 4,
+   "maxBlockers": 2
+  }
+ },
+ {
+  "id": 417,
+  "solution": "D i d F j g H k J h f a E C v w n x B A G z b e y m q l s t r u I K c p o",
+  "stats": {
+   "arrows": 37,
+   "initialFree": 2,
+   "depth": 21,
+   "maxBlockers": 10
+  }
+ },
+ {
+  "id": 418,
+  "solution": "K k I H w m p q o n l r t u A s v D E b f j g a h i C e y x z B d c J F G",
+  "stats": {
+   "arrows": 37,
+   "initialFree": 2,
+   "depth": 26,
+   "maxBlockers": 12
+  }
+ },
+ {
+  "id": 419,
+  "solution": "N w x V y z A C D J H O S U G j k l m M r L F B R d q p t i E f c n v P h T a I K b e Q g o s u",
+  "stats": {
+   "arrows": 48,
+   "initialFree": 3,
+   "depth": 26,
+   "maxBlockers": 12
+  }
+ },
+ {
+  "id": 420,
+  "solution": "C E A O M R L N S Q V c0 K G I U Y W Z a0 d0 i m o P J T v l n q w B y z b0 f0 a e0 g0 h0 j0 k0 i0 b e k p r j g h d f c s t u x F D H X",
+  "stats": {
+   "arrows": 63,
+   "initialFree": 4,
+   "depth": 28,
+   "maxBlockers": 14
+  }
+ },
+ {
+  "id": 421,
+  "solution": "E d b e B m h a i k s v A F c f g p l n D j G r u y q o t x C z w",
+  "stats": {
+   "arrows": 33,
+   "initialFree": 2,
+   "depth": 23,
+   "maxBlockers": 11
+  }
+ },
+ {
+  "id": 422,
+  "solution": "r o s u n b f t m q l k T v A w B x D H y z C F E G L S i R K M I N U a d e p j h g Q J O P c",
+  "stats": {
+   "arrows": 47,
+   "initialFree": 3,
+   "depth": 25,
+   "maxBlockers": 11
+  }
+ },
+ {
+  "id": 423,
+  "solution": "v u r f q o i t w D F x B C A E Q P V a L K U c b d k m n l s p M g S h J N z y G H I R j e T O",
+  "stats": {
+   "arrows": 48,
+   "initialFree": 3,
+   "depth": 23,
+   "maxBlockers": 10
+  }
+ },
+ {
+  "id": 424,
+  "solution": "B A G J O a e y E H K z P Q R S h o v w I x q f U c u l W C j D M V X k d i t s g T r m L F N b n p",
+  "stats": {
+   "arrows": 50,
+   "initialFree": 2,
+   "depth": 25,
+   "maxBlockers": 13
+  }
+ },
+ {
+  "id": 425,
+  "solution": "D C B E c H a y z A x s w u i e g j G k F m d q b I p v o n h t l r f",
+  "stats": {
+   "arrows": 35,
+   "initialFree": 2,
+   "depth": 18,
+   "maxBlockers": 9
+  }
+ },
+ {
+  "id": 426,
+  "solution": "q s p r t u v A I b x y B H G K O l m o j f g e w z C k E N P i D h M a Q c R F L S d n J",
+  "stats": {
+   "arrows": 45,
+   "initialFree": 3,
+   "depth": 23,
+   "maxBlockers": 12
+  }
+ },
+ {
+  "id": 427,
+  "solution": "f g x E z F P T a k p t u l m h j d U N L S i y A B C D H M G J K I o v s r q n O Q c b e w R",
+  "stats": {
+   "arrows": 47,
+   "initialFree": 3,
+   "depth": 28,
+   "maxBlockers": 10
+  }
+ },
+ {
+  "id": 428,
+  "solution": "J w e x p X K F A L q r i s V z B E y C D G N O P T f g R H S I Q M d n l j v k m u c t h o b U a W",
+  "stats": {
+   "arrows": 50,
+   "initialFree": 3,
+   "depth": 28,
+   "maxBlockers": 14
+  }
+ },
+ {
+  "id": 429,
+  "solution": "A E v t k g O w z G I H K N U a e o r s m q j V i u p y D L c Q C F M T d S R f b h P J x l B n",
+  "stats": {
+   "arrows": 48,
+   "initialFree": 3,
+   "depth": 22,
+   "maxBlockers": 11
+  }
+ },
+ {
+  "id": 430,
+  "solution": "A C E G I X Z P f0 d0 V T R N D L U b0 l p s y b h c W g0 M c0 S p0 K Q Y O i0 j0 l0 B k0 h0 m0 F J a0 f e e0 r o g d z i u j a k v n m x H n0 o0 q w t",
+  "stats": {
+   "arrows": 68,
+   "initialFree": 3,
+   "depth": 35,
+   "maxBlockers": 14
+  }
+ },
+ {
+  "id": 431,
+  "solution": "l k j A m n o r s t u w x v B E q F p H I h G a z D C f c y b e g d i",
+  "stats": {
+   "arrows": 35,
+   "initialFree": 1,
+   "depth": 21,
+   "maxBlockers": 7
+  }
+ },
+ {
+  "id": 432,
+  "solution": "N t p q e L H J a k u r v n m l j o z A B w x S d y C D I G M s h V Q b K F E f U c O i P T R g",
+  "stats": {
+   "arrows": 48,
+   "initialFree": 3,
+   "depth": 26,
+   "maxBlockers": 11
+  }
+ },
+ {
+  "id": 433,
+  "solution": "D C H z y v w r u t j d k s x p q n o m i e V f A g B E G W c X b U Y Z a h l F S I L K J Q M T P N O R",
+  "stats": {
+   "arrows": 52,
+   "initialFree": 2,
+   "depth": 30,
+   "maxBlockers": 13
+  }
+ },
+ {
+  "id": 434,
+  "solution": "r o p m s l Q D H M L K c b g P O a S R i k N G C E I J q t F w z A u v x B y d e f h j n",
+  "stats": {
+   "arrows": 45,
+   "initialFree": 2,
+   "depth": 23,
+   "maxBlockers": 9
+  }
+ },
+ {
+  "id": 435,
+  "solution": "f i e k p t w o n j l m r A u s v B I G C z a b H q x y E g c d h D F",
+  "stats": {
+   "arrows": 35,
+   "initialFree": 3,
+   "depth": 20,
+   "maxBlockers": 11
+  }
+ },
+ {
+  "id": 436,
+  "solution": "c u x q i Y P A B D F C T f h t s o p g r Q d e y w Z a z b O E G H L I K M N J R n k m W U V X S j l v",
+  "stats": {
+   "arrows": 52,
+   "initialFree": 3,
+   "depth": 31,
+   "maxBlockers": 13
+  }
+ },
+ {
+  "id": 437,
+  "solution": "p y z i m Y Q D C G F J b f k j u x r n B o h e P a A W S l t q v I X H L O R T V d M K E N U s w g c Z",
+  "stats": {
+   "arrows": 52,
+   "initialFree": 3,
+   "depth": 26,
+   "maxBlockers": 14
+  }
+ },
+ {
+  "id": 438,
+  "solution": "p g d h i k l c n q o m r b G K O Q P y w C B v F E D I H t s a A J L M x z u N e j f R",
+  "stats": {
+   "arrows": 44,
+   "initialFree": 2,
+   "depth": 25,
+   "maxBlockers": 15
+  }
+ },
+ {
+  "id": 439,
+  "solution": "G n q m r o C j s p t u v f h w x z A y D K S R i g L B M F V c I O J N U T a b Q e d k E l H P",
+  "stats": {
+   "arrows": 48,
+   "initialFree": 3,
+   "depth": 26,
+   "maxBlockers": 16
+  }
+ },
+ {
+  "id": 440,
+  "solution": "i0 j0 h0 n0 L P Z b0 J f a0 M E C A G I K O W Y U S c0 e0 k0 d g k l0 m0 h p0 q0 i r0 b u s F y w D B r t o q m p n g0 l j o0 t0 v x z N V X R H T d0 f0 c Q s0 a e",
+  "stats": {
+   "arrows": 72,
+   "initialFree": 4,
+   "depth": 40,
+   "maxBlockers": 18
+  }
+ },
+ {
+  "id": 441,
+  "solution": "f C g i q s u D a E z b e c F d A B h j l p r t y v m o n x w k",
+  "stats": {
+   "arrows": 32,
+   "initialFree": 3,
+   "depth": 20,
+   "maxBlockers": 11
+  }
+ },
+ {
+  "id": 442,
+  "solution": "o i p g t B E s y x A D G j d J C h u z w F H K v M a r I Q L N n O P R c k f l q b m e",
+  "stats": {
+   "arrows": 44,
+   "initialFree": 2,
+   "depth": 22,
+   "maxBlockers": 9
+  }
+ },
+ {
+  "id": 443,
+  "solution": "C E J Q x i w e j p q r l U k H y F z A B K L R D N P T h c M f V m o s u I G O S W X a b d g t n v",
+  "stats": {
+   "arrows": 50,
+   "initialFree": 3,
+   "depth": 25,
+   "maxBlockers": 10
+  }
+ },
+ {
+  "id": 444,
+  "solution": "K w o g T V c v l Q H D E b k m u s j i t x J R d e N h q n p W a z P U S I L f F O r y A B G C M",
+  "stats": {
+   "arrows": 49,
+   "initialFree": 3,
+   "depth": 29,
+   "maxBlockers": 13
+  }
+ },
+ {
+  "id": 445,
+  "solution": "c e g j n m u b a r v y B t s z A D C d x w p k o q l h f i",
+  "stats": {
+   "arrows": 30,
+   "initialFree": 3,
+   "depth": 18,
+   "maxBlockers": 9
+  }
+ },
+ {
+  "id": 446,
+  "solution": "z D F G M P A B C E H I J K O S L N R T U v X j y s w V t Y q h x o u n Q i W l a d c e g f k m p r b",
+  "stats": {
+   "arrows": 51,
+   "initialFree": 1,
+   "depth": 28,
+   "maxBlockers": 11
+  }
+ },
+ {
+  "id": 447,
+  "solution": "V W y t v P O k U L B G F g b Y H D X j p s x u w z A C E J M K Q S R r q l T N I c f m a d e i n h o",
+  "stats": {
+   "arrows": 51,
+   "initialFree": 3,
+   "depth": 27,
+   "maxBlockers": 15
+  }
+ },
+ {
+  "id": 448,
+  "solution": "v r k c E b e h V O B w x A z C y J s m o d S u K H P g T I U R a t l p Q N M L f i G F j D n q",
+  "stats": {
+   "arrows": 48,
+   "initialFree": 2,
+   "depth": 26,
+   "maxBlockers": 18
+  }
+ },
+ {
+  "id": 449,
+  "solution": "L w q l b W I H m p B v u r s t C N P d j c i S R k x A y D J O Q V a U F G K M z T o n h g e f E",
+  "stats": {
+   "arrows": 49,
+   "initialFree": 3,
+   "depth": 29,
+   "maxBlockers": 12
+  }
+ },
+ {
+  "id": 450,
+  "solution": "A C E G I K O U a0 Q e0 f0 P h0 i0 k n y J X Z b0 F H R T V d0 j j0 m r t c g r0 s e f l i n0 Y M S W g0 d N L D p q o q0 h l0 u v w b k0 c0 m0 p0 o0 a x B z",
+  "stats": {
+   "arrows": 70,
+   "initialFree": 4,
+   "depth": 33,
+   "maxBlockers": 12
+  }
+ },
+ {
+  "id": 451,
+  "solution": "m A L n B C x G a d i f l k j I h g e b t r s o v w y D E z F p c H q J K u",
+  "stats": {
+   "arrows": 38,
+   "initialFree": 2,
+   "depth": 22,
+   "maxBlockers": 13
+  }
+ },
+ {
+  "id": 452,
+  "solution": "t m l r q s i u v w x y J M b a Q L K I R S h f N P O T e k p g d c j n F o z A B C D E G H",
+  "stats": {
+   "arrows": 46,
+   "initialFree": 2,
+   "depth": 25,
+   "maxBlockers": 10
+  }
+ },
+ {
+  "id": 453,
+  "solution": "r n o s t u h S H L O R q m p i j E D y a U g c f e v B C P I J d K F l G M N Q T b x k z A w",
+  "stats": {
+   "arrows": 47,
+   "initialFree": 2,
+   "depth": 24,
+   "maxBlockers": 14
+  }
+ },
+ {
+  "id": 454,
+  "solution": "t u v D H J O w B G E I x A F y z K R c n m i f d q l s r o j L a S g h p N e b Q M C P k",
+  "stats": {
+   "arrows": 45,
+   "initialFree": 2,
+   "depth": 28,
+   "maxBlockers": 14
+  }
+ },
+ {
+  "id": 455,
+  "solution": "j c d k l n o B p u w E f i h g e G r I s v x A F t y z a D C H b q m",
+  "stats": {
+   "arrows": 35,
+   "initialFree": 3,
+   "depth": 18,
+   "maxBlockers": 9
+  }
+ },
+ {
+  "id": 456,
+  "solution": "l b e o n m p s c w x B D H R a d Q I f h S T i k U r M G V u A J j P O N K C q t F E L v y z g",
+  "stats": {
+   "arrows": 48,
+   "initialFree": 2,
+   "depth": 27,
+   "maxBlockers": 11
+  }
+ },
+ {
+  "id": 457,
+  "solution": "A F w r q s a k i l e f g h n d v x j c I H U C R z V G J W M t S K o L E T P y D B N X b Q O m u p",
+  "stats": {
+   "arrows": 50,
+   "initialFree": 2,
+   "depth": 29,
+   "maxBlockers": 12
+  }
+ },
+ {
+  "id": 458,
+  "solution": "q e j s t v H G I K L w N O l r D p x A B M u h y z C F E o n m i k b d g f c Q J P R a",
+  "stats": {
+   "arrows": 44,
+   "initialFree": 2,
+   "depth": 27,
+   "maxBlockers": 12
+  }
+ },
+ {
+  "id": 459,
+  "solution": "y k v h Q G A E z D H l p q f g e Y M V X w d J U r s K j P R u T n x o m i a t W L B C F S I N b c O",
+  "stats": {
+   "arrows": 51,
+   "initialFree": 1,
+   "depth": 33,
+   "maxBlockers": 10
+  }
+ },
+ {
+  "id": 460,
+  "solution": "A L N P T r b0 X U E C D G O Q R H J F B b d0 f g u x y o p l s t j S z Y a K i j0 v W V e0 c M h h0 m q n k Z a0 c0 w I f0 e d i0 g0",
+  "stats": {
+   "arrows": 62,
+   "initialFree": 4,
+   "depth": 34,
+   "maxBlockers": 18
+  }
+ },
+ {
+  "id": 461,
+  "solution": "b a e d c g f h i k j p o A x l u q s r B t v w n m y z",
+  "stats": {
+   "arrows": 28,
+   "initialFree": 2,
+   "depth": 19,
+   "maxBlockers": 8
+  }
+ },
+ {
+  "id": 462,
+  "solution": "K s k q a p e m j n o f r l g b O i w C M G v P E S H N u t x z R Q D h F c d A L J y B I",
+  "stats": {
+   "arrows": 45,
+   "initialFree": 3,
+   "depth": 22,
+   "maxBlockers": 14
+  }
+ },
+ {
+  "id": 463,
+  "solution": "A D C B I O y s v q L G k x w u t p z E F P Q R e h X j m f H J K U n W V r o N l M c Y i g b a d S T",
+  "stats": {
+   "arrows": 51,
+   "initialFree": 3,
+   "depth": 25,
+   "maxBlockers": 16
+  }
+ },
+ {
+  "id": 464,
+  "solution": "o c m t E s r H q J v z G F u w x B y A C D I L M N P g K j O a b d l i h n e p k f",
+  "stats": {
+   "arrows": 42,
+   "initialFree": 2,
+   "depth": 25,
+   "maxBlockers": 9
+  }
+ },
+ {
+  "id": 465,
+  "solution": "c a b E A d e B C D s x y z q v u k g h i j f n r o p t w l m",
+  "stats": {
+   "arrows": 31,
+   "initialFree": 1,
+   "depth": 21,
+   "maxBlockers": 10
+  }
+ },
+ {
+  "id": 466,
+  "solution": "G a T b j l t q k d f i s n K S R Q N E H u v A w y D x e m z p J o r g c O h C M P L F B I",
+  "stats": {
+   "arrows": 46,
+   "initialFree": 3,
+   "depth": 25,
+   "maxBlockers": 12
+  }
+ },
+ {
+  "id": 467,
+  "solution": "B z y x w q r s u v t p m g h V i T S D L N k O o M e E A C G n K l Z X a c f d j U b Q Y R P a0 W F H I J",
+  "stats": {
+   "arrows": 53,
+   "initialFree": 2,
+   "depth": 37,
+   "maxBlockers": 12
+  }
+ },
+ {
+  "id": 468,
+  "solution": "q r m S H C j s g h k n o t p e i l u v E F x J R d a O N y D L M A K w f z B I G P T Q c b",
+  "stats": {
+   "arrows": 46,
+   "initialFree": 3,
+   "depth": 22,
+   "maxBlockers": 8
+  }
+ },
+ {
+  "id": 469,
+  "solution": "t e Q u p s r o h w A x B J z E F y C D L K G H I M N O T U f j l q m v k c d R g b P a V S i n",
+  "stats": {
+   "arrows": 48,
+   "initialFree": 3,
+   "depth": 22,
+   "maxBlockers": 10
+  }
+ },
+ {
+  "id": 470,
+  "solution": "f0 j p R T p0 c0 x M i0 G s0 h S C O V d0 m0 q0 u y K a0 o0 o g g0 t z P F e e0 W l0 m s r0 k D L Y r h0 Z q b0 v c n H J Q j0 k0 B l b I f w n0 A a E i U X d N",
+  "stats": {
+   "arrows": 71,
+   "initialFree": 4,
+   "depth": 36,
+   "maxBlockers": 19
+  }
+ },
+ {
+  "id": 471,
+  "solution": "A k l m D C I h f g b c E j i G H d J a e n o p z t q u v F B s r x w y",
+  "stats": {
+   "arrows": 36,
+   "initialFree": 2,
+   "depth": 20,
+   "maxBlockers": 8
+  }
+ },
+ {
+  "id": 472,
+  "solution": "s r t u v F E P O b c k q p o m h J A N H K D a M L j y C G B Q I d i l z n x w f g e",
+  "stats": {
+   "arrows": 43,
+   "initialFree": 1,
+   "depth": 27,
+   "maxBlockers": 16
+  }
+ },
+ {
+  "id": 473,
+  "solution": "K N A P c T i h g v w M x r u q t s j o m k p f a n l W I C H e b L G B D S y z F O d X R U J E Q V",
+  "stats": {
+   "arrows": 50,
+   "initialFree": 3,
+   "depth": 27,
+   "maxBlockers": 11
+  }
+ },
+ {
+  "id": 474,
+  "solution": "q o f T r u D A G L v y C J h i j e d E M H m I p x s w t R n c K F N b z O P Q S a l B g k",
+  "stats": {
+   "arrows": 46,
+   "initialFree": 2,
+   "depth": 25,
+   "maxBlockers": 9
+  }
+ },
+ {
+  "id": 475,
+  "solution": "h A E c j i k o m l n p s y t u z g r D q x C b d e a f B w v",
+  "stats": {
+   "arrows": 31,
+   "initialFree": 3,
+   "depth": 18,
+   "maxBlockers": 9
+  }
+ },
+ {
+  "id": 476,
+  "solution": "A I O l y x t w q r s G B F M P X j n u v i W c o p f e h g S D K L J U E z C Y m a k T N b d H Q R V",
+  "stats": {
+   "arrows": 51,
+   "initialFree": 3,
+   "depth": 28,
+   "maxBlockers": 17
+  }
+ },
+ {
+  "id": 477,
+  "solution": "s w C P S d f n h J I i j b e t q H r u p v y M L x B G a U O T g k Q K N o z A D E F R c l m",
+  "stats": {
+   "arrows": 47,
+   "initialFree": 3,
+   "depth": 24,
+   "maxBlockers": 19
+  }
+ },
+ {
+  "id": 478,
+  "solution": "n q l f m g H N C h d s t x z D G I R S e a p b Q i c O F M w B A E r o u j k J K L P v y",
+  "stats": {
+   "arrows": 45,
+   "initialFree": 3,
+   "depth": 24,
+   "maxBlockers": 9
+  }
+ },
+ {
+  "id": 479,
+  "solution": "G A u f t s r m p D E O M L K n w x v B y z I J C j k i g a h H P Q d N e o b U c S R T F q l",
+  "stats": {
+   "arrows": 47,
+   "initialFree": 3,
+   "depth": 31,
+   "maxBlockers": 11
+  }
+ },
+ {
+  "id": 480,
+  "solution": "a l0 F n0 j0 h0 T V H m x p0 y k b d m0 A C I U Z X b0 d0 e0 f0 P N J L B g j z s v g0 O R q h a0 D i0 Q k0 M S K Y w W u c0 r0 q0 c e E G i r t o p t0 s0 o0 f l n",
+  "stats": {
+   "arrows": 72,
+   "initialFree": 3,
+   "depth": 37,
+   "maxBlockers": 14
+  }
+ },
+ {
+  "id": 481,
+  "solution": "i j k l q o s u C v x H E G F z a h c b g e f d r D A m w y B n p t",
+  "stats": {
+   "arrows": 34,
+   "initialFree": 2,
+   "depth": 23,
+   "maxBlockers": 10
+  }
+ },
+ {
+  "id": 482,
+  "solution": "S N Q t v p b M C P u s r j H q n o a d U m i l V e x y z G J L F R K I c k D E O g h B w f T A",
+  "stats": {
+   "arrows": 48,
+   "initialFree": 3,
+   "depth": 20,
+   "maxBlockers": 11
+  }
+ },
+ {
+  "id": 483,
+  "solution": "D C H G A E F I K J L O R V Z b d c j B k n o m M X f U g N t T e Y i q v x y p P h u w z r s l a S Q W a0",
+  "stats": {
+   "arrows": 53,
+   "initialFree": 2,
+   "depth": 32,
+   "maxBlockers": 14
+  }
+ },
+ {
+  "id": 484,
+  "solution": "A D C B F H G I L S W X a c f l r y x u w v t V s g h E T M e d k m o q z J i K O P Q U Y b j R N n p",
+  "stats": {
+   "arrows": 51,
+   "initialFree": 3,
+   "depth": 25,
+   "maxBlockers": 12
+  }
+ },
+ {
+  "id": 485,
+  "solution": "e b f g B d c a D h s i F E C G A j k z l n p m o r u v q t w y x",
+  "stats": {
+   "arrows": 33,
+   "initialFree": 3,
+   "depth": 20,
+   "maxBlockers": 11
+  }
+ },
+ {
+  "id": 486,
+  "solution": "v A B w x E y J N O c n i I D U T m h b e P j k p r q t s u l R S C f o L K H G d g F Q z M a",
+  "stats": {
+   "arrows": 47,
+   "initialFree": 2,
+   "depth": 25,
+   "maxBlockers": 13
+  }
+ },
+ {
+  "id": 487,
+  "solution": "x A z B C D E G H w F I J R a e P O S N y U V c K Q T v s L M f b i h j g p t l q d k m o n r u",
+  "stats": {
+   "arrows": 48,
+   "initialFree": 2,
+   "depth": 26,
+   "maxBlockers": 19
+  }
+ },
+ {
+  "id": 488,
+  "solution": "r s e P F G J K Q h l q t u g U S T L i o n k m j R D H I E O v w d x B y z a b f c M A C p N",
+  "stats": {
+   "arrows": 47,
+   "initialFree": 3,
+   "depth": 21,
+   "maxBlockers": 10
+  }
+ },
+ {
+  "id": 489,
+  "solution": "A q y B C z D G K J I W V c b g m n v w u U f X O N H M F S P Q E T R a e d j k i h l o p r x t s L",
+  "stats": {
+   "arrows": 50,
+   "initialFree": 3,
+   "depth": 26,
+   "maxBlockers": 12
+  }
+ },
+ {
+  "id": 490,
+  "solution": "A I G E C K V e0 M O S W b0 c0 d0 f0 h m x F X D J L N R H w z u n t P r B T Z y o v s Q i0 q l0 U Y k k0 f c d g i j l j0 m0 a0 g0 h0 b e a p",
+  "stats": {
+   "arrows": 65,
+   "initialFree": 3,
+   "depth": 36,
+   "maxBlockers": 15
+  }
+ },
+ {
+  "id": 491,
+  "solution": "i k j h l p o n m q t v w s x u d r A c y z F g B f b E C D G a e",
+  "stats": {
+   "arrows": 33,
+   "initialFree": 2,
+   "depth": 22,
+   "maxBlockers": 9
+  }
+ },
+ {
+  "id": 492,
+  "solution": "q r s w j x z B D F G b c i n k P a e E f L M u C O m p K t v A J I y H N d g h o l",
+  "stats": {
+   "arrows": 42,
+   "initialFree": 2,
+   "depth": 25,
+   "maxBlockers": 11
+  }
+ },
+ {
+  "id": 493,
+  "solution": "A C I H K M u v z G y F E D Q V X d q s n h x N w L O P S T a c R g U W e f i j l m o b p k r J B t",
+  "stats": {
+   "arrows": 50,
+   "initialFree": 3,
+   "depth": 25,
+   "maxBlockers": 10
+  }
+ },
+ {
+  "id": 494,
+  "solution": "S t p q r u s v h g o y K M V Q P U x C B A f m l e d n j E k b J D a w T c O R N H L F G i z I",
+  "stats": {
+   "arrows": 48,
+   "initialFree": 3,
+   "depth": 23,
+   "maxBlockers": 15
+  }
+ },
+ {
+  "id": 495,
+  "solution": "i j k q r t E I h e g a m l o p u n s y B v w x A C b c f d D G H F z",
+  "stats": {
+   "arrows": 35,
+   "initialFree": 3,
+   "depth": 23,
+   "maxBlockers": 9
+  }
+ },
+ {
+  "id": 496,
+  "solution": "v w x y z A K a j s B C F G H I P Q R M T U S V o g h c n r k p m l q t O d J N L i e f b E D u",
+  "stats": {
+   "arrows": 48,
+   "initialFree": 2,
+   "depth": 27,
+   "maxBlockers": 14
+  }
+ },
+ {
+  "id": 497,
+  "solution": "s l p t u n T e o i r q g S h b v m j f d c a Q P D O K w L x E y G z R U k A C B J M N I H F",
+  "stats": {
+   "arrows": 47,
+   "initialFree": 3,
+   "depth": 26,
+   "maxBlockers": 13
+  }
+ },
+ {
+  "id": 498,
+  "solution": "S r m c s p f H B G e n k q u t v A C I K M P o g h x w J Q O y z D E F L j i l a b N R d",
+  "stats": {
+   "arrows": 45,
+   "initialFree": 3,
+   "depth": 22,
+   "maxBlockers": 11
+  }
+ },
+ {
+  "id": 499,
+  "solution": "v q r x y z A B N T V h j m p u w s t l g P Q k c W f L E e M S X C a D G H R U F J o I i d K b n O",
+  "stats": {
+   "arrows": 50,
+   "initialFree": 3,
+   "depth": 27,
+   "maxBlockers": 13
+  }
+ },
+ {
+  "id": 500,
+  "solution": "C E M K a0 g0 g f i o0 c0 q r0 m N f0 T h0 j0 l0 b0 n0 d0 L J H y b a l m0 k0 Y i0 U I G q0 Q t0 Z P V x s0 z X v R D c j p0 k n O r p e s t u o h W A S d e0 w B F",
+  "stats": {
+   "arrows": 72,
+   "initialFree": 4,
+   "depth": 36,
+   "maxBlockers": 15
+  }
  }
 ]

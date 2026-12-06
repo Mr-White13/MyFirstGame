@@ -468,6 +468,9 @@ function simulateRandomPlayer(level: LevelData): EstimatedMetrics {
       const chosen = free[Math.floor(random() * free.length)];
       grid.remove(chosen);
       remaining.splice(remaining.indexOf(chosen), 1);
+      // Its twin leaves with it.
+      const twin = chosen.twin === undefined ? -1 : remaining.findIndex((a) => a.id === chosen.twin);
+      if (twin >= 0) grid.remove(remaining.splice(twin, 1)[0]);
       moves++;
     }
     bottleneckSum += bottleneck;

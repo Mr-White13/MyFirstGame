@@ -1,0 +1,35 @@
+import { levelFromMap } from './levelMap';
+
+/** Level 420 — World 5, THE RIFT, a World 5 boss: portals, mirrors, bombs, armor (second pass: looser depth, score and CI floors), generated from tools/level-plan.json (seed 102004, attempt 13), score 79 (Very hard). */
+export default levelFromMap(
+  420,
+  [
+    'K   K   K   c0  c0  c0  c0  O   O   O   A   A   A   A   A   A>  C^  E   E>',
+    'G^  I^  K   K   K   K>  c0  O   M^  O   A   O^  E   E   Q   Q>  C   E   S^',
+    'G   I   /   Y   Y   c0  c0  O   M   O   O   O   /   E   Q   X   C   E   S',
+    'G   I   U<  U   Y   c0  c0  c0  c0  c0  W<  W   W   E   Q   Xv  C   E   S',
+    'G   I   I   Y<  Y   \\   Z^  a0< a0  c0  c0  c0  W   E   Q   @0  C   E   S',
+    'G   G   G   G   G   G   Z   Z   Z   Z   Z   c0  W   E   E   E   E   E   S',
+    'f0  f0  f0  f0  .   G   G   G   b0  b0> Z   c0v W   @1  W   W   W   d0^ S',
+    'f0  e0  e0> f0  f0  f0  f0> b0  b0  /   Z   @2  W   W   W   g0^ W   d0  S',
+    'f0  e0  l   l   l   l   l   b0  h0  h0  h0  h0  h0> g0  g0  g0  W   d0  d0',
+    'f0  e0  l   i0  i0  i0> l   b0  b0  b0  j0^ k0  k0  k0  k0> /   W   h   d0',
+    'a^  e0  l   i0  b<  b   l   /   c   c>  j0  f   f   f   f   d^  W   h   d0',
+    'a   #   l   i0  e^  b   l   v   c   j0  j0  f   g   g   f   d   h   h   d0',
+    'a   #   l   l   e   /   l   v   c   c   c   f   f>  g   d   d   h   d0  d0',
+    'a   j   j   l   e   e   l   v   v   v   g<  g   g   g   h<  h   h   @3  i^',
+    'a   a   jv  l   k^  e   l   l   l>  v   v   v   v   v   i   i   i   i   i',
+    'l   l   l   l   k   e   @0  m<  m   m   m   m   m   v   i   n<  n   n   o^',
+    'p   p   p   p>  k   k   k   k   k   k   m   m   m   v   i   q   q>  n   o',
+    'p   r<  r   r   s   s   s   s   /   s^  m   m   m   v   q   q   n   n   o',
+    'p   p   L   r   s   t<  t   s   s   s   #   x   #   v   q   n   n   u^  o',
+    'L   L   L   r   s   @3  x   x   x   x   x   x   #   vv  u   u   u   u   o',
+    'L   w<  w   r   x<  x   x   y   y   y   y   y>  V   V   V   o   o   o   o',
+    'L   B   w   r   N   N   @1  z   z   z   z>  J   V   V   V   o   P   P   P',
+    'L   Bv  w   r   N   F   F   F   F   F   F   J   V   V   V   o   P   D<  D',
+    'L   w   w   r   N   Fv  R   R   R   H<  H   J   J>  R   V   o   P   o   o',
+    'L   L>  \\   r   Nv  @2  R   T   R   R   R   R   R   R   V   o   P   P>  o',
+    'R<  R   R   R   R   R   R   T   T   T   T   T   T   T>  Vv  o   o   o   o',
+  ],
+  { revision: 1, name: 'THE RIFT', tier: 'very hard', curls: true, bombs: ['k', 'x', 'f0', 'j0'], armored: ['a', 'K', 'S', 'b0'] },
+);

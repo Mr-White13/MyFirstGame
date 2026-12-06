@@ -110,11 +110,11 @@ export interface FillOptions {
 }
 
 /** What the helpers need to know about the board: its size and its walls and mirrors. */
-type Board = Pick<LevelData, 'rows' | 'cols' | 'fixtures'>;
+export type Board = Pick<LevelData, 'rows' | 'cols' | 'fixtures'>;
 
 const lookups = new WeakMap<readonly Fixture[], FixtureLookup>();
 /** A fast fixture lookup for a board (cached per fixture list). */
-function lookupFor(b: Board): FixtureLookup | undefined {
+export function lookupFor(b: Board): FixtureLookup | undefined {
   const list = b.fixtures;
   if (!list || list.length === 0) return undefined;
   let lookup = lookups.get(list);
@@ -127,7 +127,7 @@ function lookupFor(b: Board): FixtureLookup | undefined {
 }
 
 /** The shape mask with the fixtures' cells taken out (undefined: the whole board). */
-function fillMask(o: FillOptions): readonly string[] | undefined {
+export function fillMask(o: FillOptions): readonly string[] | undefined {
   if (!o.fixtures || o.fixtures.length === 0) return o.mask;
   const taken = new Set(o.fixtures.map((x) => cellKey(x.cell)));
   return Array.from({ length: o.rows }, (_, r) =>
@@ -135,7 +135,7 @@ function fillMask(o: FillOptions): readonly string[] | undefined {
   );
 }
 
-type Path = readonly Cell[];
+export type Path = readonly Cell[];
 
 const DIRS: readonly Direction[] = ['up', 'down', 'left', 'right'];
 const SEARCH_ONLY = { lives: false } as const;
@@ -147,22 +147,13 @@ export function fillLevel(options: FillOptions): GenerateResult {
   const mask = fillMask(options);
   const area = mask ? mask.join('').split('#').length - 1 : options.rows * options.cols;
   const filled = (level: LevelData) => (coverage(level) * level.rows * level.cols) / area;
-  const scoreGap = (r: DifficultyReport) =>
-    r.score < options.minScore ? options.minScore - r.score : r.score > options.maxScore ? r.score - options.maxScore : 0;
-  const depthGap = (r: DifficultyReport) =>
-    options.depth ? Math.max(0, options.depth[0] - r.exact.depth, r.exact.depth - options.depth[1]) : 0;
-  const freeGap = (r: DifficultyReport) => Math.max(0, r.exact.initialFree - (options.maxInitialFree ?? Infinity));
-  // In percentage points, like the score.
-  const bottleneckGap = (r: DifficultyReport) => Math.max(0, r.estimated.averageFreeShare - (options.maxFreeShare ?? 1)) * 100;
-  const longRangeGap = (r: DifficultyReport) =>
-    Math.max(0, (options.minLongRangeShare ?? 0) - r.exact.longRangeBlocks / Math.max(1, r.exact.blockingRelations)) * 100;
-  const gapFor = (r: DifficultyReport) => scoreGap(r) + depthGap(r) * 2 + freeGap(r) * 2 + bottleneckGap(r) + longRangeGap(r);
+  const gapFor = (r: DifficultyReport) => targetGap(options, r);
   const allowCurls = (options.curlChance ?? 0) > 0;
   const tooShort = (level: LevelData) =>
     filled(level) * area < (options.minMeanLength ?? 0) * level.arrows.length ||
     level.arrows.filter((a) => a.cells.length < (options.minLength ?? 3)).length > (options.maxShortShare ?? 1) * level.arrows.length;
   const isNovel = (level: LevelData) => !options.avoid?.some((o) => layoutSimilarity(level, o) > (options.similarityLimit ?? 0.6));
-  let closest: { gap: number; score: number } | null = null;
+  let closest: { gap: number; score: number; depth: number } | null = null;
 
   for (let attempt = 0; attempt < attempts; attempt++) {
     const random = createRandom(mixSeed(options.seed, attempt, 0xf111));
@@ -191,14 +182,25 @@ export function fillLevel(options: FillOptions): GenerateResult {
     }
     const gap = gapFor(report);
     if (gap === 0) return { ok: true, level, report, attempt };
-    if (closest === null || gap < closest.gap) closest = { gap, score: report.score };
+    if (closest === null || gap < closest.gap) closest = { gap, score: report.score, depth: report.exact.depth };
   }
   return {
     ok: false,
-    reason: `no filled ${options.rows}×${options.cols} level scored ${options.minScore}–${options.maxScore} in ${attempts} attempts (closest score ${closest?.score ?? 'none'})`,
+    reason: `no filled ${options.rows}×${options.cols} level scored ${options.minScore}–${options.maxScore} in ${attempts} attempts (closest score ${closest?.score ?? 'none'}${closest ? `, depth ${closest.depth}` : ''})`,
     attempts,
     closestScore: closest?.score ?? null,
   };
+}
+
+/** How far a report is from the requested score, depth, opening, bottleneck and long blockers (0: on target). */
+export function targetGap(options: FillOptions, r: DifficultyReport): number {
+  const scoreGap = r.score < options.minScore ? options.minScore - r.score : r.score > options.maxScore ? r.score - options.maxScore : 0;
+  const depthGap = options.depth ? Math.max(0, options.depth[0] - r.exact.depth, r.exact.depth - options.depth[1]) : 0;
+  const freeGap = Math.max(0, r.exact.initialFree - (options.maxInitialFree ?? Infinity));
+  // In percentage points, like the score.
+  const bottleneckGap = Math.max(0, r.estimated.averageFreeShare - (options.maxFreeShare ?? 1)) * 100;
+  const longRangeGap = Math.max(0, (options.minLongRangeShare ?? 0) - r.exact.longRangeBlocks / Math.max(1, r.exact.blockingRelations)) * 100;
+  return scoreGap + depthGap * 2 + freeGap * 2 + bottleneckGap + longRangeGap;
 }
 
 /**
@@ -207,12 +209,12 @@ export function fillLevel(options: FillOptions): GenerateResult {
  * boards). Arrow order changes the simulated part of the score, so every
  * report is measured on this.
  */
-function asLoaded(level: LevelData, curls = false): LevelData {
+export function asLoaded(level: LevelData, curls = false): LevelData {
   return levelFromMap(level.id, levelToMap(level), { curls });
 }
 
 /** asLoaded with spiral and hook arrows allowed, or null if a curled arrow can't be traced back. */
-function loadedOrNull(level: LevelData): LevelData | null {
+export function loadedOrNull(level: LevelData): LevelData | null {
   try {
     return asLoaded(level, true);
   } catch {
@@ -319,7 +321,7 @@ function consolidate(arrows: ArrowData[], o: FillOptions, minLength: number, max
  * the most constrained neighbour (ties broken randomly, turns by chance), so
  * corners and narrow gaps are used up first and few cells are stranded.
  */
-function partition(
+export function partition(
   random: Random,
   rows: number,
   cols: number,
@@ -392,7 +394,7 @@ function partition(
 }
 
 /** Joins paths shorter than `minLength` onto a neighbouring path's end where the result stays a clean path. */
-function mergeShort(paths: Path[], minLength: number, maxLength: number, maxTurns: number): void {
+export function mergeShort(paths: Path[], minLength: number, maxLength: number, maxTurns: number): void {
   for (let changed = true; changed; ) {
     changed = false;
     for (let i = 0; i < paths.length && !changed; i++) {
@@ -416,7 +418,7 @@ function mergeShort(paths: Path[], minLength: number, maxLength: number, maxTurn
  * and attach the cell to one of the halves, so the board stays fully covered
  * with clean paths of at least 2 cells.
  */
-function absorbSingles(paths: Path[]): void {
+export function absorbSingles(paths: Path[]): void {
   const adjacent = (x: Cell, y: Cell) => Math.abs(x.row - y.row) + Math.abs(x.col - y.col) === 1;
   for (let i = paths.length - 1; i >= 0; i--) {
     if (paths[i].length !== 1) continue;
@@ -462,13 +464,13 @@ function countPathTurns(path: Path): number {
 }
 
 /** Two halves of a path, split near the middle. */
-function splitPath(path: Path): [Path, Path] {
+export function splitPath(path: Path): [Path, Path] {
   const cut = Math.ceil(path.length / 2);
   return [path.slice(0, cut), path.slice(cut)];
 }
 
 /** The arrows a path can become: a head at either end that doesn't point back into its own body. */
-function orientations(path: Path, b: Board): ArrowData[] {
+export function orientations(path: Path, b: Board): ArrowData[] {
   if (path.length < 2) return [];
   const out: ArrowData[] = [];
   for (const cells of [path, [...path].reverse()]) {

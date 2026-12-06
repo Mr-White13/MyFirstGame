@@ -399,6 +399,106 @@ import level397 from './level397';
 import level398 from './level398';
 import level399 from './level399';
 import level400 from './level400';
+import level401 from './level401';
+import level402 from './level402';
+import level403 from './level403';
+import level404 from './level404';
+import level405 from './level405';
+import level406 from './level406';
+import level407 from './level407';
+import level408 from './level408';
+import level409 from './level409';
+import level410 from './level410';
+import level411 from './level411';
+import level412 from './level412';
+import level413 from './level413';
+import level414 from './level414';
+import level415 from './level415';
+import level416 from './level416';
+import level417 from './level417';
+import level418 from './level418';
+import level419 from './level419';
+import level420 from './level420';
+import level421 from './level421';
+import level422 from './level422';
+import level423 from './level423';
+import level424 from './level424';
+import level425 from './level425';
+import level426 from './level426';
+import level427 from './level427';
+import level428 from './level428';
+import level429 from './level429';
+import level430 from './level430';
+import level431 from './level431';
+import level432 from './level432';
+import level433 from './level433';
+import level434 from './level434';
+import level435 from './level435';
+import level436 from './level436';
+import level437 from './level437';
+import level438 from './level438';
+import level439 from './level439';
+import level440 from './level440';
+import level441 from './level441';
+import level442 from './level442';
+import level443 from './level443';
+import level444 from './level444';
+import level445 from './level445';
+import level446 from './level446';
+import level447 from './level447';
+import level448 from './level448';
+import level449 from './level449';
+import level450 from './level450';
+import level451 from './level451';
+import level452 from './level452';
+import level453 from './level453';
+import level454 from './level454';
+import level455 from './level455';
+import level456 from './level456';
+import level457 from './level457';
+import level458 from './level458';
+import level459 from './level459';
+import level460 from './level460';
+import level461 from './level461';
+import level462 from './level462';
+import level463 from './level463';
+import level464 from './level464';
+import level465 from './level465';
+import level466 from './level466';
+import level467 from './level467';
+import level468 from './level468';
+import level469 from './level469';
+import level470 from './level470';
+import level471 from './level471';
+import level472 from './level472';
+import level473 from './level473';
+import level474 from './level474';
+import level475 from './level475';
+import level476 from './level476';
+import level477 from './level477';
+import level478 from './level478';
+import level479 from './level479';
+import level480 from './level480';
+import level481 from './level481';
+import level482 from './level482';
+import level483 from './level483';
+import level484 from './level484';
+import level485 from './level485';
+import level486 from './level486';
+import level487 from './level487';
+import level488 from './level488';
+import level489 from './level489';
+import level490 from './level490';
+import level491 from './level491';
+import level492 from './level492';
+import level493 from './level493';
+import level494 from './level494';
+import level495 from './level495';
+import level496 from './level496';
+import level497 from './level497';
+import level498 from './level498';
+import level499 from './level499';
+import level500 from './level500';
 
 /**
  * Every playable level, in play order: 400 levels in twenty chapters of 20
@@ -832,6 +932,106 @@ export const LEVELS: readonly LevelData[] = [
   level398,
   level399,
   level400,
+  level401,
+  level402,
+  level403,
+  level404,
+  level405,
+  level406,
+  level407,
+  level408,
+  level409,
+  level410,
+  level411,
+  level412,
+  level413,
+  level414,
+  level415,
+  level416,
+  level417,
+  level418,
+  level419,
+  level420,
+  level421,
+  level422,
+  level423,
+  level424,
+  level425,
+  level426,
+  level427,
+  level428,
+  level429,
+  level430,
+  level431,
+  level432,
+  level433,
+  level434,
+  level435,
+  level436,
+  level437,
+  level438,
+  level439,
+  level440,
+  level441,
+  level442,
+  level443,
+  level444,
+  level445,
+  level446,
+  level447,
+  level448,
+  level449,
+  level450,
+  level451,
+  level452,
+  level453,
+  level454,
+  level455,
+  level456,
+  level457,
+  level458,
+  level459,
+  level460,
+  level461,
+  level462,
+  level463,
+  level464,
+  level465,
+  level466,
+  level467,
+  level468,
+  level469,
+  level470,
+  level471,
+  level472,
+  level473,
+  level474,
+  level475,
+  level476,
+  level477,
+  level478,
+  level479,
+  level480,
+  level481,
+  level482,
+  level483,
+  level484,
+  level485,
+  level486,
+  level487,
+  level488,
+  level489,
+  level490,
+  level491,
+  level492,
+  level493,
+  level494,
+  level495,
+  level496,
+  level497,
+  level498,
+  level499,
+  level500,
 ];
 
 export const LEVEL_COUNT = LEVELS.length;

@@ -44,11 +44,12 @@ import { Grid } from '../src/core/Grid';
 import { traceExit } from '../src/core/PathChecker';
 import { createRandom, mixSeed, randomInt } from '../src/core/random';
 import type { Fixture, LevelData } from '../src/core/types';
-import { fillLevel } from '../src/levelgen/fillLevel';
+import { fillLevel, type FillOptions } from '../src/levelgen/fillLevel';
+import { peelLevel } from '../src/levelgen/peelLevel';
 import { generateLevel, isSelfTouching, layoutSimilarity } from '../src/levelgen/generateLevel';
 import { LEVELS } from '../src/levels';
 import { arrowLabel, levelToMap } from '../src/levels/levelMap';
-import { analyzeCore, withArmor, withBombs, withCore, withLocks } from '../src/core/solver';
+import { analyzeCore, withArmor, withBombs, withCore, withLocks, withTwins } from '../src/core/solver';
 import { RELEASED_LEVELS, complexityIndex, complexityTarget } from '../src/core/complexity';
 import { shapeMask } from './shapes';
 
@@ -185,7 +186,13 @@ function analyze(args: Args): void {
   if (args.json) {
     const data = LEVELS.map((l) => {
       const report = analyzeDifficulty(l);
-      return { id: l.id, rows: l.rows, cols: l.cols, ...report, complexity: complexityIndex(l, report) };
+      return {
+        id: l.id,
+        rows: l.rows,
+        cols: l.cols,
+        ...report,
+        complexity: complexityIndex(l, report),
+      };
     });
     console.log(JSON.stringify(data, null, 2));
     return;
@@ -242,6 +249,8 @@ interface FileOptions {
   /** Map labels of bomb and armoured arrows (see levelFromMap). */
   readonly bombs?: readonly string[];
   readonly armored?: readonly string[];
+  /** Twin pairs as map labels (see levelFromMap). */
+  readonly twins?: readonly (readonly [string, string])[];
 }
 
 /** ", core route N/M (P%)" for a Core Arrow level, else empty. */
@@ -255,6 +264,17 @@ function lockLabels(level: LevelData): Record<string, string> | undefined {
   const label = new Map(level.arrows.map((a, i) => [a.id, arrowLabel(i)] as const));
   const locks = level.arrows.filter((a) => a.lockedBy !== undefined).map((a) => [label.get(a.id)!, label.get(a.lockedBy!)!] as const);
   return locks.length > 0 ? Object.fromEntries(locks) : undefined;
+}
+
+/** Twin pairs as map labels, each pair once; undefined if none. */
+function twinLabels(level: LevelData): [string, string][] | undefined {
+  const label = new Map(level.arrows.map((a, i) => [a.id, arrowLabel(i)] as const));
+  const pairs = level.arrows.flatMap((a, i) => {
+    if (a.twin === undefined) return [];
+    const j = level.arrows.findIndex((b) => b.id === a.twin);
+    return i < j ? [[label.get(a.id)!, label.get(a.twin)!] as [string, string]] : [];
+  });
+  return pairs.length > 0 ? pairs : undefined;
 }
 
 /** Map labels (as levelToMap labels the arrows) of the arrows with `flag` set; undefined if none. */
@@ -283,6 +303,7 @@ function levelFile(level: LevelData, note: string, o: FileOptions = {}): string 
     o.core === undefined ? '' : `core: '${o.core}'`,
     o.bombs === undefined ? '' : `bombs: [${o.bombs.map((b) => `'${b}'`).join(', ')}]`,
     o.armored === undefined ? '' : `armored: [${o.armored.map((b) => `'${b}'`).join(', ')}]`,
+    o.twins === undefined ? '' : `twins: [${o.twins.map(([a, b]) => `['${a}', '${b}']`).join(', ')}]`,
     o.locks === undefined ? '' : `locks: { ${Object.entries(o.locks).map(([lock, key]) => `${lock}: '${key}'`).join(', ')} }`,
   ].filter(Boolean);
   if (options.length === 0) {
@@ -381,6 +402,15 @@ interface PlanEntry {
    * with paths first, then made solvable. Gives near-full coverage.
    */
   readonly fill?: boolean;
+  /**
+   * With `fill`: choose the heads in solving order instead of repairing
+   * random ones (levelgen/peelLevel.ts). Solvable by construction and much
+   * faster on big, deep boards; mechanics and the CI are checked on every
+   * candidate on target, so a seed doesn't end on its first miss.
+   */
+  readonly peel?: boolean;
+  /** Peel mode: head orders tried per partition (peelLevel variants; default 12). */
+  readonly variants?: number;
   /** Fill mode: lowest accepted share of covered cells (default 0.97). */
   readonly minCoverage?: number;
   /** Fill mode: lowest accepted average arrow length. */
@@ -426,6 +456,12 @@ interface PlanEntry {
   readonly walls?: number;
   /** Lowest share of arrows whose way out a mirror turns; seeds below it are skipped. */
   readonly minTurnedShare?: number;
+  /** Portal pairs placed at random from the seed (see planFixtures). */
+  readonly portals?: number;
+  /** Lowest share of arrows whose way out runs through a portal; seeds below it are skipped. */
+  readonly minPortalShare?: number;
+  /** Twin pairs added after generating (see solver withTwins); seeds where they don't fit are skipped. */
+  readonly twins?: number;
   /** Lock pairs added after generating (see solver withLocks); seeds where they don't fit are skipped. */
   readonly locks?: number;
   /** Bomb arrows marked after generating (see solver withBombs). */
@@ -441,7 +477,12 @@ interface PlanEntry {
   readonly note?: string;
 }
 
-type Made = { level: LevelData; report: DifficultyReport; seed: number; attempt: number };
+type Made = {
+  level: LevelData;
+  report: DifficultyReport;
+  seed: number;
+  attempt: number;
+};
 
 function entrySize(entry: PlanEntry): { rows: number; cols: number } {
   const rows = entry.rows ?? entry.size ?? fail(`Level ${entry.id}: no rows/size`);
@@ -456,7 +497,7 @@ function entrySize(entry: PlanEntry): { rows: number; cols: number } {
  * cell each with a random slope, walls as short bars of 1–3 cells.
  */
 function planFixtures(entry: PlanEntry, rows: number, cols: number, seed: number): Fixture[] | undefined {
-  if (!entry.walls && !entry.mirrors) return undefined;
+  if (!entry.walls && !entry.mirrors && !entry.portals) return undefined;
   const random = createRandom(mixSeed(seed, 0xf1c7));
   const mask = entry.shape === undefined ? undefined : shapeMask(entry.shape, rows, cols);
   const out: Fixture[] = [];
@@ -471,8 +512,31 @@ function planFixtures(entry: PlanEntry, rows: number, cols: number, seed: number
       const r = randomInt(random, 1, rows - 2);
       const c = randomInt(random, 1, cols - 2);
       if (!inside(r, c) || crowded(r, c)) continue;
-      out.push({ kind: 'mirror', cell: { row: r, col: c }, slope: random() < 0.5 ? '/' : '\\' });
+      out.push({
+        kind: 'mirror',
+        cell: { row: r, col: c },
+        slope: random() < 0.5 ? '/' : '\\',
+      });
       taken.add(`${r},${c}`);
+      break;
+    }
+  }
+  // Portals: the two cells of a pair far apart, so the jump matters.
+  const far = Math.max(3, Math.floor((rows + cols) / 3));
+  for (let i = 0; i < (entry.portals ?? 0); i++) {
+    for (let tries = 0; tries < 800; tries++) {
+      const a = {
+        row: randomInt(random, 1, rows - 2),
+        col: randomInt(random, 1, cols - 2),
+      };
+      const b = {
+        row: randomInt(random, 1, rows - 2),
+        col: randomInt(random, 1, cols - 2),
+      };
+      if (Math.abs(a.row - b.row) + Math.abs(a.col - b.col) < far) continue;
+      if (!inside(a.row, a.col) || !inside(b.row, b.col) || crowded(a.row, a.col) || crowded(b.row, b.col)) continue;
+      out.push({ kind: 'portal', cell: a, to: b }, { kind: 'portal', cell: b, to: a });
+      taken.add(`${a.row},${a.col}`).add(`${b.row},${b.col}`);
       break;
     }
   }
@@ -498,35 +562,51 @@ function planFixtures(entry: PlanEntry, rows: number, cols: number, seed: number
 function trySeed(entry: PlanEntry, seed: number, known: readonly LevelData[]): Made | string {
   const { rows, cols } = entrySize(entry);
   const avoid = known.filter((l) => l.id !== entry.id);
+  const finish = (level: LevelData, report: DifficultyReport) => finishLevel(entry, seed, level, report);
+  const fillOptions = (): FillOptions => ({
+    rows,
+    cols,
+    minScore: entry.score[0],
+    maxScore: entry.score[1],
+    seed,
+    id: entry.id,
+    depth: entry.depth,
+    maxInitialFree: entry.maxFree,
+    minLength: entry.minLength,
+    maxLength: entry.length,
+    maxTurns: entry.turns,
+    turnChance: entry.bend,
+    minCoverage: entry.minCoverage,
+    minMeanLength: entry.minMeanLength,
+    maxShortShare: entry.maxShortShare,
+    maxStraight: entry.maxStraight,
+    attempts: entry.attempts,
+    repairRounds: entry.repairRounds,
+    deepenSteps: entry.deepen,
+    refineSteps: entry.refineSteps,
+    curlChance: entry.curl,
+    maxFreeShare: entry.maxFreeShare,
+    minLongRangeShare: entry.minLongRange,
+    mask: entry.shape === undefined ? undefined : shapeMask(entry.shape, rows, cols),
+    fixtures: planFixtures(entry, rows, cols, seed),
+    avoid,
+  });
+  if (entry.fill && entry.peel) {
+    const peeled = peelLevel({
+      ...fillOptions(),
+      variants: entry.variants,
+      finish,
+    });
+    if (!peeled.ok) return `failed (${peeled.reason})`;
+    return {
+      level: peeled.level,
+      report: peeled.report,
+      seed,
+      attempt: peeled.attempt,
+    };
+  }
   const result = entry.fill
-    ? fillLevel({
-        rows,
-        cols,
-        minScore: entry.score[0],
-        maxScore: entry.score[1],
-        seed,
-        id: entry.id,
-        depth: entry.depth,
-        maxInitialFree: entry.maxFree,
-        minLength: entry.minLength,
-        maxLength: entry.length,
-        maxTurns: entry.turns,
-        turnChance: entry.bend,
-        minCoverage: entry.minCoverage,
-        minMeanLength: entry.minMeanLength,
-        maxShortShare: entry.maxShortShare,
-        maxStraight: entry.maxStraight,
-        attempts: entry.attempts,
-        repairRounds: entry.repairRounds,
-        deepenSteps: entry.deepen,
-        refineSteps: entry.refineSteps,
-        curlChance: entry.curl,
-        maxFreeShare: entry.maxFreeShare,
-        minLongRangeShare: entry.minLongRange,
-        mask: entry.shape === undefined ? undefined : shapeMask(entry.shape, rows, cols),
-        fixtures: planFixtures(entry, rows, cols, seed),
-        avoid,
-      })
+    ? fillLevel(fillOptions())
     : generateLevel({
         rows,
         cols,
@@ -548,13 +628,23 @@ function trySeed(entry: PlanEntry, seed: number, known: readonly LevelData[]): M
         maxEmptySquare: entry.maxEmptySquare,
       });
   if (!result.ok) return `failed (${result.reason.split('. Try')[0]})`;
-  const depth = result.report.exact.depth;
+  const done = finish(result.level, result.report);
+  return typeof done === 'string' ? done : { ...done, seed, attempt: result.attempt };
+}
+
+/** The plan entry's checks and mechanics on a generated level: the finished level and its report, or why it is rejected. */
+function finishLevel(entry: PlanEntry, seed: number, generated: LevelData, generatedReport: DifficultyReport): { level: LevelData; report: DifficultyReport } | string {
+  const depth = generatedReport.exact.depth;
   if (entry.depth && (depth < entry.depth[0] || depth > entry.depth[1])) return `depth ${depth} outside ${entry.depth.join('–')}`;
   if (entry.minTurnedShare !== undefined) {
-    const share = turnedShare(result.level);
+    const share = turnedShare(generated);
     if (share < entry.minTurnedShare) return `only ${Math.round(share * 100)}% of arrows turned by a mirror (wanted ${Math.round(entry.minTurnedShare * 100)}%)`;
   }
-  let level = result.level;
+  if (entry.minPortalShare !== undefined) {
+    const share = portalShare(generated);
+    if (share < entry.minPortalShare) return `only ${Math.round(share * 100)}% of arrows go through a portal (wanted ${Math.round(entry.minPortalShare * 100)}%)`;
+  }
+  let level = generated;
   if (entry.locks) {
     const locked = withLocks(level, entry.locks, createRandom(mixSeed(seed, 0x10c5)));
     if (!locked) return `has no room for ${entry.locks} lock pairs`;
@@ -566,23 +656,37 @@ function trySeed(entry: PlanEntry, seed: number, known: readonly LevelData[]): M
     if (!cored) return `has no arrow buried ${entry.core.join('–')}`;
     level = cored;
   }
+  // Twins after the core and locks: a twin carries no other marker.
+  if (entry.twins) {
+    const twinned = withTwins(level, entry.twins, createRandom(mixSeed(seed, 0x7a1)));
+    if (!twinned) return `has no room for ${entry.twins} twin pairs`;
+    level = twinned;
+  }
   if (entry.bombs) level = withBombs(level, entry.bombs, createRandom(mixSeed(seed, 0xb0b)));
   if (entry.armor) level = withArmor(level, entry.armor, createRandom(mixSeed(seed, 0xa4a)));
   // Locks change the solve: measure the level as it will be played.
-  const report = entry.locks || entry.bombs ? analyzeDifficulty(level, { lives: false }) : result.report;
+  const report = entry.locks || entry.bombs || entry.twins ? analyzeDifficulty(level, { lives: false }) : generatedReport;
   if (entry.ci) {
     // Measured as it will be played: the entry's lives are written into the file later.
     const ci = complexityIndex({ ...level, lives: entry.lives }, report).value;
     if (ci < entry.ci[0] || ci > entry.ci[1]) return `CI ${ci.toFixed(1)} outside ${entry.ci.join('–')}`;
   }
-  return { level, report, seed, attempt: result.attempt };
+  return { level, report };
+}
+
+/** Share of a level's arrows whose way out runs through at least one portal. */
+function portalShare(level: LevelData): number {
+  if (!level.fixtures?.some((f) => f.kind === 'portal') || level.arrows.length === 0) return 0;
+  const grid = new Grid(level.rows, level.cols, level.fixtures);
+  const through = level.arrows.filter((a) => traceExit(headOf(a), a.direction, level.rows, level.cols, (c) => grid.fixtureAt(c)).turns.some((t) => t.to));
+  return through.length / level.arrows.length;
 }
 
 /** Share of a level's arrows whose way out is turned by at least one mirror. */
 function turnedShare(level: LevelData): number {
   if (!level.fixtures?.length || level.arrows.length === 0) return 0;
   const grid = new Grid(level.rows, level.cols, level.fixtures);
-  const turned = level.arrows.filter((a) => traceExit(headOf(a), a.direction, level.rows, level.cols, (c) => grid.fixtureAt(c)).turns.length > 0);
+  const turned = level.arrows.filter((a) => traceExit(headOf(a), a.direction, level.rows, level.cols, (c) => grid.fixtureAt(c)).turns.some((t) => !t.to));
   return turned.length / level.arrows.length;
 }
 
@@ -602,7 +706,7 @@ function seedWorker(args: Args): void {
  * the first seed in plan order that makes a level, so the result is the same
  * as trying them one after another, only sooner.
  */
-async function seedsInParallel(entry: PlanEntry, file: string, known: readonly LevelData[], workers: number): Promise<Made | null> {
+async function seedsInParallel(entry: PlanEntry, file: string, known: readonly LevelData[], workers: number, seedMinutes = 0): Promise<Made | null> {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), `level${entry.id}-`));
   const knownFile = path.join(dir, 'known.json');
   fs.writeFileSync(knownFile, JSON.stringify(known.filter((l) => !LEVELS.includes(l))));
@@ -636,6 +740,9 @@ async function seedsInParallel(entry: PlanEntry, file: string, known: readonly L
           const out = path.join(dir, `seed-${index}.json`);
           const child = spawn(process.execPath, [process.argv[1], 'seed', '--plan', file, '--id', String(entry.id), '--seed', String(entry.seeds[index]), '--out', out, '--known', knownFile], { stdio: 'inherit' });
           running.set(index, child);
+          // --seed-minutes: a seed that runs longer is stopped and counts as failed, so one slow seed can't hold up a level.
+          const limit = seedMinutes > 0 ? setTimeout(() => child.kill(), seedMinutes * 60_000) : undefined;
+          child.on('exit', () => clearTimeout(limit));
           child.on('error', reject);
           child.on('exit', () => {
             running.delete(index);
@@ -662,6 +769,7 @@ async function plan(args: Args): Promise<void> {
   const entries = JSON.parse(fs.readFileSync(file, 'utf8')) as PlanEntry[];
   const force = args.force === true;
   const workers = num(args, 'workers', 1);
+  const keepGoing = args['keep-going'] === true;
   const only = typeof args.only === 'string' ? new Set(args.only.split(',').map(Number)) : null;
   const known: LevelData[] = [...LEVELS];
   for (const entry of entries) {
@@ -679,7 +787,7 @@ async function plan(args: Args): Promise<void> {
     const started = Date.now();
     let made: Made | null = null;
     if (workers > 1) {
-      made = await seedsInParallel(entry, file, known, workers);
+      made = await seedsInParallel(entry, file, known, workers, num(args, 'seed-minutes', 0));
     } else {
       for (const seed of entry.seeds) {
         const result = trySeed(entry, seed, known);
@@ -690,17 +798,25 @@ async function plan(args: Args): Promise<void> {
         console.log(`Level ${entry.id}: seed ${seed} ${result}`);
       }
     }
-    if (!made) fail(`Level ${entry.id}: no seed produced a level; adjust the plan`);
+    if (!made) {
+      // --keep-going: report it and go on with the next entry (rerun it later with --only).
+      if (keepGoing) {
+        console.log(`✖ Level ${entry.id}: no seed produced a level; adjust the plan`);
+        continue;
+      }
+      fail(`Level ${entry.id}: no seed produced a level; adjust the plan`);
+    }
     const { level, report, seed, attempt } = made;
     const stale = known.findIndex((l) => l.id === level.id);
     if (stale >= 0) known.splice(stale, 1); // later entries must differ from the new layout, not the old one
     known.push(level);
     const note = `${entry.note ? `${entry.note}, ` : ''}generated from tools/level-plan.json (seed ${seed}, attempt ${attempt}), score ${report.score} (${report.category}).`;
     if (fs.existsSync(target) && !force) fail(`${target} already exists; use --force to replace it`);
-    fs.writeFileSync(target, levelFile(level, note, { revision: entry.revision, name: entry.name, outline: entry.shape !== undefined, tier: entry.tier, lives: entry.lives, curls: level.arrows.some((a) => isSelfTouching(a.cells)), core: coreLabel(level), locks: lockLabels(level), bombs: flaggedLabels(level, 'bomb'), armored: flaggedLabels(level, 'armored') }));
-    const turned = level.fixtures?.length ? `, ${level.fixtures.length} fixtures, ${Math.round(turnedShare(level) * 100)}% of arrows turned` : '';
+    fs.writeFileSync(target, levelFile(level, note, { revision: entry.revision, name: entry.name, outline: entry.shape !== undefined, tier: entry.tier, lives: entry.lives, curls: level.arrows.some((a) => isSelfTouching(a.cells)), core: coreLabel(level), locks: lockLabels(level), bombs: flaggedLabels(level, 'bomb'), armored: flaggedLabels(level, 'armored'), twins: twinLabels(level) }));
+    const turned = level.fixtures?.length ? `, ${level.fixtures.length} fixtures, ${Math.round(turnedShare(level) * 100)}% of arrows turned, ${Math.round(portalShare(level) * 100)}% through a portal` : '';
+    const twins = level.arrows.filter((a) => a.twin !== undefined).length / 2;
     console.log(
-      `Level ${entry.id}: ${rows}×${cols}, ${level.arrows.length} arrows, score ${report.score}, CI ${complexityIndex(level, report).value.toFixed(1)}, depth ${report.exact.depth}, free ${report.exact.initialFree}, density ${Math.round(report.exact.density * 100)}%, mean length ${report.exact.meanLength.toFixed(1)}, empty square ${report.exact.largestEmptySquare}${coreNote(level)}${turned} (${((Date.now() - started) / 1000).toFixed(1)} s) → ${path.relative(process.cwd(), target)}`,
+      `Level ${entry.id}: ${rows}×${cols}, ${level.arrows.length} arrows, score ${report.score}, CI ${complexityIndex(level, report).value.toFixed(1)}, depth ${report.exact.depth}, free ${report.exact.initialFree}, density ${Math.round(report.exact.density * 100)}%, mean length ${report.exact.meanLength.toFixed(1)}, empty square ${report.exact.largestEmptySquare}${coreNote(level)}${turned}${twins > 0 ? `, ${twins} twin pairs` : ''} (${((Date.now() - started) / 1000).toFixed(1)} s) → ${path.relative(process.cwd(), target)}`,
     );
   }
 }

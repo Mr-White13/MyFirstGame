@@ -1,0 +1,35 @@
+import { levelFromMap } from './levelMap';
+
+/** Level 460 — World 5, THE SINGULARITY, a World 5 boss: twins, portals, core, bombs, generated from tools/level-plan.json (seed 55901, attempt 13), score 80 (Very hard). */
+export default levelFromMap(
+  460,
+  [
+    'A^  C   C   C   C   C   C   C   C>  E   E   E   E   E   E>  U   U   r   X',
+    'A   C   G<  G   G   G   G   G   @0  E   I<  I   I   I   K   K>  U   r   X',
+    'C   C   M<  M   M   @1  O^  G   .   E   E   E   E   I   K   U   U   r   X',
+    'C   Q<  Q   Q   Q   O   O   G   .   I   I   I   I   I   K   U   .   r   X',
+    'S   S   S   S>  Q   O   @2  G   .   K   K   K   K   K   K   U   U>  r   X',
+    'S   Z   V   V>  Q   O   W^  G   K   K   G   G   G   G   G   G   r   r   Xv',
+    'Y^  Zv  V   Y   Q   O   W   G   G   G   G   a0< a0  a0  a0  @3  r   b0< b0',
+    'Y   Y   Y   Y   Q   O   W   W   W   a0  c0< c0  c0  c0  a0  c   r   d0^ b0',
+    'Q   Q   Q   Q   Q   O   O   e0^ W   a0  a0  a0  a0  a0  a0  c   r   d0  b0',
+    'Q   b   b   b   b   b   O   e0  d   d   d   d   d   f0^ c   c   r   r   b0',
+    'Q   b   g0  g0> h0^ b   O   e0  i0  i0  i0  i0> d   f0  c   j0  @1  r   r',
+    'Q   h0  h0  h0  h0  b   O   e0  i0  e   d   d   d   f0  c   j0  j0> a^  r',
+    'Q   b<  b   b   b   b   O   c^  i0  e   dv  e   e>  f0  c   g   a   a   r',
+    'Q   Q   Q   f<  f   O   O   c   i0  e   e   e   f0  f0  c   g   g   g>  r',
+    'L   @3  Q   Q   f   O   f   c   i0  i0  c   c   c   c   c   j   j   j   r',
+    'L   L   u   u   f   f   f   c   c   c   c   h<  h   h   h   h   @2  j   r',
+    'i^  L   u   o   o   o   o   o   m   m   m   m   q   n   n   n   n   jv  r',
+    'i   L   u   o   p   p   p   p   m   q   q   q   q   n   k   k>  n   t   r',
+    'i   L   u   o   p   l^  m<  m   m   q   n<  n   n   n   k   n   n   t   r',
+    'i   L   u   ov  pv  l   l   l   l   q   q   q   q>  t   t   t   t   t   rv',
+    'L   L   u   u   u   u   u   u   l   s<  s   t<  t   t   T   T   T   T   T',
+    'L   y   y   y   y   y   y   uv  l   F   s   H   H   H   H   H   H   J   T',
+    'L   x   x   x   x   x   y   P   P   F   s   H   v<  v   v   v   H   J   T',
+    'L   w^  B   x   x   xv  yv  P   @0  F   s   z   z   z   z   z>  H   J   T',
+    'L   w   B   B   B   B>  N   P   D^  F   F   F   F>  D   D   D   Hv  Jv  T',
+    'Lv  N<  N   N   N   N   N   Pv  D   D   D   D   D   D   R<  R   R   R   Tv',
+  ],
+  { revision: 1, name: 'THE SINGULARITY', tier: 'very hard', curls: true, core: 'Z', bombs: ['q', 'B', 'F', 'h0'], twins: [['a', 'Y'], ['h', 'M'], ['i', 'K'], ['v', 'j0'], ['z', 'S']] },
+);

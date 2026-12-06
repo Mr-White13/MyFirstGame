@@ -60,13 +60,43 @@ export class MeasuredPolyline {
   /** Distance along the line at each point (cumulative[0] = 0). */
   private readonly cumulative: number[];
   readonly length: number;
+  /**
+   * Distances where the line jumps (a portal): nothing is travelled or drawn
+   * between the point before and the point after, in increasing order.
+   */
+  readonly jumps: readonly number[];
 
-  constructor(readonly points: readonly Point[]) {
+  /** `jumps`: indices i whose segment from point i - 1 is a jump (measured as zero length). */
+  constructor(
+    readonly points: readonly Point[],
+    jumps: ReadonlySet<number> = NO_JUMPS,
+  ) {
     this.cumulative = [0];
+    const at: number[] = [];
     for (let i = 1; i < points.length; i++) {
-      this.cumulative.push(this.cumulative[i - 1] + Math.hypot(points[i].x - points[i - 1].x, points[i].y - points[i - 1].y));
+      const jump = jumps.has(i);
+      this.cumulative.push(this.cumulative[i - 1] + (jump ? 0 : Math.hypot(points[i].x - points[i - 1].x, points[i].y - points[i - 1].y)));
+      if (jump) at.push(this.cumulative[i]);
     }
     this.length = this.cumulative[this.cumulative.length - 1] ?? 0;
+    this.jumps = at;
+  }
+
+  /**
+   * [from, to] cut at every jump inside it, as consecutive ranges: draw each
+   * one with sliceInto. A single range when the line has no jump there. A
+   * range after a jump starts a hair past it, so it starts at the far side.
+   */
+  pieces(from: number, to: number): [number, number][] {
+    const out: [number, number][] = [];
+    let a = from;
+    for (const d of this.jumps) {
+      if (d <= a || d >= to) continue;
+      out.push([a, d]);
+      a = d + JUMP_EPSILON;
+    }
+    out.push([a, to]);
+    return out;
   }
 
   /** Index of the segment containing distance `d` (clamped to the line). */
@@ -128,6 +158,10 @@ export class MeasuredPolyline {
     return write(out, n, a.x + (b.x - a.x) * t, a.y + (b.y - a.y) * t);
   }
 }
+
+const NO_JUMPS: ReadonlySet<number> = new Set();
+/** How far past a jump the next piece starts, so it is measured on the far side. */
+const JUMP_EPSILON = 1e-6;
 
 /** Sets out[n] (reusing the object, or adding one) and returns n + 1. */
 function write(out: MutablePoint[], n: number, x: number, y: number): number {

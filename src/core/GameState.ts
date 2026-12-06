@@ -10,6 +10,7 @@ import {
   STREAK_TAPS,
   STREAK_WINDOW_MS,
   type ArrowData,
+  type Cell,
   type Fixture,
   type GameSnapshot,
   type LevelData,
@@ -91,6 +92,13 @@ export interface GameStateOptions {
  *   clear way out only cracks the armour (result `cracked`; no life lost, the
  *   streak untouched); the next tap clears it. Chain releases and blasts
  *   ignore armour; the streak bonus never takes an uncracked armoured arrow.
+ * - Twins (ArrowData.twin): tapping either sends both off together; both
+ *   ways out must be clear (see checkExitPath), else the tapped one is
+ *   blocked. A red twin is released by the chain rule with its twin. The
+ *   twin's departure counts in `autoClears`; the streak bonus never takes a
+ *   twin, and a bomb that destroys one destroys both.
+ * - Portals (Fixture 'portal'): an arrow's way out continues from the
+ *   paired portal, in the same direction (see traceExit).
  * - The level is won when the board is empty and lost when lives reach 0.
  * - Continue (a rewarded ad on Game Over): revive() makes a lost level
  *   playable again with one life. restoreLife() gives back one lost life
@@ -350,6 +358,8 @@ export class GameState {
     this.remove(arrow);
     if (!this.replaying) this.removeListeners.forEach((l) => l(arrow, false));
     this.directClears++;
+    const twin = this.removeTwin(arrow, check.twinPath);
+    if (twin) this.autoClears++;
     // Rolling window: keep the taps of the last STREAK_WINDOW_MS, at most STREAK_TAPS of them.
     this.tapTimes = this.tapTimes.filter((t) => at - t <= STREAK_WINDOW_MS);
     this.tapTimes.push(at);
@@ -375,7 +385,7 @@ export class GameState {
     this.coreClears += collapse.length;
     if (this.arrows.size === 0) this.status = 'won';
     this.emit();
-    return { kind: 'cleared', arrowId, exitPath: check.path, chain, bonus, bonusChain, collapse, blast, won: this.status === 'won' };
+    return { kind: 'cleared', arrowId, exitPath: check.path, twin, chain, bonus, bonusChain, collapse, blast, won: this.status === 'won' };
   }
 
   snapshot(): GameSnapshot {
@@ -455,7 +465,27 @@ export class GameState {
       this.blasts.push({ arrowId: id, exitPath: [] });
       this.remove(victim);
       if (!this.replaying) this.removeListeners.forEach((l) => l(victim, true));
+      // A twin never stays behind alone: it goes with the one destroyed.
+      const twin = victim.twin === undefined ? undefined : this.arrows.get(victim.twin);
+      if (twin) {
+        this.blasts.push({ arrowId: twin.id, exitPath: [] });
+        this.remove(twin);
+        if (!this.replaying) this.removeListeners.forEach((l) => l(twin, true));
+      }
     }
+  }
+
+  /**
+   * An arrow has just left: its twin, if still on the board, leaves with it
+   * along `path` (its way out, cleared together with the first). Returns its
+   * removal, or null when it has none.
+   */
+  private removeTwin(arrow: ArrowData, path: readonly Cell[] | undefined): Removal | null {
+    const twin = arrow.twin === undefined ? undefined : this.arrows.get(arrow.twin);
+    if (!twin) return null;
+    this.remove(twin);
+    if (!this.replaying) this.removeListeners.forEach((l) => l(twin, true));
+    return { arrowId: twin.id, exitPath: path ?? [] };
   }
 
   /** True once an armoured arrow's armour has cracked (it then leaves on the next tap). */
@@ -482,11 +512,14 @@ export class GameState {
           this.remove(arrow);
           if (!this.replaying) this.removeListeners.forEach((l) => l(arrow, true));
           released = { arrowId: arrow.id, exitPath: check.path };
+          chain.push(released);
+          // Its twin leaves with it, listed right after it.
+          const twin = this.removeTwin(arrow, check.twinPath);
+          if (twin) chain.push(twin);
           break;
         }
       }
       if (!released) return chain;
-      chain.push(released);
     }
   }
 
@@ -498,7 +531,7 @@ export class GameState {
    */
   private resolveBonus(): Removal[] {
     const removable = this.level.arrows.filter(
-      (a) => !a.core && !(a.armored && !this.cracked.has(a.id)) && this.arrows.has(a.id) && !this.activated.has(a.id) && checkExitPath(this.grid, a).clear,
+      (a) => !a.core && a.twin === undefined && !(a.armored && !this.cracked.has(a.id)) && this.arrows.has(a.id) && !this.activated.has(a.id) && checkExitPath(this.grid, a).clear,
     );
     if (removable.length < BONUS_CLEARS || this.arrows.size - 1 < BONUS_CLEARS) return [];
     return removable.slice(0, BONUS_CLEARS).flatMap((arrow) => {
@@ -566,6 +599,21 @@ export class GameState {
   lockPairs(): ReadonlyMap<string, number> {
     const pairs = new Map<string, number>();
     for (const a of this.level.arrows) if (a.lockedBy !== undefined && !pairs.has(a.lockedBy)) pairs.set(a.lockedBy, pairs.size);
+    return pairs;
+  }
+
+  /**
+   * The level's twins, each with its pair number in level-data order, so
+   * both of a pair share a colour for the whole attempt. Drawing only.
+   */
+  twinPairs(): ReadonlyMap<string, number> {
+    const pairs = new Map<string, number>();
+    let next = 0;
+    for (const a of this.level.arrows) {
+      if (a.twin === undefined || pairs.has(a.id)) continue;
+      pairs.set(a.id, next).set(a.twin, next);
+      next++;
+    }
     return pairs;
   }
 

@@ -1,0 +1,35 @@
+import { levelFromMap } from './levelMap';
+
+/** Level 410 — World 5, THE GATEWAY, a World 5 boss: portals, mirrors, locks (second pass: looser depth, score and CI floors), generated from tools/level-plan.json (seed 101053, attempt 3), score 81 (Very hard). */
+export default levelFromMap(
+  410,
+  [
+    'A^  C<  C   E<  E   E   G<  G   M   I<  I   I   I   K<  K   a0  a0  a0  a0',
+    'A   M^  C   /   C   E   O^  G   M   M   Q   Q   Q>  S^  K   a0  c0  c0  a0',
+    'A   M   C   C   C   E   O   G   @0  M   Q   Y   Y   S   K   a0  c0  U^  a0',
+    'A   M   M   M   M   E   M   M   M   M   @1  Y   K   S   K   a0  c0  U   a0',
+    'A   M   M   W^  M   E   M   \\   Y<  Y   Y   Y   K   S   K   a0v c0  c0> a0',
+    'A   A   W   W   M   M   M   e0< e0  g0< g0  m0  K   K   K   @2  a0  a0  a0',
+    'c   c   W   k0  i0  i0> k0^ r0  e0  e0  g0  m0  m0  m0  m0> o0^ a0  p0  p0>',
+    'q0^ c   W   k0  k0  k0  k0  r0v \\   g0  g0  s0  s0> o0  o0  o0  t0^ p0  a^',
+    'q0  c   W   i   i   i   e   e   e   e   #   s0  l   @3  b   b>  t0  p0  a',
+    'c<  c   W   i   n   i   e   d<  d   ev  #   s0  l   b   b   f^  t0  p0  a',
+    'g^  h^  W   W   n   iv  k   k   k   k   #   l   l   b   j^  f   t0  p0  a',
+    'g   h   #   W   n   p   k   N   /   kv  l<  l   m<  m   j   f   t0  p0  p0',
+    'g   h   #   W   n   p   p   N   t   t   t   t   f   m   m   f   t0  t0  t0',
+    'g   h   #   W   n   n>  p   N   t   z   z   t   f   f   f   f   @0  o^  t0',
+    'g   h   h   h   x   /   pv  N   t   F   z   t   t   \\   q   q>  r^  o   o',
+    'g   g   \\   J   x   s   s>  N   tv  F   z   u^  t   t   q   B   r   y   y',
+    'v^  g   w^  J   x   x   x>  N   N   F   z   u   u   t   q   B   r   \\   yv',
+    'v   g   w   J   L   L   D   D   N   F   z   z   z>  t   q   Bv  r   r   r',
+    'v   w   w   J   L   D<  D   V   N   Fv  P   P   P   P   q   /   H<  H   r',
+    'v   w   J<  J   L   L>  w   V   N   N   N   N   N>  Pv  q   q   R^  H   r',
+    'v   w   w   w   w   w   w   V   T   T   T   T   T   T   T>  q   R   H   r',
+    'v   @1  b0  b0  b0  b0  V<  V   T   r   r   r   r   r   q   q   H   H   r',
+    'v   X<  X   #   d0  b0  Z   Z>  T   T   T   T   n0  r   r   r   r   r   r',
+    'v   @2  X   #   d0  b0v d0  d0  d0  d0  d0> T   n0  n0  f0  f0  f0  f0  f0',
+    'X   X   X   #   d0  d0  d0  j0  j0  j0  j0  j0  @3  n0  f0v f0  f0  f0  f0',
+    'X   h0< h0  h0  h0  h0  j0< j0  l0< l0  l0  l0  l0  n0  n0  n0  n0  n0  n0>',
+  ],
+  { revision: 1, name: 'THE GATEWAY', tier: 'very hard', curls: true, locks: { b: 'z', E: 'F', J: 'L', W: 't' } },
+);

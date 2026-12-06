@@ -420,6 +420,12 @@ export class GameScene extends Phaser.Scene {
       if (key !== undefined && this.state.has(key)) view.setLock({ role: 'lock', pair: pairs.get(key)! });
       else if (pairs.has(view.data.id)) view.setLock({ role: 'key', pair: pairs.get(view.data.id)! });
     }
+    // Twins: both of a pair share a colour and a linked-rings glyph.
+    const twins = this.state.twinPairs();
+    for (const view of this.views.values()) {
+      const pair = twins.get(view.data.id);
+      if (pair !== undefined) view.setTwin(pair);
+    }
     // Core levels: the core sends out two rings once the arrows have come in.
     const core = this.state.coreId ? this.views.get(this.state.coreId) : undefined;
     if (core && !reducedMotion()) {
@@ -628,10 +634,19 @@ export class GameScene extends Phaser.Scene {
           blastStep = null;
           return joined;
         };
-        const steps: SequenceStep[] = [withBlast(view, this.exitStep(view, {}, { type: 'release' }))];
+        const first = withBlast(view, this.exitStep(view, {}, { type: 'release' }));
+        const partner = result.twin ? this.views.get(result.twin.arrowId) : undefined;
+        // Twins fly off side by side.
+        const steps: SequenceStep[] = [partner ? this.sequencer.together([first, this.exitStep(partner, {}, null)], 0, (start, ms) => this.time.delayedCall(ms, start)) : first];
         result.chain.forEach((removal, index) => {
           const released = this.views.get(removal.arrowId);
-          if (released) steps.push(withBlast(released, this.exitStep(released, { auto: true }, { type: 'chain', index })));
+          if (!released) return;
+          const prev = index > 0 ? result.chain[index - 1].arrowId : null;
+          // A twin released with the arrow before it: both leave together.
+          if (prev !== null && released.data.twin === prev) return;
+          const twin = result.chain[index + 1] && released.data.twin === result.chain[index + 1].arrowId ? this.views.get(result.chain[index + 1].arrowId) : undefined;
+          const step = withBlast(released, this.exitStep(released, { auto: true }, { type: 'chain', index }));
+          steps.push(twin ? this.sequencer.together([step, this.exitStep(twin, { auto: true }, null)], 0, (start, ms) => this.time.delayedCall(ms, start)) : step);
         });
         // Then the streak bonus: its arrows fly off together, slightly staggered,
         // with the same path-following exit as a tapped arrow. Then red arrows it freed.
@@ -676,7 +691,11 @@ export class GameScene extends Phaser.Scene {
         const cell = this.layout.cellSize;
         // A locked arrow doesn't move towards its key (often far away): it bumps in place.
         const locked = view.data.lockedBy === result.blockerId;
-        const travel = locked ? 0 : result.freePath.length * cell + (0.5 - this.layout.style.tipOffset) * cell;
+        // A twin held back by what blocks its twin bumps in place too, and its twin shows why.
+        const ahead = this.state.exitTrace(view.data).cells[result.freePath.length];
+        const heldByTwin = view.data.twin !== undefined && (ahead === undefined || this.state.arrowIdAt(ahead.row, ahead.col) !== result.blockerId);
+        if (heldByTwin) this.views.get(view.data.twin!)?.playHit(view.data.direction);
+        const travel = locked || heldByTwin ? 0 : result.freePath.length * cell + (0.5 - this.layout.style.tipOffset) * cell;
         return [
           this.viewStep(view, (done) =>
             view.playBlocked(

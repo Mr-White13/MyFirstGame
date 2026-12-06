@@ -6,6 +6,8 @@ Goal: 1000 levels that stay engaging. The main lever is **new things to think ab
 
 - Levels 1–300: released campaign (classic arrows, one-life levels, shaped boards). **Never reorder or change**: saved progress, stars and best times are stored by level number.
 - Levels 301–400 (World 4): done; ships in **1.2.0** (versionCode 4, production AdMob ads). Core Arrow (tutorial 301), walls and mirrors (311), locks and keys (326), bombs and armour (341), then mixed levels; the mechanics are interleaved (each tutorial and two easy levels come before any other use), keeping the rhythm slots. Ends on THE FINALE. On release, set `RELEASED_LEVELS` to 400.
+- Levels 401–500 (World 5): in progress on branch `feature/world5`. Portals (hand-made tutorial 401) and twins (hand-made tutorial 416), mixed with every World 4 mechanic; chapters 21–25 (Gateways, Twin Lights, Wormholes, Parallel Lines, Event Horizon), named bosses at every x10. Generated from `tools/world5-plan.mjs`.
+- **Harder from 401 (decided 2026-12-05):** closed testers find Levels 1–150 too easy. Released levels can't change, so the target curve for 401–1000 was raised (about +4 CI on chapter averages, +5 on floors, see [complexity-curve.md](complexity-curve.md)), and World 5 levels use higher depth floors, at most 3 free arrows at the start and two or more mechanics on almost every level. Boards stay at most 22×16 (bosses 26×19).
 - Also in 1.2.0: **shield (armour) arrows are pressed and held** until the ice breaks (0.7 s, 4 crack steps, crystal sound, as in the 3D game), and **harder Daily League days** (pool 7: one challenge each from levels 33–100, 101–300 and 302–400 with mechanics; still 3 a day, league scoring unchanged).
 
 ## The plan in short
@@ -92,7 +94,7 @@ The genre leaders (Lessmore, Oakever, Easybrain: 100M+ installs each) win on vol
 ## Next steps
 
 1. ~~Finish 301–400~~ (done, ships in 1.2.0).
-2. Tap-based stars and crowns (cheap, adds replay value to every level, old ones included).
-3. Generator improvements before World 5.
-4. World 5 (401–500): portals and twins, with the Neon Gallery.
+2. World 5 (401–500): portals and twins (in progress, branch `feature/world5`); the Neon Gallery still to do.
+3. Tap-based stars and crowns (cheap, adds replay value to every level, old ones included).
+4. Generator improvements: place portals and mirrors where arrows point (today random placement plus a minimum share), fewer wasted attempts.
 5. Then, in priority order: daily calendar + monthly trophy, seasonal event packs (after production access), remove-ads purchase if approved, tests that don't hard-code level counts.
