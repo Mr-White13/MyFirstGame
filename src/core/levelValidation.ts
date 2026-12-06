@@ -51,6 +51,26 @@ export function validateLevel(level: LevelData): void {
     if (level.arrows.some((a) => a.id === arrow.lockedBy && a.lockedBy !== undefined)) throw new Error(`Key "${arrow.lockedBy}" is locked itself`);
   }
 
+  // Portals come in pairs that name each other.
+  for (const f of level.fixtures ?? []) {
+    if (f.kind !== 'portal') continue;
+    const other = grid.fixtureAt(f.to);
+    if (cellKey(f.to) === cellKey(f.cell) || other?.kind !== 'portal' || cellKey(other.to) !== cellKey(f.cell)) {
+      throw new Error(`Level ${level.id}: the portal at ${cellKey(f.cell)} has no matching portal at ${cellKey(f.to)}`);
+    }
+  }
+
+  // Twins name each other and carry no other marker.
+  const keys = new Set(level.arrows.flatMap((a) => (a.lockedBy === undefined ? [] : [a.lockedBy])));
+  for (const arrow of level.arrows) {
+    if (arrow.twin === undefined) continue;
+    const twin = level.arrows.find((a) => a.id === arrow.twin);
+    if (arrow.twin === arrow.id || !twin || twin.twin !== arrow.id) throw new Error(`Arrow "${arrow.id}" has no matching twin "${arrow.twin}"`);
+    if (arrow.core || arrow.bomb || arrow.armored || arrow.lockedBy !== undefined || keys.has(arrow.id)) {
+      throw new Error(`Twin "${arrow.id}" can't also be a core, bomb, armoured, locked or a key`);
+    }
+  }
+
   if (level.arrows.filter((a) => a.core).length > 1) {
     throw new Error(`Level ${level.id}: more than one Core Arrow`);
   }

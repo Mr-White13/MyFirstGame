@@ -118,6 +118,8 @@ export class ArrowView {
   private activated = false;
   /** Key or padlock glyph (locks and keys), with its pair colour index; null for none. */
   private lock: { readonly role: 'key' | 'lock'; readonly pair: number } | null = null;
+  /** Twins: the pair number (colour and glyph), or null. */
+  private twinPair: number | null = null;
   /** Armour still on (an armoured arrow before its first tap with a clear way out). */
   private armor: boolean;
   /** Hold to break the ice: how far the armour has cracked (0 = whole, 1 = about to shatter). */
@@ -143,8 +145,8 @@ export class ArrowView {
     private readonly colorIndex = 0,
     /** The resting-arrow cache, told when this arrow is redrawn while at rest (see StaticArrowLayer). */
     private readonly cache?: { invalidate(): void },
-    /** Mirrors on its way out, in order, with the direction it leaves each in (see traceExit). */
-    private readonly turns: readonly { readonly cell: Cell; readonly direction: Direction }[] = [],
+    /** Mirrors and portals on its way out, in order, with the direction it leaves each in (see traceExit). */
+    private readonly turns: readonly { readonly cell: Cell; readonly direction: Direction; readonly to?: Cell }[] = [],
   ) {
     this.armor = data.armored === true;
     this.color = this.baseColor;
@@ -246,6 +248,15 @@ export class ArrowView {
   /** Shows this arrow as a key or as locked (a glyph in the pair's colour), or neither. */
   setLock(lock: { readonly role: 'key' | 'lock'; readonly pair: number } | null): void {
     this.lock = lock;
+    if (!this.motion && !this.flashTimer) {
+      this.color = this.baseColor;
+      this.redraw();
+    }
+  }
+
+  /** Twins: the pair number, so both wear the pair's colour and a linked-rings glyph; null for none. */
+  setTwin(pair: number | null): void {
+    this.twinPair = pair;
     if (!this.motion && !this.flashTimer) {
       this.color = this.baseColor;
       this.redraw();
@@ -648,6 +659,8 @@ export class ArrowView {
     if (this.data.core) return p.coreArrow;
     // A key and the arrows it locks wear their pair's colour, so they match across the board.
     if (this.lock) return lockColor(p, this.lock.pair);
+    // Twins wear their pair's colour too.
+    if (this.twinPair !== null) return lockColor(p, this.twinPair);
     return arrowColor(p, this.colorIndex);
   }
 
@@ -703,13 +716,22 @@ export class ArrowView {
     this.bodyLength = new MeasuredPolyline(points).length;
 
     // Mirrors bend the way out: it runs through each mirror's centre and turns there.
-    const bends = this.turns.map((t) => cellCenter(this.layout, t.cell));
-    this.routeExtra = bends.length > 0 ? new MeasuredPolyline([tip, ...bends]).length : 0;
+    // A portal is a jump: into one portal's centre, then on from its twin's centre.
+    const bends: Point[] = [];
+    const jumps = new Set<number>();
+    for (const t of this.turns) {
+      bends.push(cellCenter(this.layout, t.cell));
+      if (t.to) {
+        jumps.add(points.length + bends.length);
+        bends.push(cellCenter(this.layout, t.to));
+      }
+    }
+    this.routeExtra = bends.length > 0 ? new MeasuredPolyline([...points, ...bends], jumps).length - this.bodyLength : 0;
     const from = bends.at(-1) ?? tip;
     const out = DIRECTION_VECTORS[this.turns.at(-1)?.direction ?? this.data.direction];
     // Runway long enough for the whole arrow to leave any canvas size.
     const runway = this.bodyLength + 2 * Math.max(this.scene.scale.width, this.scene.scale.height);
-    this.path = new MeasuredPolyline([...points, ...bends, { x: from.x + out.dCol * runway, y: from.y + out.dRow * runway }]);
+    this.path = new MeasuredPolyline([...points, ...bends, { x: from.x + out.dCol * runway, y: from.y + out.dRow * runway }], jumps);
   }
 
   /**
@@ -750,9 +772,10 @@ export class ArrowView {
     if (this.trail > 1) {
       const pieces = 3;
       for (let i = 0; i < pieces; i++) {
-        const from = start - this.trail * (1 - i / pieces);
         const to = start - this.trail * (1 - (i + 1) / pieces);
-        const n = this.path.sliceInto(Math.max(0, from), Math.max(0, to), this.pieceBuf);
+        // Never across a portal: only the part on this side of the last jump.
+        const from = Math.max(start - this.trail * (1 - i / pieces), this.lastJumpBefore(to));
+        const n = from < to ? this.path.sliceInto(Math.max(0, from), Math.max(0, to), this.pieceBuf) : 0;
         const strength = (i + 1) / pieces;
         if (n >= 2) {
           g.lineStyle(bodyWidth * (0.25 + 0.45 * strength), color, 0.12 + 0.3 * strength);
@@ -763,6 +786,14 @@ export class ArrowView {
 
     // Stop the shaft inside the arrowhead so its rounded cap doesn't poke out of the tip.
     const shaftEnd = end - headLength * 0.55;
+    // Passing through a portal: the body is cut in two (or more) pieces, one on each side.
+    if (this.path.jumps.length > 0) {
+      const parts = this.path.pieces(start, shaftEnd);
+      if (parts.length > 1) {
+        this.drawPieces(g, parts, tip, v, headLength, halfWidth, bodyWidth, color, haloBoost, moving);
+        return;
+      }
+    }
     const n = this.path.sliceInto(start, shaftEnd, this.shaftBuf);
     const shaft = this.shaftBuf;
 
@@ -804,6 +835,10 @@ export class ArrowView {
       const at = this.path.pointAt(start + (shaftEnd - start) * (other ? 0.15 : 0.45), this.probeBuf);
       this.drawShield(g, at, p.armor, p.well);
       if (this.iceCrack > 0) this.drawIceCracks(g, at, start, shaftEnd, bodyWidth);
+    }
+    // Twins: two linked rings, light on the pair colour, kept when the arrow turns red.
+    if (this.twinPair !== null && shaftEnd > start) {
+      this.drawTwinGlyph(g, this.path.pointAt(start + (shaftEnd - start) * 0.45, this.probeBuf), lighten(lockColor(p, this.twinPair), 0.7), p.well);
     }
     // Key or padlock: in the pair's colour, kept when the arrow turns red so the pair stays readable.
     if (this.lock && shaftEnd > start) {
@@ -947,6 +982,19 @@ export class ArrowView {
     return Math.min(this.layout.cellSize * 0.95, Math.max(natural, floor));
   }
 
+  /** Twins: two interlinked rings (a chain link) with a dark rim. */
+  private drawTwinGlyph(g: Phaser.GameObjects.Graphics, at: Point, color: number, rim: number): void {
+    const s = this.glyphSize(this.layout.cellSize * this.layout.style.markerSize * 2.6);
+    const r = s * 0.24;
+    const dx = s * 0.17;
+    const w = Math.max(1.5, s * 0.11);
+    for (const [width, c] of [[w * 2.2, rim], [w, color]] as const) {
+      g.lineStyle(width, c, 1);
+      g.strokeCircle(at.x - dx, at.y, r);
+      g.strokeCircle(at.x + dx, at.y, r);
+    }
+  }
+
   /** A bomb: a dark ball with a bright rim, a short fuse and a spark, wider than the body. */
   private drawBomb(g: Phaser.GameObjects.Graphics, at: Point, color: number, well: number): void {
     const s = this.glyphSize(this.layout.cellSize * this.layout.style.markerSize * 2.8);
@@ -1013,6 +1061,7 @@ export class ArrowView {
     const spacing = cell * this.layout.style.activatedSpacing;
     g.lineStyle(bodyWidth * 1.08, color, 1);
     for (let d = from + spacing * 0.6; d + gap < to; d += spacing) {
+      if (this.path.jumps.length > 0 && this.path.pieces(d, d + gap).length > 1) continue;
       const n = this.path.sliceInto(d, d + gap, this.pieceBuf);
       if (n >= 2) g.strokePoints(this.pieceBuf, false, false, n);
     }
@@ -1041,6 +1090,46 @@ export class ArrowView {
     g.fillStyle(color, 1);
     g.fillTriangle(tx, ty, baseX - v.dRow * halfWidth, baseY + v.dCol * halfWidth, notchX, notchY);
     g.fillTriangle(tx, ty, notchX, notchY, baseX + v.dRow * halfWidth, baseY - v.dCol * halfWidth);
+  }
+
+  /** The last portal jump at or before path distance `d` (0 if none). */
+  private lastJumpBefore(d: number): number {
+    let last = 0;
+    for (const j of this.path.jumps) if (j <= d) last = j + 1e-6;
+    return last;
+  }
+
+  /**
+   * An arrow halfway through a portal: each piece of its body (halo, body
+   * and core line) on its own side, then the head. Markers are left out for
+   * this short moment.
+   */
+  private drawPieces(
+    g: Phaser.GameObjects.Graphics,
+    parts: readonly [number, number][],
+    tip: Point,
+    v: { readonly dRow: number; readonly dCol: number },
+    headLength: number,
+    halfWidth: number,
+    bodyWidth: number,
+    color: number,
+    haloBoost: number,
+    moving: boolean,
+  ): void {
+    const p = palette();
+    const cell = this.layout.cellSize;
+    const style = this.layout.style;
+    for (const [from, to] of parts) {
+      const n = this.path.sliceInto(from, to, this.shaftBuf);
+      if (n < 2) continue;
+      style.halo.forEach(([extra, strength], index) => {
+        if (moving && index === 0 && style.halo.length > 1) return;
+        this.strokeRounded(g, this.shaftBuf, n, bodyWidth + cell * extra, mixColors(p.well, color, Math.min(1, strength * haloBoost * p.glow)));
+      });
+      this.strokeRounded(g, this.shaftBuf, n, bodyWidth, color);
+      if (style.coreWidth > 0) this.strokeRounded(g, this.shaftBuf, n, cell * style.coreWidth, lighten(color, p.core));
+    }
+    this.fillHead(g, tip, v, headLength, halfWidth, color, 0);
   }
 
   /**

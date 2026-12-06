@@ -52,12 +52,12 @@ export interface ChallengePoolVersion {
 
 const atLeastTen = (l: LevelData) => l.arrows.length >= MIN_CHALLENGE_ARROWS;
 /**
- * Core Arrow levels and levels with walls, mirrors, locks, bombs or armour never become
+ * Core Arrow levels and levels with walls, mirrors, portals, locks, bombs, armour or twins never become
  * challenges: the core would end a challenge before its Energy Arrows could
  * be collected, and keeping both out leaves every day's challenges exactly
  * as they were before Levels 301+.
  */
-const phoneSized = (l: LevelData) => atLeastTen(l) && l.cols <= 11 && l.rows <= 15 && !l.arrows.some((a) => a.core) && !l.fixtures?.length && !l.arrows.some((a) => a.lockedBy !== undefined || a.bomb || a.armored);
+const phoneSized = (l: LevelData) => atLeastTen(l) && l.cols <= 11 && l.rows <= 15 && !l.arrows.some((a) => a.core) && !l.fixtures?.length && !l.arrows.some((a) => a.lockedBy !== undefined || a.bomb || a.armored || a.twin !== undefined);
 const maxTwelve = (l: LevelData) => atLeastTen(l) && Math.max(l.rows, l.cols) <= 12;
 /** Pool 7: no Core Arrow (it would end a challenge before its Energy Arrows were collected) and no giant board. */
 const notCoreOrGiant = (l: LevelData) => l.tier !== 'very hard' && !l.arrows.some((a) => a.core);

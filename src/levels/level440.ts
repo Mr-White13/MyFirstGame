@@ -1,0 +1,35 @@
+import { levelFromMap } from './levelMap';
+
+/** Level 440 — World 5, THE BINARY STAR, a World 5 boss: twins, portals, mirrors, core (second pass: looser depth, score and CI floors), generated from tools/level-plan.json (seed 104002, attempt 3), score 81 (Very hard). */
+export default levelFromMap(
+  440,
+  [
+    'A   A   A>  C   C>  E   E   E   E   E>  M   M   M   M   M   M   a0  a0  a0',
+    'A   G^  C   C   C   C   C   C   C   M   M   I<  I   @0  K^  M   @1  M^  a0',
+    'A   G   C   C   C   C   C   C   C   M   K   O<  O   K   K   M   M   M   a0',
+    'A   G   G   G   G   G   G   C   C   @2  K   K   K   K   Q   Q   Q>  \\   a0',
+    'S   S   S   S   S   S   S   S   S>  U   U>  W^  Y^  f   f   f   f   f   a0v',
+    'S   \\   c0< c0  e0< e0  e0  e0  \\   U   e0  W   Y   g0  g0  g0  g0> f   f',
+    'i0< i0  k0^ c0  m0^ o0  o0> e0  e0  e0  e0  W   Y   g0  p0  p0  p0  p0> f',
+    'q0^ i0  k0  c0  m0  m0  m0  r0< r0  r0  r0  r0  Y   p0  p0  s0^ c   c   f',
+    'q0  i0  k0  c0  c0  c0  t0^ e   a   a>  b^  r0  Y   p0  s0  s0  c   cv  f',
+    'i0  i0  k0  d<  d   d   t0  e   a   e^  b   #   Y   Y   Y   Y   c   @3  fv',
+    'i0  @0  k0  g^  h^  d   t0  e   e   e   b   b   b   /   m   o   o   o   L',
+    'i0  i0  i0  g   h   d   t0  n   n   n   n   q   b   m   m   o   r   o   L',
+    'i^  g   g   g   h   j   j   j   j   j>  n   q   b   m   o   o   r   o   L',
+    'i   k^  #   #   h   j   l   l   l>  n   n   q   b   m   m>  b   r   o   L',
+    'i   k   p   p   n<  n   n   n   n   n   t   q   b   b   b   b   r   ov  L',
+    'i   k   @1  p   p   p   p>  t   t   t   t   qv  /   L   L   /   rv  /   L',
+    'i   k   k   u   s<  s   s   tv  F   F   F   F   F   L   L   L   L   L   L',
+    'u<  u   u   u   #   v^  s   \\   y   y   y   y   F   L   P   P   P   w^  b0',
+    'x   x   x   x>  D   v   s   s   s   s   s   yv  F   L   P   w   P   w   b0',
+    'z^  B   B   B>  D   D   D   D   D   D>  s   s   Fv  L   P   w   w   w   b0',
+    'z   B   X   X   X   X   H   H>  J   J   J   J   J>  Lv  P   P   P   P   b0',
+    'z   N<  N   N   N   X   H   d0  J   f0  n0  n0  n0  n0  Z   Z   Z   Pv  b0',
+    'z   z   R^  T<  T   X   H   d0  @3  f0  n0  l0  l0  n0  Z   h0  Z   j0  b0',
+    'V^  z   R   R   T   Xv  H   d0  .   f0  n0  l0  l0  n0  Z   h0  Zv  j0  b0v',
+    'V   z   z   /   T   V   H   d0v f0< f0  n0  l0  l0  n0  @2  h0  h0> j0  j0>',
+    'V   V   V   V   V   V   H   H   H   H   n0  l0  l0> n0  n0  n0  n0  n0  n0>',
+  ],
+  { revision: 1, name: 'THE BINARY STAR', tier: 'very hard', curls: true, core: 'v', twins: [['l', 'g0'], ['o', 'q'], ['r', 't'], ['y', 'F'], ['H', 'T']] },
+);

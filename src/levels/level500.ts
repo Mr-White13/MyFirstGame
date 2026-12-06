@@ -1,0 +1,35 @@
+import { levelFromMap } from './levelMap';
+
+/** Level 500 — World 5, THE NEW WORLD, a World 5 boss: twins, portals, core, mirrors, locks, bombs, armor (second pass: looser depth, score and CI floors), generated from tools/level-plan.json (seed 110033, attempt 10), score 81 (Very hard). */
+export default levelFromMap(
+  500,
+  [
+    'o0  o0  o0  A   A   A   A   A   A>  U   U   C^  W   Y   E   E   E   E   E>',
+    'o0  G^  o0  A   A   A   A   A   #   U   I^  C   W   Y   Y   @0  K   K>  M^',
+    'o0  G   o0  o0  o0  o0  o0  A   #   U   I   C   W   W   Y   K   K   M   M',
+    'o0  G   O<  O   O   O   @1  A   U   U   I   C   S   W   Y   K   M   M   K',
+    'o0  G   G   G   Q<  Q   Q   A   U   I   I   C   Sv  W   Y   K   K   K   K',
+    'o0  o0  d   G   G   G   Q   A   U   U>  C   C   \\   Wv  Yv  a0  a0  a0  a0>',
+    'c0^ o0  d   d   e0^ G   Q   A   A   k0  k0  k0  k0  k0  a0  a0  m0  m0  g0^',
+    'c0  o0  c   d   e0  Q   Q   A   A   k0  i0  i0  i0> k0  k0  k0  k0> m0v g0',
+    'o0< o0  c   d   e0  Q   p0^ A   /   q0^ a   a   a   a   @2  b   b   b   g0',
+    'r0^ c   c   d   e0  #   p0  A   s0^ q0  k   t0^ @3  a   a>  b   f   bv  g0',
+    'r0  cv  d<  d   e0  #   p0  s0  s0  q0  k   t0  h   e   i   i   f   g0  g0',
+    'r0  /   e0  e0  e0  #   p0  s0  q0  q0  k   t0  h   e   e>  i   f   f>  g^',
+    'r0  r0  r0  r0  r0  r0  p0  D   D   D   k   t0  h   h>  \\   i   i   i>  g',
+    'r0  r0  r0  r0  r0  r0  p0  D   j^  k<  k   t0  #   l   l   l   l>  y   g',
+    'r0  r0  r0  p0  p0  p0  p0  D   j   x   x   t0  #   u   u   u   u   y   g',
+    'm^  n   n   r   r   r   n^  D   j   @0  x   x   u   u   o   o>  u   y   g',
+    'm   v   n   r   n   n   n   D   j   p<  p   x   x   x   x   /   u   y   q^',
+    'm   v   n   rv  n   D   D   D   @1  s^  p   p   t<  t   x   u<  u   y   q',
+    'm   vv  n   n   n   D   \\   w<  w   s   s   H   H   t   xv  L   L   yv  q',
+    'm   z<  z   z   \\   D   B   B>  w   w   s   H   t   t   J   J   L   L   q',
+    'm   m   m   m   m   Dv  B   F<  F   w   s   H   H   H   H>  J   J>  Lv  q',
+    'N^  f0  f0  V   V   V   B   B   F   w   s   Z   Z   Z   Z   Z   q   q   q',
+    'N   T   f0  V   R   V   R   R   R   R   s   Z   P   P   P>  Z   q   n0  n0',
+    'N   T   f0  V   R   R   R   \\   .   Rv  @2  Z   P   b0  l0  q   q   d0  n0',
+    'N   Tv  f0  Vv  \\   X   X   X   X   X>  j0  Zv  P   b0v l0  q   @3  d0v n0',
+    'N   f0< f0  h0< h0  h0  h0  j0< j0  j0  j0  l0< l0  l0  l0  q   q   n0< n0',
+  ],
+  { revision: 1, name: 'THE NEW WORLD', tier: 'very hard', curls: true, core: 't', bombs: ['l', 'L', 'p0', 't0'], armored: ['f', 'N', 'h0', 'l0'], twins: [['e', 's'], ['r', 'O'], ['v', 'X'], ['x', 'V'], ['G', 'q0']], locks: { c: 'D', d: 'A', P: 'U', Z: 't0' } },
+);

@@ -2,7 +2,7 @@ import Phaser from 'phaser';
 import type { Fixture } from '../core/types';
 import type { BoardLayout } from './layout';
 import { decorationScale, reducedMotion } from './motion';
-import { lighten, mixColors, palette } from './theme';
+import { lighten, lockColor, mixColors, palette } from './theme';
 import { unitCircle } from './unitCircle';
 
 const WIN_WAVE_MS = 650;
@@ -214,10 +214,21 @@ export class BoardRenderer {
     this.drawFixtures();
   }
 
+  /** The pair number of the portal on `cell`: pairs are numbered in the order they first appear. */
+  private portalPair(cell: { row: number; col: number }): number {
+    const firsts: { row: number; col: number }[][] = [];
+    for (const f of this.fixtures) {
+      if (f.kind !== 'portal') continue;
+      if (!firsts.some((pair) => pair.some((c) => c.row === f.cell.row && c.col === f.cell.col))) firsts.push([f.cell, f.to]);
+    }
+    return Math.max(0, firsts.findIndex((pair) => pair.some((c) => c.row === cell.row && c.col === cell.col)));
+  }
+
   /**
    * Walls: a solid block with a bright rim. Mirrors: a bright diagonal bar
    * corner to corner (its slope is the way it turns arrows) over a soft glow.
-   * Both in the theme's fixture colour, which no arrow uses. During the
+   * Both in the theme's fixture colour, which no arrow uses. Portals: a ring
+   * in their pair's colour. During the
    * entrance (fixtureIntro < 1) each piece is drawn at its own progress.
    */
   private drawFixtures(): void {
@@ -246,6 +257,23 @@ export class BoardRenderer {
         g.fillRect(cx - half, cy - half, half * 2, half * 2);
         g.lineStyle(Math.max(1, cell * (0.06 + 0.06 * flash)), color, 0.85);
         g.strokeRect(cx - half, cy - half, half * 2, half * 2);
+        continue;
+      }
+      if (f.kind === 'portal') {
+        // A glowing ring in its pair's colour around a dark well, with a bright dot
+        // inside, so both ends of a pair are matched at a glance.
+        const pair = lockColor(p, this.portalPair(f.cell));
+        const ring = (cell / 2 - cell * 0.12) * grow;
+        g.fillStyle(mixColors(p.well, pair, Math.min(1, 0.3 * p.glow)), 1);
+        g.fillCircle(cx, cy, ring + cell * 0.08);
+        g.fillStyle(p.well, 1);
+        g.fillCircle(cx, cy, ring);
+        g.lineStyle(Math.max(1.5, cell * (0.09 + 0.06 * flash)), flash > 0 ? mixColors(pair, lighten(pair, 0.85), flash) : pair, 1);
+        g.strokeCircle(cx, cy, ring);
+        g.lineStyle(Math.max(1, cell * 0.05), mixColors(p.well, pair, 0.6), 1);
+        g.strokeCircle(cx, cy, ring * 0.58);
+        g.fillStyle(lighten(pair, 0.5), 1);
+        g.fillCircle(cx, cy, Math.max(1, cell * 0.07 * grow));
         continue;
       }
       // The bar from corner to corner, spun half a turn at the start and growing from the centre.

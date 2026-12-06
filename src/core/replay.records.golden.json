@@ -18980,7 +18980,7 @@
    "won",
    {
     "firstClear": true,
-    "unlocked": null,
+    "unlocked": 401,
     "newBestStars": true,
     "bestStars": 3,
     "newBestTime": true,
@@ -19007,11 +19007,4435 @@
     "bestTimeMs": 0,
     "previousBestTimeMs": 0
    }
+  ],
+  [
+   401,
+   "chaos",
+   "failed",
+   null
+  ],
+  [
+   401,
+   "greedy-bursts",
+   "won",
+   {
+    "firstClear": true,
+    "unlocked": 402,
+    "newBestStars": true,
+    "bestStars": 3,
+    "newBestTime": true,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": null
+   }
+  ],
+  [
+   401,
+   "solution-slow",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   401,
+   "greedy-fast",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   402,
+   "chaos",
+   "failed",
+   null
+  ],
+  [
+   402,
+   "greedy-bursts",
+   "won",
+   {
+    "firstClear": true,
+    "unlocked": 403,
+    "newBestStars": true,
+    "bestStars": 3,
+    "newBestTime": true,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": null
+   }
+  ],
+  [
+   402,
+   "solution-slow",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   402,
+   "greedy-fast",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   403,
+   "chaos",
+   "failed",
+   null
+  ],
+  [
+   403,
+   "greedy-bursts",
+   "won",
+   {
+    "firstClear": true,
+    "unlocked": 404,
+    "newBestStars": true,
+    "bestStars": 3,
+    "newBestTime": true,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": null
+   }
+  ],
+  [
+   403,
+   "solution-slow",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   403,
+   "greedy-fast",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   404,
+   "chaos",
+   "failed",
+   null
+  ],
+  [
+   404,
+   "greedy-bursts",
+   "won",
+   {
+    "firstClear": true,
+    "unlocked": 405,
+    "newBestStars": true,
+    "bestStars": 3,
+    "newBestTime": true,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": null
+   }
+  ],
+  [
+   404,
+   "solution-slow",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   404,
+   "greedy-fast",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   405,
+   "chaos",
+   "failed",
+   null
+  ],
+  [
+   405,
+   "greedy-bursts",
+   "won",
+   {
+    "firstClear": true,
+    "unlocked": 406,
+    "newBestStars": true,
+    "bestStars": 3,
+    "newBestTime": true,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": null
+   }
+  ],
+  [
+   405,
+   "solution-slow",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   405,
+   "greedy-fast",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   406,
+   "chaos",
+   "failed",
+   null
+  ],
+  [
+   406,
+   "greedy-bursts",
+   "won",
+   {
+    "firstClear": true,
+    "unlocked": 407,
+    "newBestStars": true,
+    "bestStars": 3,
+    "newBestTime": true,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": null
+   }
+  ],
+  [
+   406,
+   "solution-slow",
+   "failed",
+   null
+  ],
+  [
+   406,
+   "greedy-fast",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   407,
+   "chaos",
+   "failed",
+   null
+  ],
+  [
+   407,
+   "greedy-bursts",
+   "won",
+   {
+    "firstClear": true,
+    "unlocked": 408,
+    "newBestStars": true,
+    "bestStars": 3,
+    "newBestTime": true,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": null
+   }
+  ],
+  [
+   407,
+   "solution-slow",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   407,
+   "greedy-fast",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   408,
+   "chaos",
+   "failed",
+   null
+  ],
+  [
+   408,
+   "greedy-bursts",
+   "won",
+   {
+    "firstClear": true,
+    "unlocked": 409,
+    "newBestStars": true,
+    "bestStars": 3,
+    "newBestTime": true,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": null
+   }
+  ],
+  [
+   408,
+   "solution-slow",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   408,
+   "greedy-fast",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   409,
+   "chaos",
+   "failed",
+   null
+  ],
+  [
+   409,
+   "greedy-bursts",
+   "won",
+   {
+    "firstClear": true,
+    "unlocked": 410,
+    "newBestStars": true,
+    "bestStars": 3,
+    "newBestTime": true,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": null
+   }
+  ],
+  [
+   409,
+   "solution-slow",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   409,
+   "greedy-fast",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   410,
+   "chaos",
+   "failed",
+   null
+  ],
+  [
+   410,
+   "greedy-bursts",
+   "won",
+   {
+    "firstClear": true,
+    "unlocked": 411,
+    "newBestStars": true,
+    "bestStars": 3,
+    "newBestTime": true,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": null
+   }
+  ],
+  [
+   410,
+   "solution-slow",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   410,
+   "greedy-fast",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   411,
+   "chaos",
+   "failed",
+   null
+  ],
+  [
+   411,
+   "greedy-bursts",
+   "won",
+   {
+    "firstClear": true,
+    "unlocked": 412,
+    "newBestStars": true,
+    "bestStars": 3,
+    "newBestTime": true,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": null
+   }
+  ],
+  [
+   411,
+   "solution-slow",
+   "failed",
+   null
+  ],
+  [
+   411,
+   "greedy-fast",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   412,
+   "chaos",
+   "failed",
+   null
+  ],
+  [
+   412,
+   "greedy-bursts",
+   "won",
+   {
+    "firstClear": true,
+    "unlocked": 413,
+    "newBestStars": true,
+    "bestStars": 3,
+    "newBestTime": true,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": null
+   }
+  ],
+  [
+   412,
+   "solution-slow",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   412,
+   "greedy-fast",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   413,
+   "chaos",
+   "failed",
+   null
+  ],
+  [
+   413,
+   "greedy-bursts",
+   "won",
+   {
+    "firstClear": true,
+    "unlocked": 414,
+    "newBestStars": true,
+    "bestStars": 3,
+    "newBestTime": true,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": null
+   }
+  ],
+  [
+   413,
+   "solution-slow",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   413,
+   "greedy-fast",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   414,
+   "chaos",
+   "failed",
+   null
+  ],
+  [
+   414,
+   "greedy-bursts",
+   "won",
+   {
+    "firstClear": true,
+    "unlocked": 415,
+    "newBestStars": true,
+    "bestStars": 3,
+    "newBestTime": true,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": null
+   }
+  ],
+  [
+   414,
+   "solution-slow",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   414,
+   "greedy-fast",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   415,
+   "chaos",
+   "failed",
+   null
+  ],
+  [
+   415,
+   "greedy-bursts",
+   "won",
+   {
+    "firstClear": true,
+    "unlocked": 416,
+    "newBestStars": true,
+    "bestStars": 3,
+    "newBestTime": true,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": null
+   }
+  ],
+  [
+   415,
+   "solution-slow",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   415,
+   "greedy-fast",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   416,
+   "chaos",
+   "won",
+   {
+    "firstClear": true,
+    "unlocked": 417,
+    "newBestStars": true,
+    "bestStars": 1,
+    "newBestTime": true,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": null
+   }
+  ],
+  [
+   416,
+   "greedy-bursts",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 1,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   416,
+   "solution-slow",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": true,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   416,
+   "greedy-fast",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   417,
+   "chaos",
+   "failed",
+   null
+  ],
+  [
+   417,
+   "greedy-bursts",
+   "failed",
+   null
+  ],
+  [
+   417,
+   "solution-slow",
+   "won",
+   {
+    "firstClear": true,
+    "unlocked": 418,
+    "newBestStars": true,
+    "bestStars": 3,
+    "newBestTime": true,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": null
+   }
+  ],
+  [
+   417,
+   "greedy-fast",
+   "failed",
+   null
+  ],
+  [
+   418,
+   "chaos",
+   "failed",
+   null
+  ],
+  [
+   418,
+   "greedy-bursts",
+   "failed",
+   null
+  ],
+  [
+   418,
+   "solution-slow",
+   "won",
+   {
+    "firstClear": true,
+    "unlocked": 419,
+    "newBestStars": true,
+    "bestStars": 3,
+    "newBestTime": true,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": null
+   }
+  ],
+  [
+   418,
+   "greedy-fast",
+   "failed",
+   null
+  ],
+  [
+   419,
+   "chaos",
+   "failed",
+   null
+  ],
+  [
+   419,
+   "greedy-bursts",
+   "won",
+   {
+    "firstClear": true,
+    "unlocked": 420,
+    "newBestStars": true,
+    "bestStars": 3,
+    "newBestTime": true,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": null
+   }
+  ],
+  [
+   419,
+   "solution-slow",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   419,
+   "greedy-fast",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   420,
+   "chaos",
+   "failed",
+   null
+  ],
+  [
+   420,
+   "greedy-bursts",
+   "won",
+   {
+    "firstClear": true,
+    "unlocked": 421,
+    "newBestStars": true,
+    "bestStars": 3,
+    "newBestTime": true,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": null
+   }
+  ],
+  [
+   420,
+   "solution-slow",
+   "failed",
+   null
+  ],
+  [
+   420,
+   "greedy-fast",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   421,
+   "chaos",
+   "failed",
+   null
+  ],
+  [
+   421,
+   "greedy-bursts",
+   "won",
+   {
+    "firstClear": true,
+    "unlocked": 422,
+    "newBestStars": true,
+    "bestStars": 3,
+    "newBestTime": true,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": null
+   }
+  ],
+  [
+   421,
+   "solution-slow",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   421,
+   "greedy-fast",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   422,
+   "chaos",
+   "failed",
+   null
+  ],
+  [
+   422,
+   "greedy-bursts",
+   "won",
+   {
+    "firstClear": true,
+    "unlocked": 423,
+    "newBestStars": true,
+    "bestStars": 3,
+    "newBestTime": true,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": null
+   }
+  ],
+  [
+   422,
+   "solution-slow",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   422,
+   "greedy-fast",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   423,
+   "chaos",
+   "failed",
+   null
+  ],
+  [
+   423,
+   "greedy-bursts",
+   "won",
+   {
+    "firstClear": true,
+    "unlocked": 424,
+    "newBestStars": true,
+    "bestStars": 3,
+    "newBestTime": true,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": null
+   }
+  ],
+  [
+   423,
+   "solution-slow",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   423,
+   "greedy-fast",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   424,
+   "chaos",
+   "failed",
+   null
+  ],
+  [
+   424,
+   "greedy-bursts",
+   "won",
+   {
+    "firstClear": true,
+    "unlocked": 425,
+    "newBestStars": true,
+    "bestStars": 3,
+    "newBestTime": true,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": null
+   }
+  ],
+  [
+   424,
+   "solution-slow",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   424,
+   "greedy-fast",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   425,
+   "chaos",
+   "failed",
+   null
+  ],
+  [
+   425,
+   "greedy-bursts",
+   "failed",
+   null
+  ],
+  [
+   425,
+   "solution-slow",
+   "failed",
+   null
+  ],
+  [
+   425,
+   "greedy-fast",
+   "failed",
+   null
+  ],
+  [
+   426,
+   "chaos",
+   "failed",
+   null
+  ],
+  [
+   426,
+   "greedy-bursts",
+   "failed",
+   null
+  ],
+  [
+   426,
+   "solution-slow",
+   "won",
+   {
+    "firstClear": true,
+    "unlocked": 427,
+    "newBestStars": true,
+    "bestStars": 3,
+    "newBestTime": true,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": null
+   }
+  ],
+  [
+   426,
+   "greedy-fast",
+   "failed",
+   null
+  ],
+  [
+   427,
+   "chaos",
+   "failed",
+   null
+  ],
+  [
+   427,
+   "greedy-bursts",
+   "won",
+   {
+    "firstClear": true,
+    "unlocked": 428,
+    "newBestStars": true,
+    "bestStars": 3,
+    "newBestTime": true,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": null
+   }
+  ],
+  [
+   427,
+   "solution-slow",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   427,
+   "greedy-fast",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   428,
+   "chaos",
+   "failed",
+   null
+  ],
+  [
+   428,
+   "greedy-bursts",
+   "failed",
+   null
+  ],
+  [
+   428,
+   "solution-slow",
+   "won",
+   {
+    "firstClear": true,
+    "unlocked": 429,
+    "newBestStars": true,
+    "bestStars": 3,
+    "newBestTime": true,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": null
+   }
+  ],
+  [
+   428,
+   "greedy-fast",
+   "failed",
+   null
+  ],
+  [
+   429,
+   "chaos",
+   "failed",
+   null
+  ],
+  [
+   429,
+   "greedy-bursts",
+   "won",
+   {
+    "firstClear": true,
+    "unlocked": 430,
+    "newBestStars": true,
+    "bestStars": 3,
+    "newBestTime": true,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": null
+   }
+  ],
+  [
+   429,
+   "solution-slow",
+   "failed",
+   null
+  ],
+  [
+   429,
+   "greedy-fast",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   430,
+   "chaos",
+   "failed",
+   null
+  ],
+  [
+   430,
+   "greedy-bursts",
+   "won",
+   {
+    "firstClear": true,
+    "unlocked": 431,
+    "newBestStars": true,
+    "bestStars": 3,
+    "newBestTime": true,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": null
+   }
+  ],
+  [
+   430,
+   "solution-slow",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   430,
+   "greedy-fast",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   431,
+   "chaos",
+   "failed",
+   null
+  ],
+  [
+   431,
+   "greedy-bursts",
+   "won",
+   {
+    "firstClear": true,
+    "unlocked": 432,
+    "newBestStars": true,
+    "bestStars": 3,
+    "newBestTime": true,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": null
+   }
+  ],
+  [
+   431,
+   "solution-slow",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   431,
+   "greedy-fast",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   432,
+   "chaos",
+   "failed",
+   null
+  ],
+  [
+   432,
+   "greedy-bursts",
+   "won",
+   {
+    "firstClear": true,
+    "unlocked": 433,
+    "newBestStars": true,
+    "bestStars": 3,
+    "newBestTime": true,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": null
+   }
+  ],
+  [
+   432,
+   "solution-slow",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   432,
+   "greedy-fast",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   433,
+   "chaos",
+   "failed",
+   null
+  ],
+  [
+   433,
+   "greedy-bursts",
+   "failed",
+   null
+  ],
+  [
+   433,
+   "solution-slow",
+   "won",
+   {
+    "firstClear": true,
+    "unlocked": 434,
+    "newBestStars": true,
+    "bestStars": 3,
+    "newBestTime": true,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": null
+   }
+  ],
+  [
+   433,
+   "greedy-fast",
+   "failed",
+   null
+  ],
+  [
+   434,
+   "chaos",
+   "failed",
+   null
+  ],
+  [
+   434,
+   "greedy-bursts",
+   "won",
+   {
+    "firstClear": true,
+    "unlocked": 435,
+    "newBestStars": true,
+    "bestStars": 3,
+    "newBestTime": true,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": null
+   }
+  ],
+  [
+   434,
+   "solution-slow",
+   "failed",
+   null
+  ],
+  [
+   434,
+   "greedy-fast",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   435,
+   "chaos",
+   "failed",
+   null
+  ],
+  [
+   435,
+   "greedy-bursts",
+   "won",
+   {
+    "firstClear": true,
+    "unlocked": 436,
+    "newBestStars": true,
+    "bestStars": 3,
+    "newBestTime": true,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": null
+   }
+  ],
+  [
+   435,
+   "solution-slow",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   435,
+   "greedy-fast",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   436,
+   "chaos",
+   "failed",
+   null
+  ],
+  [
+   436,
+   "greedy-bursts",
+   "won",
+   {
+    "firstClear": true,
+    "unlocked": 437,
+    "newBestStars": true,
+    "bestStars": 3,
+    "newBestTime": true,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": null
+   }
+  ],
+  [
+   436,
+   "solution-slow",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   436,
+   "greedy-fast",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   437,
+   "chaos",
+   "failed",
+   null
+  ],
+  [
+   437,
+   "greedy-bursts",
+   "won",
+   {
+    "firstClear": true,
+    "unlocked": 438,
+    "newBestStars": true,
+    "bestStars": 3,
+    "newBestTime": true,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": null
+   }
+  ],
+  [
+   437,
+   "solution-slow",
+   "failed",
+   null
+  ],
+  [
+   437,
+   "greedy-fast",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   438,
+   "chaos",
+   "failed",
+   null
+  ],
+  [
+   438,
+   "greedy-bursts",
+   "won",
+   {
+    "firstClear": true,
+    "unlocked": 439,
+    "newBestStars": true,
+    "bestStars": 3,
+    "newBestTime": true,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": null
+   }
+  ],
+  [
+   438,
+   "solution-slow",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   438,
+   "greedy-fast",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   439,
+   "chaos",
+   "failed",
+   null
+  ],
+  [
+   439,
+   "greedy-bursts",
+   "won",
+   {
+    "firstClear": true,
+    "unlocked": 440,
+    "newBestStars": true,
+    "bestStars": 3,
+    "newBestTime": true,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": null
+   }
+  ],
+  [
+   439,
+   "solution-slow",
+   "failed",
+   null
+  ],
+  [
+   439,
+   "greedy-fast",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   440,
+   "chaos",
+   "failed",
+   null
+  ],
+  [
+   440,
+   "greedy-bursts",
+   "won",
+   {
+    "firstClear": true,
+    "unlocked": 441,
+    "newBestStars": true,
+    "bestStars": 3,
+    "newBestTime": true,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": null
+   }
+  ],
+  [
+   440,
+   "solution-slow",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   440,
+   "greedy-fast",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   441,
+   "chaos",
+   "failed",
+   null
+  ],
+  [
+   441,
+   "greedy-bursts",
+   "won",
+   {
+    "firstClear": true,
+    "unlocked": 442,
+    "newBestStars": true,
+    "bestStars": 3,
+    "newBestTime": true,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": null
+   }
+  ],
+  [
+   441,
+   "solution-slow",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   441,
+   "greedy-fast",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   442,
+   "chaos",
+   "failed",
+   null
+  ],
+  [
+   442,
+   "greedy-bursts",
+   "won",
+   {
+    "firstClear": true,
+    "unlocked": 443,
+    "newBestStars": true,
+    "bestStars": 3,
+    "newBestTime": true,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": null
+   }
+  ],
+  [
+   442,
+   "solution-slow",
+   "failed",
+   null
+  ],
+  [
+   442,
+   "greedy-fast",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   443,
+   "chaos",
+   "failed",
+   null
+  ],
+  [
+   443,
+   "greedy-bursts",
+   "won",
+   {
+    "firstClear": true,
+    "unlocked": 444,
+    "newBestStars": true,
+    "bestStars": 3,
+    "newBestTime": true,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": null
+   }
+  ],
+  [
+   443,
+   "solution-slow",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   443,
+   "greedy-fast",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   444,
+   "chaos",
+   "failed",
+   null
+  ],
+  [
+   444,
+   "greedy-bursts",
+   "won",
+   {
+    "firstClear": true,
+    "unlocked": 445,
+    "newBestStars": true,
+    "bestStars": 3,
+    "newBestTime": true,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": null
+   }
+  ],
+  [
+   444,
+   "solution-slow",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   444,
+   "greedy-fast",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   445,
+   "chaos",
+   "failed",
+   null
+  ],
+  [
+   445,
+   "greedy-bursts",
+   "won",
+   {
+    "firstClear": true,
+    "unlocked": 446,
+    "newBestStars": true,
+    "bestStars": 3,
+    "newBestTime": true,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": null
+   }
+  ],
+  [
+   445,
+   "solution-slow",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   445,
+   "greedy-fast",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   446,
+   "chaos",
+   "failed",
+   null
+  ],
+  [
+   446,
+   "greedy-bursts",
+   "failed",
+   null
+  ],
+  [
+   446,
+   "solution-slow",
+   "failed",
+   null
+  ],
+  [
+   446,
+   "greedy-fast",
+   "failed",
+   null
+  ],
+  [
+   447,
+   "chaos",
+   "failed",
+   null
+  ],
+  [
+   447,
+   "greedy-bursts",
+   "won",
+   {
+    "firstClear": true,
+    "unlocked": 448,
+    "newBestStars": true,
+    "bestStars": 3,
+    "newBestTime": true,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": null
+   }
+  ],
+  [
+   447,
+   "solution-slow",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   447,
+   "greedy-fast",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   448,
+   "chaos",
+   "failed",
+   null
+  ],
+  [
+   448,
+   "greedy-bursts",
+   "won",
+   {
+    "firstClear": true,
+    "unlocked": 449,
+    "newBestStars": true,
+    "bestStars": 3,
+    "newBestTime": true,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": null
+   }
+  ],
+  [
+   448,
+   "solution-slow",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   448,
+   "greedy-fast",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   449,
+   "chaos",
+   "failed",
+   null
+  ],
+  [
+   449,
+   "greedy-bursts",
+   "won",
+   {
+    "firstClear": true,
+    "unlocked": 450,
+    "newBestStars": true,
+    "bestStars": 3,
+    "newBestTime": true,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": null
+   }
+  ],
+  [
+   449,
+   "solution-slow",
+   "failed",
+   null
+  ],
+  [
+   449,
+   "greedy-fast",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   450,
+   "chaos",
+   "failed",
+   null
+  ],
+  [
+   450,
+   "greedy-bursts",
+   "won",
+   {
+    "firstClear": true,
+    "unlocked": 451,
+    "newBestStars": true,
+    "bestStars": 3,
+    "newBestTime": true,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": null
+   }
+  ],
+  [
+   450,
+   "solution-slow",
+   "failed",
+   null
+  ],
+  [
+   450,
+   "greedy-fast",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   451,
+   "chaos",
+   "failed",
+   null
+  ],
+  [
+   451,
+   "greedy-bursts",
+   "won",
+   {
+    "firstClear": true,
+    "unlocked": 452,
+    "newBestStars": true,
+    "bestStars": 1,
+    "newBestTime": true,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": null
+   }
+  ],
+  [
+   451,
+   "solution-slow",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": true,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   451,
+   "greedy-fast",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   452,
+   "chaos",
+   "failed",
+   null
+  ],
+  [
+   452,
+   "greedy-bursts",
+   "won",
+   {
+    "firstClear": true,
+    "unlocked": 453,
+    "newBestStars": true,
+    "bestStars": 3,
+    "newBestTime": true,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": null
+   }
+  ],
+  [
+   452,
+   "solution-slow",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   452,
+   "greedy-fast",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   453,
+   "chaos",
+   "failed",
+   null
+  ],
+  [
+   453,
+   "greedy-bursts",
+   "won",
+   {
+    "firstClear": true,
+    "unlocked": 454,
+    "newBestStars": true,
+    "bestStars": 3,
+    "newBestTime": true,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": null
+   }
+  ],
+  [
+   453,
+   "solution-slow",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   453,
+   "greedy-fast",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   454,
+   "chaos",
+   "failed",
+   null
+  ],
+  [
+   454,
+   "greedy-bursts",
+   "won",
+   {
+    "firstClear": true,
+    "unlocked": 455,
+    "newBestStars": true,
+    "bestStars": 3,
+    "newBestTime": true,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": null
+   }
+  ],
+  [
+   454,
+   "solution-slow",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   454,
+   "greedy-fast",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   455,
+   "chaos",
+   "failed",
+   null
+  ],
+  [
+   455,
+   "greedy-bursts",
+   "won",
+   {
+    "firstClear": true,
+    "unlocked": 456,
+    "newBestStars": true,
+    "bestStars": 3,
+    "newBestTime": true,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": null
+   }
+  ],
+  [
+   455,
+   "solution-slow",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   455,
+   "greedy-fast",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   456,
+   "chaos",
+   "failed",
+   null
+  ],
+  [
+   456,
+   "greedy-bursts",
+   "won",
+   {
+    "firstClear": true,
+    "unlocked": 457,
+    "newBestStars": true,
+    "bestStars": 3,
+    "newBestTime": true,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": null
+   }
+  ],
+  [
+   456,
+   "solution-slow",
+   "failed",
+   null
+  ],
+  [
+   456,
+   "greedy-fast",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   457,
+   "chaos",
+   "failed",
+   null
+  ],
+  [
+   457,
+   "greedy-bursts",
+   "won",
+   {
+    "firstClear": true,
+    "unlocked": 458,
+    "newBestStars": true,
+    "bestStars": 3,
+    "newBestTime": true,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": null
+   }
+  ],
+  [
+   457,
+   "solution-slow",
+   "failed",
+   null
+  ],
+  [
+   457,
+   "greedy-fast",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   458,
+   "chaos",
+   "failed",
+   null
+  ],
+  [
+   458,
+   "greedy-bursts",
+   "won",
+   {
+    "firstClear": true,
+    "unlocked": 459,
+    "newBestStars": true,
+    "bestStars": 3,
+    "newBestTime": true,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": null
+   }
+  ],
+  [
+   458,
+   "solution-slow",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   458,
+   "greedy-fast",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   459,
+   "chaos",
+   "failed",
+   null
+  ],
+  [
+   459,
+   "greedy-bursts",
+   "won",
+   {
+    "firstClear": true,
+    "unlocked": 460,
+    "newBestStars": true,
+    "bestStars": 3,
+    "newBestTime": true,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": null
+   }
+  ],
+  [
+   459,
+   "solution-slow",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   459,
+   "greedy-fast",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   460,
+   "chaos",
+   "failed",
+   null
+  ],
+  [
+   460,
+   "greedy-bursts",
+   "won",
+   {
+    "firstClear": true,
+    "unlocked": 461,
+    "newBestStars": true,
+    "bestStars": 3,
+    "newBestTime": true,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": null
+   }
+  ],
+  [
+   460,
+   "solution-slow",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   460,
+   "greedy-fast",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   461,
+   "chaos",
+   "failed",
+   null
+  ],
+  [
+   461,
+   "greedy-bursts",
+   "failed",
+   null
+  ],
+  [
+   461,
+   "solution-slow",
+   "failed",
+   null
+  ],
+  [
+   461,
+   "greedy-fast",
+   "failed",
+   null
+  ],
+  [
+   462,
+   "chaos",
+   "failed",
+   null
+  ],
+  [
+   462,
+   "greedy-bursts",
+   "won",
+   {
+    "firstClear": true,
+    "unlocked": 463,
+    "newBestStars": true,
+    "bestStars": 3,
+    "newBestTime": true,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": null
+   }
+  ],
+  [
+   462,
+   "solution-slow",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   462,
+   "greedy-fast",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   463,
+   "chaos",
+   "failed",
+   null
+  ],
+  [
+   463,
+   "greedy-bursts",
+   "won",
+   {
+    "firstClear": true,
+    "unlocked": 464,
+    "newBestStars": true,
+    "bestStars": 3,
+    "newBestTime": true,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": null
+   }
+  ],
+  [
+   463,
+   "solution-slow",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   463,
+   "greedy-fast",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   464,
+   "chaos",
+   "failed",
+   null
+  ],
+  [
+   464,
+   "greedy-bursts",
+   "won",
+   {
+    "firstClear": true,
+    "unlocked": 465,
+    "newBestStars": true,
+    "bestStars": 3,
+    "newBestTime": true,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": null
+   }
+  ],
+  [
+   464,
+   "solution-slow",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   464,
+   "greedy-fast",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   465,
+   "chaos",
+   "failed",
+   null
+  ],
+  [
+   465,
+   "greedy-bursts",
+   "won",
+   {
+    "firstClear": true,
+    "unlocked": 466,
+    "newBestStars": true,
+    "bestStars": 3,
+    "newBestTime": true,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": null
+   }
+  ],
+  [
+   465,
+   "solution-slow",
+   "failed",
+   null
+  ],
+  [
+   465,
+   "greedy-fast",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   466,
+   "chaos",
+   "failed",
+   null
+  ],
+  [
+   466,
+   "greedy-bursts",
+   "won",
+   {
+    "firstClear": true,
+    "unlocked": 467,
+    "newBestStars": true,
+    "bestStars": 3,
+    "newBestTime": true,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": null
+   }
+  ],
+  [
+   466,
+   "solution-slow",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   466,
+   "greedy-fast",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   467,
+   "chaos",
+   "failed",
+   null
+  ],
+  [
+   467,
+   "greedy-bursts",
+   "won",
+   {
+    "firstClear": true,
+    "unlocked": 468,
+    "newBestStars": true,
+    "bestStars": 3,
+    "newBestTime": true,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": null
+   }
+  ],
+  [
+   467,
+   "solution-slow",
+   "failed",
+   null
+  ],
+  [
+   467,
+   "greedy-fast",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   468,
+   "chaos",
+   "failed",
+   null
+  ],
+  [
+   468,
+   "greedy-bursts",
+   "won",
+   {
+    "firstClear": true,
+    "unlocked": 469,
+    "newBestStars": true,
+    "bestStars": 3,
+    "newBestTime": true,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": null
+   }
+  ],
+  [
+   468,
+   "solution-slow",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   468,
+   "greedy-fast",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   469,
+   "chaos",
+   "failed",
+   null
+  ],
+  [
+   469,
+   "greedy-bursts",
+   "won",
+   {
+    "firstClear": true,
+    "unlocked": 470,
+    "newBestStars": true,
+    "bestStars": 3,
+    "newBestTime": true,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": null
+   }
+  ],
+  [
+   469,
+   "solution-slow",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   469,
+   "greedy-fast",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   470,
+   "chaos",
+   "failed",
+   null
+  ],
+  [
+   470,
+   "greedy-bursts",
+   "won",
+   {
+    "firstClear": true,
+    "unlocked": 471,
+    "newBestStars": true,
+    "bestStars": 3,
+    "newBestTime": true,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": null
+   }
+  ],
+  [
+   470,
+   "solution-slow",
+   "failed",
+   null
+  ],
+  [
+   470,
+   "greedy-fast",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   471,
+   "chaos",
+   "failed",
+   null
+  ],
+  [
+   471,
+   "greedy-bursts",
+   "won",
+   {
+    "firstClear": true,
+    "unlocked": 472,
+    "newBestStars": true,
+    "bestStars": 3,
+    "newBestTime": true,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": null
+   }
+  ],
+  [
+   471,
+   "solution-slow",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   471,
+   "greedy-fast",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   472,
+   "chaos",
+   "failed",
+   null
+  ],
+  [
+   472,
+   "greedy-bursts",
+   "won",
+   {
+    "firstClear": true,
+    "unlocked": 473,
+    "newBestStars": true,
+    "bestStars": 3,
+    "newBestTime": true,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": null
+   }
+  ],
+  [
+   472,
+   "solution-slow",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   472,
+   "greedy-fast",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   473,
+   "chaos",
+   "failed",
+   null
+  ],
+  [
+   473,
+   "greedy-bursts",
+   "won",
+   {
+    "firstClear": true,
+    "unlocked": 474,
+    "newBestStars": true,
+    "bestStars": 3,
+    "newBestTime": true,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": null
+   }
+  ],
+  [
+   473,
+   "solution-slow",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   473,
+   "greedy-fast",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   474,
+   "chaos",
+   "failed",
+   null
+  ],
+  [
+   474,
+   "greedy-bursts",
+   "won",
+   {
+    "firstClear": true,
+    "unlocked": 475,
+    "newBestStars": true,
+    "bestStars": 3,
+    "newBestTime": true,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": null
+   }
+  ],
+  [
+   474,
+   "solution-slow",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   474,
+   "greedy-fast",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   475,
+   "chaos",
+   "failed",
+   null
+  ],
+  [
+   475,
+   "greedy-bursts",
+   "won",
+   {
+    "firstClear": true,
+    "unlocked": 476,
+    "newBestStars": true,
+    "bestStars": 3,
+    "newBestTime": true,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": null
+   }
+  ],
+  [
+   475,
+   "solution-slow",
+   "failed",
+   null
+  ],
+  [
+   475,
+   "greedy-fast",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   476,
+   "chaos",
+   "failed",
+   null
+  ],
+  [
+   476,
+   "greedy-bursts",
+   "won",
+   {
+    "firstClear": true,
+    "unlocked": 477,
+    "newBestStars": true,
+    "bestStars": 3,
+    "newBestTime": true,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": null
+   }
+  ],
+  [
+   476,
+   "solution-slow",
+   "failed",
+   null
+  ],
+  [
+   476,
+   "greedy-fast",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   477,
+   "chaos",
+   "failed",
+   null
+  ],
+  [
+   477,
+   "greedy-bursts",
+   "won",
+   {
+    "firstClear": true,
+    "unlocked": 478,
+    "newBestStars": true,
+    "bestStars": 3,
+    "newBestTime": true,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": null
+   }
+  ],
+  [
+   477,
+   "solution-slow",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   477,
+   "greedy-fast",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   478,
+   "chaos",
+   "failed",
+   null
+  ],
+  [
+   478,
+   "greedy-bursts",
+   "failed",
+   null
+  ],
+  [
+   478,
+   "solution-slow",
+   "failed",
+   null
+  ],
+  [
+   478,
+   "greedy-fast",
+   "failed",
+   null
+  ],
+  [
+   479,
+   "chaos",
+   "failed",
+   null
+  ],
+  [
+   479,
+   "greedy-bursts",
+   "won",
+   {
+    "firstClear": true,
+    "unlocked": 480,
+    "newBestStars": true,
+    "bestStars": 3,
+    "newBestTime": true,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": null
+   }
+  ],
+  [
+   479,
+   "solution-slow",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   479,
+   "greedy-fast",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   480,
+   "chaos",
+   "failed",
+   null
+  ],
+  [
+   480,
+   "greedy-bursts",
+   "won",
+   {
+    "firstClear": true,
+    "unlocked": 481,
+    "newBestStars": true,
+    "bestStars": 3,
+    "newBestTime": true,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": null
+   }
+  ],
+  [
+   480,
+   "solution-slow",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   480,
+   "greedy-fast",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   481,
+   "chaos",
+   "failed",
+   null
+  ],
+  [
+   481,
+   "greedy-bursts",
+   "won",
+   {
+    "firstClear": true,
+    "unlocked": 482,
+    "newBestStars": true,
+    "bestStars": 3,
+    "newBestTime": true,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": null
+   }
+  ],
+  [
+   481,
+   "solution-slow",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   481,
+   "greedy-fast",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   482,
+   "chaos",
+   "failed",
+   null
+  ],
+  [
+   482,
+   "greedy-bursts",
+   "won",
+   {
+    "firstClear": true,
+    "unlocked": 483,
+    "newBestStars": true,
+    "bestStars": 3,
+    "newBestTime": true,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": null
+   }
+  ],
+  [
+   482,
+   "solution-slow",
+   "failed",
+   null
+  ],
+  [
+   482,
+   "greedy-fast",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   483,
+   "chaos",
+   "failed",
+   null
+  ],
+  [
+   483,
+   "greedy-bursts",
+   "won",
+   {
+    "firstClear": true,
+    "unlocked": 484,
+    "newBestStars": true,
+    "bestStars": 3,
+    "newBestTime": true,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": null
+   }
+  ],
+  [
+   483,
+   "solution-slow",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   483,
+   "greedy-fast",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   484,
+   "chaos",
+   "failed",
+   null
+  ],
+  [
+   484,
+   "greedy-bursts",
+   "won",
+   {
+    "firstClear": true,
+    "unlocked": 485,
+    "newBestStars": true,
+    "bestStars": 3,
+    "newBestTime": true,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": null
+   }
+  ],
+  [
+   484,
+   "solution-slow",
+   "failed",
+   null
+  ],
+  [
+   484,
+   "greedy-fast",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   485,
+   "chaos",
+   "failed",
+   null
+  ],
+  [
+   485,
+   "greedy-bursts",
+   "won",
+   {
+    "firstClear": true,
+    "unlocked": 486,
+    "newBestStars": true,
+    "bestStars": 3,
+    "newBestTime": true,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": null
+   }
+  ],
+  [
+   485,
+   "solution-slow",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   485,
+   "greedy-fast",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   486,
+   "chaos",
+   "failed",
+   null
+  ],
+  [
+   486,
+   "greedy-bursts",
+   "won",
+   {
+    "firstClear": true,
+    "unlocked": 487,
+    "newBestStars": true,
+    "bestStars": 3,
+    "newBestTime": true,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": null
+   }
+  ],
+  [
+   486,
+   "solution-slow",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   486,
+   "greedy-fast",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   487,
+   "chaos",
+   "failed",
+   null
+  ],
+  [
+   487,
+   "greedy-bursts",
+   "won",
+   {
+    "firstClear": true,
+    "unlocked": 488,
+    "newBestStars": true,
+    "bestStars": 3,
+    "newBestTime": true,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": null
+   }
+  ],
+  [
+   487,
+   "solution-slow",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   487,
+   "greedy-fast",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   488,
+   "chaos",
+   "failed",
+   null
+  ],
+  [
+   488,
+   "greedy-bursts",
+   "won",
+   {
+    "firstClear": true,
+    "unlocked": 489,
+    "newBestStars": true,
+    "bestStars": 3,
+    "newBestTime": true,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": null
+   }
+  ],
+  [
+   488,
+   "solution-slow",
+   "failed",
+   null
+  ],
+  [
+   488,
+   "greedy-fast",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   489,
+   "chaos",
+   "failed",
+   null
+  ],
+  [
+   489,
+   "greedy-bursts",
+   "won",
+   {
+    "firstClear": true,
+    "unlocked": 490,
+    "newBestStars": true,
+    "bestStars": 3,
+    "newBestTime": true,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": null
+   }
+  ],
+  [
+   489,
+   "solution-slow",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   489,
+   "greedy-fast",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   490,
+   "chaos",
+   "failed",
+   null
+  ],
+  [
+   490,
+   "greedy-bursts",
+   "won",
+   {
+    "firstClear": true,
+    "unlocked": 491,
+    "newBestStars": true,
+    "bestStars": 3,
+    "newBestTime": true,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": null
+   }
+  ],
+  [
+   490,
+   "solution-slow",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   490,
+   "greedy-fast",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   491,
+   "chaos",
+   "failed",
+   null
+  ],
+  [
+   491,
+   "greedy-bursts",
+   "won",
+   {
+    "firstClear": true,
+    "unlocked": 492,
+    "newBestStars": true,
+    "bestStars": 3,
+    "newBestTime": true,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": null
+   }
+  ],
+  [
+   491,
+   "solution-slow",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   491,
+   "greedy-fast",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   492,
+   "chaos",
+   "failed",
+   null
+  ],
+  [
+   492,
+   "greedy-bursts",
+   "won",
+   {
+    "firstClear": true,
+    "unlocked": 493,
+    "newBestStars": true,
+    "bestStars": 3,
+    "newBestTime": true,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": null
+   }
+  ],
+  [
+   492,
+   "solution-slow",
+   "failed",
+   null
+  ],
+  [
+   492,
+   "greedy-fast",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   493,
+   "chaos",
+   "failed",
+   null
+  ],
+  [
+   493,
+   "greedy-bursts",
+   "won",
+   {
+    "firstClear": true,
+    "unlocked": 494,
+    "newBestStars": true,
+    "bestStars": 3,
+    "newBestTime": true,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": null
+   }
+  ],
+  [
+   493,
+   "solution-slow",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   493,
+   "greedy-fast",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   494,
+   "chaos",
+   "failed",
+   null
+  ],
+  [
+   494,
+   "greedy-bursts",
+   "won",
+   {
+    "firstClear": true,
+    "unlocked": 495,
+    "newBestStars": true,
+    "bestStars": 3,
+    "newBestTime": true,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": null
+   }
+  ],
+  [
+   494,
+   "solution-slow",
+   "failed",
+   null
+  ],
+  [
+   494,
+   "greedy-fast",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   495,
+   "chaos",
+   "failed",
+   null
+  ],
+  [
+   495,
+   "greedy-bursts",
+   "won",
+   {
+    "firstClear": true,
+    "unlocked": 496,
+    "newBestStars": true,
+    "bestStars": 3,
+    "newBestTime": true,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": null
+   }
+  ],
+  [
+   495,
+   "solution-slow",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   495,
+   "greedy-fast",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   496,
+   "chaos",
+   "failed",
+   null
+  ],
+  [
+   496,
+   "greedy-bursts",
+   "won",
+   {
+    "firstClear": true,
+    "unlocked": 497,
+    "newBestStars": true,
+    "bestStars": 3,
+    "newBestTime": true,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": null
+   }
+  ],
+  [
+   496,
+   "solution-slow",
+   "failed",
+   null
+  ],
+  [
+   496,
+   "greedy-fast",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   497,
+   "chaos",
+   "failed",
+   null
+  ],
+  [
+   497,
+   "greedy-bursts",
+   "won",
+   {
+    "firstClear": true,
+    "unlocked": 498,
+    "newBestStars": true,
+    "bestStars": 3,
+    "newBestTime": true,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": null
+   }
+  ],
+  [
+   497,
+   "solution-slow",
+   "failed",
+   null
+  ],
+  [
+   497,
+   "greedy-fast",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   498,
+   "chaos",
+   "failed",
+   null
+  ],
+  [
+   498,
+   "greedy-bursts",
+   "won",
+   {
+    "firstClear": true,
+    "unlocked": 499,
+    "newBestStars": true,
+    "bestStars": 3,
+    "newBestTime": true,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": null
+   }
+  ],
+  [
+   498,
+   "solution-slow",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   498,
+   "greedy-fast",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   499,
+   "chaos",
+   "failed",
+   null
+  ],
+  [
+   499,
+   "greedy-bursts",
+   "won",
+   {
+    "firstClear": true,
+    "unlocked": 500,
+    "newBestStars": true,
+    "bestStars": 3,
+    "newBestTime": true,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": null
+   }
+  ],
+  [
+   499,
+   "solution-slow",
+   "failed",
+   null
+  ],
+  [
+   499,
+   "greedy-fast",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
+  ],
+  [
+   500,
+   "chaos",
+   "failed",
+   null
+  ],
+  [
+   500,
+   "greedy-bursts",
+   "won",
+   {
+    "firstClear": true,
+    "unlocked": null,
+    "newBestStars": true,
+    "bestStars": 3,
+    "newBestTime": true,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": null
+   }
+  ],
+  [
+   500,
+   "solution-slow",
+   "failed",
+   null
+  ],
+  [
+   500,
+   "greedy-fast",
+   "won",
+   {
+    "firstClear": false,
+    "unlocked": null,
+    "newBestStars": false,
+    "bestStars": 3,
+    "newBestTime": false,
+    "bestTimeMs": 0,
+    "previousBestTimeMs": 0
+   }
   ]
  ],
  "records": {
   "progress": {
-   "highestUnlocked": 400,
+   "highestUnlocked": 500,
    "completed": {
     "1": {
      "bestMoves": 5,
@@ -21812,16 +26236,688 @@
      "bestStars": 3,
      "bestMistakes": 0,
      "bestTimeMs": 0
+    },
+    "401": {
+     "bestMoves": 10,
+     "revision": 1,
+     "bestStars": 3,
+     "bestMistakes": 0,
+     "bestTimeMs": 0
+    },
+    "402": {
+     "bestMoves": 32,
+     "revision": 1,
+     "bestStars": 3,
+     "bestMistakes": 0,
+     "bestTimeMs": 0
+    },
+    "403": {
+     "bestMoves": 29,
+     "revision": 1,
+     "bestStars": 3,
+     "bestMistakes": 0,
+     "bestTimeMs": 0
+    },
+    "404": {
+     "bestMoves": 42,
+     "revision": 1,
+     "bestStars": 3,
+     "bestMistakes": 0,
+     "bestTimeMs": 0
+    },
+    "405": {
+     "bestMoves": 25,
+     "revision": 1,
+     "bestStars": 3,
+     "bestMistakes": 0,
+     "bestTimeMs": 0
+    },
+    "406": {
+     "bestMoves": 29,
+     "revision": 1,
+     "bestStars": 3,
+     "bestMistakes": 0,
+     "bestTimeMs": 0
+    },
+    "407": {
+     "bestMoves": 30,
+     "revision": 1,
+     "bestStars": 3,
+     "bestMistakes": 0,
+     "bestTimeMs": 0
+    },
+    "408": {
+     "bestMoves": 29,
+     "revision": 1,
+     "bestStars": 3,
+     "bestMistakes": 0,
+     "bestTimeMs": 0
+    },
+    "409": {
+     "bestMoves": 40,
+     "revision": 1,
+     "bestStars": 3,
+     "bestMistakes": 0,
+     "bestTimeMs": 0
+    },
+    "410": {
+     "bestMoves": 60,
+     "revision": 1,
+     "bestStars": 3,
+     "bestMistakes": 0,
+     "bestTimeMs": 0
+    },
+    "411": {
+     "bestMoves": 26,
+     "revision": 1,
+     "bestStars": 3,
+     "bestMistakes": 0,
+     "bestTimeMs": 0
+    },
+    "412": {
+     "bestMoves": 29,
+     "revision": 1,
+     "bestStars": 3,
+     "bestMistakes": 0,
+     "bestTimeMs": 0
+    },
+    "413": {
+     "bestMoves": 35,
+     "revision": 1,
+     "bestStars": 3,
+     "bestMistakes": 0,
+     "bestTimeMs": 0
+    },
+    "414": {
+     "bestMoves": 39,
+     "revision": 1,
+     "bestStars": 3,
+     "bestMistakes": 0,
+     "bestTimeMs": 0
+    },
+    "415": {
+     "bestMoves": 22,
+     "revision": 1,
+     "bestStars": 3,
+     "bestMistakes": 0,
+     "bestTimeMs": 0
+    },
+    "416": {
+     "bestMoves": 6,
+     "revision": 1,
+     "bestStars": 3,
+     "bestMistakes": 0,
+     "bestTimeMs": 0
+    },
+    "417": {
+     "bestMoves": 34,
+     "revision": 1,
+     "bestStars": 3,
+     "bestMistakes": 0,
+     "bestTimeMs": 0
+    },
+    "418": {
+     "bestMoves": 34,
+     "revision": 1,
+     "bestStars": 3,
+     "bestMistakes": 0,
+     "bestTimeMs": 0
+    },
+    "419": {
+     "bestMoves": 32,
+     "revision": 1,
+     "bestStars": 3,
+     "bestMistakes": 0,
+     "bestTimeMs": 0
+    },
+    "420": {
+     "bestMoves": 47,
+     "revision": 1,
+     "bestStars": 3,
+     "bestMistakes": 0,
+     "bestTimeMs": 0
+    },
+    "421": {
+     "bestMoves": 28,
+     "revision": 1,
+     "bestStars": 3,
+     "bestMistakes": 0,
+     "bestTimeMs": 0
+    },
+    "422": {
+     "bestMoves": 35,
+     "revision": 1,
+     "bestStars": 3,
+     "bestMistakes": 0,
+     "bestTimeMs": 0
+    },
+    "423": {
+     "bestMoves": 36,
+     "revision": 1,
+     "bestStars": 3,
+     "bestMistakes": 0,
+     "bestTimeMs": 0
+    },
+    "424": {
+     "bestMoves": 35,
+     "revision": 1,
+     "bestStars": 3,
+     "bestMistakes": 0,
+     "bestTimeMs": 0
+    },
+    "426": {
+     "bestMoves": 29,
+     "revision": 1,
+     "bestStars": 3,
+     "bestMistakes": 0,
+     "bestTimeMs": 0
+    },
+    "427": {
+     "bestMoves": 35,
+     "revision": 1,
+     "bestStars": 3,
+     "bestMistakes": 0,
+     "bestTimeMs": 0
+    },
+    "428": {
+     "bestMoves": 41,
+     "revision": 1,
+     "bestStars": 3,
+     "bestMistakes": 0,
+     "bestTimeMs": 0
+    },
+    "429": {
+     "bestMoves": 40,
+     "revision": 1,
+     "bestStars": 3,
+     "bestMistakes": 0,
+     "bestTimeMs": 0
+    },
+    "430": {
+     "bestMoves": 53,
+     "revision": 1,
+     "bestStars": 3,
+     "bestMistakes": 0,
+     "bestTimeMs": 0
+    },
+    "431": {
+     "bestMoves": 26,
+     "revision": 1,
+     "bestStars": 3,
+     "bestMistakes": 0,
+     "bestTimeMs": 0
+    },
+    "432": {
+     "bestMoves": 38,
+     "revision": 1,
+     "bestStars": 3,
+     "bestMistakes": 0,
+     "bestTimeMs": 0
+    },
+    "433": {
+     "bestMoves": 33,
+     "revision": 1,
+     "bestStars": 3,
+     "bestMistakes": 0,
+     "bestTimeMs": 0
+    },
+    "434": {
+     "bestMoves": 37,
+     "revision": 1,
+     "bestStars": 3,
+     "bestMistakes": 0,
+     "bestTimeMs": 0
+    },
+    "435": {
+     "bestMoves": 26,
+     "revision": 1,
+     "bestStars": 3,
+     "bestMistakes": 0,
+     "bestTimeMs": 0
+    },
+    "436": {
+     "bestMoves": 40,
+     "revision": 1,
+     "bestStars": 3,
+     "bestMistakes": 0,
+     "bestTimeMs": 0
+    },
+    "437": {
+     "bestMoves": 40,
+     "revision": 1,
+     "bestStars": 3,
+     "bestMistakes": 0,
+     "bestTimeMs": 0
+    },
+    "438": {
+     "bestMoves": 26,
+     "revision": 1,
+     "bestStars": 3,
+     "bestMistakes": 0,
+     "bestTimeMs": 0
+    },
+    "439": {
+     "bestMoves": 34,
+     "revision": 1,
+     "bestStars": 3,
+     "bestMistakes": 0,
+     "bestTimeMs": 0
+    },
+    "440": {
+     "bestMoves": 43,
+     "revision": 1,
+     "bestStars": 3,
+     "bestMistakes": 0,
+     "bestTimeMs": 0
+    },
+    "441": {
+     "bestMoves": 26,
+     "revision": 1,
+     "bestStars": 3,
+     "bestMistakes": 0,
+     "bestTimeMs": 0
+    },
+    "442": {
+     "bestMoves": 34,
+     "revision": 1,
+     "bestStars": 3,
+     "bestMistakes": 0,
+     "bestTimeMs": 0
+    },
+    "443": {
+     "bestMoves": 37,
+     "revision": 1,
+     "bestStars": 3,
+     "bestMistakes": 0,
+     "bestTimeMs": 0
+    },
+    "444": {
+     "bestMoves": 33,
+     "revision": 1,
+     "bestStars": 3,
+     "bestMistakes": 0,
+     "bestTimeMs": 0
+    },
+    "445": {
+     "bestMoves": 26,
+     "revision": 1,
+     "bestStars": 3,
+     "bestMistakes": 0,
+     "bestTimeMs": 0
+    },
+    "447": {
+     "bestMoves": 34,
+     "revision": 1,
+     "bestStars": 3,
+     "bestMistakes": 0,
+     "bestTimeMs": 0
+    },
+    "448": {
+     "bestMoves": 36,
+     "revision": 1,
+     "bestStars": 3,
+     "bestMistakes": 0,
+     "bestTimeMs": 0
+    },
+    "449": {
+     "bestMoves": 39,
+     "revision": 1,
+     "bestStars": 3,
+     "bestMistakes": 0,
+     "bestTimeMs": 0
+    },
+    "450": {
+     "bestMoves": 48,
+     "revision": 1,
+     "bestStars": 3,
+     "bestMistakes": 0,
+     "bestTimeMs": 0
+    },
+    "451": {
+     "bestMoves": 24,
+     "revision": 1,
+     "bestStars": 3,
+     "bestMistakes": 0,
+     "bestTimeMs": 0
+    },
+    "452": {
+     "bestMoves": 38,
+     "revision": 1,
+     "bestStars": 3,
+     "bestMistakes": 0,
+     "bestTimeMs": 0
+    },
+    "453": {
+     "bestMoves": 26,
+     "revision": 1,
+     "bestStars": 3,
+     "bestMistakes": 0,
+     "bestTimeMs": 0
+    },
+    "454": {
+     "bestMoves": 28,
+     "revision": 1,
+     "bestStars": 3,
+     "bestMistakes": 0,
+     "bestTimeMs": 0
+    },
+    "455": {
+     "bestMoves": 26,
+     "revision": 1,
+     "bestStars": 3,
+     "bestMistakes": 0,
+     "bestTimeMs": 0
+    },
+    "456": {
+     "bestMoves": 39,
+     "revision": 1,
+     "bestStars": 3,
+     "bestMistakes": 0,
+     "bestTimeMs": 0
+    },
+    "457": {
+     "bestMoves": 40,
+     "revision": 1,
+     "bestStars": 3,
+     "bestMistakes": 0,
+     "bestTimeMs": 0
+    },
+    "458": {
+     "bestMoves": 23,
+     "revision": 1,
+     "bestStars": 3,
+     "bestMistakes": 0,
+     "bestTimeMs": 0
+    },
+    "459": {
+     "bestMoves": 39,
+     "revision": 1,
+     "bestStars": 3,
+     "bestMistakes": 0,
+     "bestTimeMs": 0
+    },
+    "460": {
+     "bestMoves": 33,
+     "revision": 1,
+     "bestStars": 3,
+     "bestMistakes": 0,
+     "bestTimeMs": 0
+    },
+    "462": {
+     "bestMoves": 33,
+     "revision": 1,
+     "bestStars": 3,
+     "bestMistakes": 0,
+     "bestTimeMs": 0
+    },
+    "463": {
+     "bestMoves": 36,
+     "revision": 1,
+     "bestStars": 3,
+     "bestMistakes": 0,
+     "bestTimeMs": 0
+    },
+    "464": {
+     "bestMoves": 26,
+     "revision": 1,
+     "bestStars": 3,
+     "bestMistakes": 0,
+     "bestTimeMs": 0
+    },
+    "465": {
+     "bestMoves": 27,
+     "revision": 1,
+     "bestStars": 3,
+     "bestMistakes": 0,
+     "bestTimeMs": 0
+    },
+    "466": {
+     "bestMoves": 32,
+     "revision": 1,
+     "bestStars": 3,
+     "bestMistakes": 0,
+     "bestTimeMs": 0
+    },
+    "467": {
+     "bestMoves": 43,
+     "revision": 1,
+     "bestStars": 3,
+     "bestMistakes": 0,
+     "bestTimeMs": 0
+    },
+    "468": {
+     "bestMoves": 27,
+     "revision": 1,
+     "bestStars": 3,
+     "bestMistakes": 0,
+     "bestTimeMs": 0
+    },
+    "469": {
+     "bestMoves": 30,
+     "revision": 1,
+     "bestStars": 3,
+     "bestMistakes": 0,
+     "bestTimeMs": 0
+    },
+    "470": {
+     "bestMoves": 49,
+     "revision": 1,
+     "bestStars": 3,
+     "bestMistakes": 0,
+     "bestTimeMs": 0
+    },
+    "471": {
+     "bestMoves": 27,
+     "revision": 1,
+     "bestStars": 3,
+     "bestMistakes": 0,
+     "bestTimeMs": 0
+    },
+    "472": {
+     "bestMoves": 24,
+     "revision": 1,
+     "bestStars": 3,
+     "bestMistakes": 0,
+     "bestTimeMs": 0
+    },
+    "473": {
+     "bestMoves": 41,
+     "revision": 1,
+     "bestStars": 3,
+     "bestMistakes": 0,
+     "bestTimeMs": 0
+    },
+    "474": {
+     "bestMoves": 34,
+     "revision": 1,
+     "bestStars": 3,
+     "bestMistakes": 0,
+     "bestTimeMs": 0
+    },
+    "475": {
+     "bestMoves": 24,
+     "revision": 1,
+     "bestStars": 3,
+     "bestMistakes": 0,
+     "bestTimeMs": 0
+    },
+    "476": {
+     "bestMoves": 29,
+     "revision": 1,
+     "bestStars": 3,
+     "bestMistakes": 0,
+     "bestTimeMs": 0
+    },
+    "477": {
+     "bestMoves": 39,
+     "revision": 1,
+     "bestStars": 3,
+     "bestMistakes": 0,
+     "bestTimeMs": 0
+    },
+    "479": {
+     "bestMoves": 30,
+     "revision": 1,
+     "bestStars": 3,
+     "bestMistakes": 0,
+     "bestTimeMs": 0
+    },
+    "480": {
+     "bestMoves": 44,
+     "revision": 1,
+     "bestStars": 3,
+     "bestMistakes": 0,
+     "bestTimeMs": 0
+    },
+    "481": {
+     "bestMoves": 27,
+     "revision": 1,
+     "bestStars": 3,
+     "bestMistakes": 0,
+     "bestTimeMs": 0
+    },
+    "482": {
+     "bestMoves": 32,
+     "revision": 1,
+     "bestStars": 3,
+     "bestMistakes": 0,
+     "bestTimeMs": 0
+    },
+    "483": {
+     "bestMoves": 26,
+     "revision": 1,
+     "bestStars": 3,
+     "bestMistakes": 0,
+     "bestTimeMs": 0
+    },
+    "484": {
+     "bestMoves": 39,
+     "revision": 1,
+     "bestStars": 3,
+     "bestMistakes": 0,
+     "bestTimeMs": 0
+    },
+    "485": {
+     "bestMoves": 23,
+     "revision": 1,
+     "bestStars": 3,
+     "bestMistakes": 0,
+     "bestTimeMs": 0
+    },
+    "486": {
+     "bestMoves": 28,
+     "revision": 1,
+     "bestStars": 3,
+     "bestMistakes": 0,
+     "bestTimeMs": 0
+    },
+    "487": {
+     "bestMoves": 36,
+     "revision": 1,
+     "bestStars": 3,
+     "bestMistakes": 0,
+     "bestTimeMs": 0
+    },
+    "488": {
+     "bestMoves": 32,
+     "revision": 1,
+     "bestStars": 3,
+     "bestMistakes": 0,
+     "bestTimeMs": 0
+    },
+    "489": {
+     "bestMoves": 27,
+     "revision": 1,
+     "bestStars": 3,
+     "bestMistakes": 0,
+     "bestTimeMs": 0
+    },
+    "490": {
+     "bestMoves": 45,
+     "revision": 1,
+     "bestStars": 3,
+     "bestMistakes": 0,
+     "bestTimeMs": 0
+    },
+    "491": {
+     "bestMoves": 26,
+     "revision": 1,
+     "bestStars": 3,
+     "bestMistakes": 0,
+     "bestTimeMs": 0
+    },
+    "492": {
+     "bestMoves": 29,
+     "revision": 1,
+     "bestStars": 3,
+     "bestMistakes": 0,
+     "bestTimeMs": 0
+    },
+    "493": {
+     "bestMoves": 25,
+     "revision": 1,
+     "bestStars": 3,
+     "bestMistakes": 0,
+     "bestTimeMs": 0
+    },
+    "494": {
+     "bestMoves": 36,
+     "revision": 1,
+     "bestStars": 3,
+     "bestMistakes": 0,
+     "bestTimeMs": 0
+    },
+    "495": {
+     "bestMoves": 26,
+     "revision": 1,
+     "bestStars": 3,
+     "bestMistakes": 0,
+     "bestTimeMs": 0
+    },
+    "496": {
+     "bestMoves": 36,
+     "revision": 1,
+     "bestStars": 3,
+     "bestMistakes": 0,
+     "bestTimeMs": 0
+    },
+    "497": {
+     "bestMoves": 32,
+     "revision": 1,
+     "bestStars": 3,
+     "bestMistakes": 0,
+     "bestTimeMs": 0
+    },
+    "498": {
+     "bestMoves": 28,
+     "revision": 1,
+     "bestStars": 3,
+     "bestMistakes": 0,
+     "bestTimeMs": 0
+    },
+    "499": {
+     "bestMoves": 38,
+     "revision": 1,
+     "bestStars": 3,
+     "bestMistakes": 0,
+     "bestTimeMs": 0
+    },
+    "500": {
+     "bestMoves": 43,
+     "revision": 1,
+     "bestStars": 3,
+     "bestMistakes": 0,
+     "bestTimeMs": 0
     }
    }
   },
   "stats": {
-   "successfulRuns": 1176,
-   "failedRuns": 423,
-   "flawlessRuns": 1172,
+   "successfulRuns": 1429,
+   "failedRuns": 570,
+   "flawlessRuns": 1420,
    "playTimeMs": 7447000,
-   "arrowsCleared": 70663,
-   "chainClears": 6,
+   "arrowsCleared": 82866,
+   "chainClears": 490,
    "trackedSince": "2026-10-01T08:00:00.000Z"
   }
  },
@@ -21830,10 +26926,10 @@
   "days": {
    "2026-10-31": {
     "playMs": 7447000,
-    "runs": 1600,
-    "wins": 1176,
-    "flawless": 1172,
-    "arrows": 70663
+    "runs": 2000,
+    "wins": 1429,
+    "flawless": 1420,
+    "arrows": 82866
    }
   }
  }

@@ -61,12 +61,14 @@ Growth of about **+0.7 CI per chapter** (slower than World 4's jump, faster than
 |---|---|---|---|---|---|---|---|
 | 1–3 | 1–300 | 29 → 53 (measured) | | | | | 0 |
 | 4 | 301–400 | 52 → 63 (measured) | | | | | 1.9 |
-| 5 | 401–500 | 62 → 66 | 60 | 68 | 74–80 | 45 | 2.0 |
-| 6 | 501–600 | 65 → 69 | 63 | 71 | 77–82 | 48 | 2.3 |
-| 7 | 601–700 | 68 → 72 | 66 | 74 | 80–85 | 50 | 2.6 |
-| 8 | 701–800 | 71 → 75 | 69 | 77 | 82–87 | 52 | 3.0 |
-| 9 | 801–900 | 74 → 78 | 72 | 80 | 84–89 | 54 | 3.3 |
-| 10 | 901–1000 | 77 → 82 | 75 | 83 | 86–90; Level 1000 ≈ 92 | 56 | 3.6 |
+| 5 | 401–500 | 66 → 70 | 64 | 72 | 78–84 | 50 | 2.4 |
+| 6 | 501–600 | 69 → 73 | 67 | 75 | 80–86 | 53 | 2.6 |
+| 7 | 601–700 | 72 → 76 | 70 | 78 | 82–88 | 55 | 2.9 |
+| 8 | 701–800 | 75 → 79 | 73 | 81 | 85–90 | 57 | 3.2 |
+| 9 | 801–900 | 78 → 82 | 76 | 84 | 87–92 | 59 | 3.5 |
+| 10 | 901–1000 | 81 → 86 | 79 | 87 | 89–95; Level 1000 ≈ 95 | 61 | 3.8 |
+
+**Raised on 2026-12-05:** closed testers found Levels 1–150 too easy. Those levels are released and can't change, so the curve from 401 was raised by about 4 points (floors by 5) and World 5 uses deeper chains, tighter openings and more mechanics per level. The earlier curve was 62 → 66 for World 5 up to 77 → 82 for World 10.
 
 Rules for every new level:
 
@@ -84,5 +86,5 @@ Rules for every new level:
 
 ## 5. Next steps
 
-1. When World 5's mechanics (portals, twins) exist, add them to the rules part of `complexityIndex`.
+1. ~~Add World 5's mechanics (portals, twins) to the rules part of `complexityIndex`~~ (done: a portal pair and a twin pair each count as one piece, each as a mechanic kind).
 2. Once real play data exists (time per level, blocked taps), refit the weights.

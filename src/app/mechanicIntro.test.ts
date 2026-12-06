@@ -44,10 +44,10 @@ describe('Settings → Special arrows guide', () => {
   const guide = mechanicGuide();
 
   it('has one page per special piece, in campaign order, with the same words and pictures as the intros', () => {
-    expect(guide.map((p) => p.title)).toEqual(['The Core Arrow', 'Mirrors and walls', 'Locks and keys', 'Bombs and shields']);
-    const firstLevels = [301, 311, 326, 341];
+    expect(guide.map((p) => p.title)).toEqual(['The Core Arrow', 'Mirrors and walls', 'Locks and keys', 'Bombs and shields', 'Portals', 'Twin arrows']);
+    const firstLevels = [301, 311, 326, 341, 401, 416];
     guide.forEach((page, i) => {
-      const seenBefore = (['core', 'mirrors', 'locks'] as const).slice(0, i);
+      const seenBefore = (['core', 'mirrors', 'locks', 'bombs', 'portals'] as const).slice(0, i);
       const intro = mechanicIntro(getLevel(firstLevels[i])!, seenBefore)!;
       expect(page.title).toBe(intro.question.title);
       expect(page.items).toEqual(intro.question.items);
@@ -57,8 +57,8 @@ describe('Settings → Special arrows guide', () => {
   });
 
   it('says where it is, goes on with Next, ends with Done, and can be closed on any page', () => {
-    expect(guide.map((p) => p.text.split(' · ')[0])).toEqual(['1 of 4', '2 of 4', '3 of 4', '4 of 4']);
-    expect(guide.map((p) => p.confirm)).toEqual(['Next', 'Next', 'Next', 'Done']);
+    expect(guide.map((p) => p.text.split(' · ')[0])).toEqual(['1 of 6', '2 of 6', '3 of 6', '4 of 6', '5 of 6', '6 of 6']);
+    expect(guide.map((p) => p.confirm)).toEqual(['Next', 'Next', 'Next', 'Next', 'Next', 'Done']);
     for (const page of guide) expect(page.cancel).toBe('Close');
   });
 

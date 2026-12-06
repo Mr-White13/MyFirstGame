@@ -1,0 +1,35 @@
+import { levelFromMap } from './levelMap';
+
+/** Level 450 — World 5, THE WORMHOLE, a World 5 boss: portals, locks, bombs, armor, generated from tools/level-plan.json (seed 54908, attempt 3), score 81 (Very hard). */
+export default levelFromMap(
+  450,
+  [
+    'A<  A   A   A   A   A   C<  C   C   C   C   C   E<  E   E   G<  G   Y   Y',
+    'I^  K<  K   K   K   A   E   E   E   E   E   E   M   M>  E   O^  G   O   Y',
+    'I   a0  A   A   K   A   E   Q<  Q   Q   Q   E   M   S^  E   O   O   O   Y',
+    'I   a0  U^  A   A   A   E   E   q0  q0  Q   E   M   S   E   W^  @0  Y<  Y',
+    'I   a0  U   U   a0^ k0  k0  q0  q0  c0< c0  E   S   S   E   W   c   c   c',
+    'e0^ a0  a0  a0  a0  @1  k0  q0  l0  p0  c0  E   E   E   E   W   c   g   c',
+    'e0  e0  e0  e0  e0  e0  k0  q0  l0  p0  c0  i0  g0  g0> i0^ W   g   g   c',
+    'j   j   j   j   j   e0  k0v q0  l0v p0  m0^ i0  i0  i0  i0  W   g   t   c',
+    'n0^ @2  o0  o0> j   e0  e0  q0  q0  p0v m0  q0^ r0  r0  r0  r0> g   t   c',
+    'n0  n   o0  a^  j   b^  e0  b   q0  m0  m0  q0  r0  s   s   s   g   t   cv',
+    'n0  n   o0  a   j   b   b   b   q0  q0  q0  q0  d^  e   e>  s   g   t   t',
+    'n0  n   o0  @3  j   j   r   r   r   d   d   d   d   e   f^  s   g   g>  t',
+    'n0  n   i   i   i   j   j   @0  r   l   h<  h   h   e   f   s   s   @2  t',
+    'n0  n   q   q   i   i>  jv  k^  r   l   l   l   l>  e   f   f   s   m^  t',
+    'n<  n   q   o<  o   Z   Z   k   r   u   u   u   v   v   v   f   s   m   t',
+    'p^  q^  q   Z   Z   Z   H   k   rv  u   L   u   u   u   v   f   s   s>  tv',
+    'p   q   q   Z   F   F   H   k   k   uv  L   v<  v   v   v   f   w<  w   f0',
+    'p   q   q   Z   x^  F   H   y^  k   R   L   z<  z   z   z   z   z   w   f0',
+    'p   q   q   Z   x   F   H   y   k   R   L   D   D   D   B<  B   z   w   f0',
+    'p   p   p   Z   F   F   H   y   y   R   L   Dv  N   D   D   D   D   w   f0',
+    'X   Z   Z   Z   Fv  H<  H   J^  y   R   L   L>  N   N   N   N>  @3  w   f0',
+    'X   Z   J   J   J   J   J   J   y   R   P   P   P   P   P   P>  f0  f0  f0',
+    'X   Z   J   y   y   y   y   y   y   Rv  P   f0  f0  f0  f0  f0  f0  T<  T',
+    'X   Z   J   y   b0  b0  b0  V<  V   b0  P   f0  h0  h0  h0  h0  j0  j0  j0',
+    'Xv  Zv  J   y   b0v y   b0  b0  b0  b0  P   f0  h0  d0< d0  h0  h0  @1  j0',
+    'J   J   J   y   y   y   P   P   P   P   P   f0v h0  h0  d0  d0  h0v j0< j0',
+  ],
+  { revision: 1, name: 'THE WORMHOLE', tier: 'very hard', curls: true, bombs: ['d', 'j', 'z', 'j0'], armored: ['c', 'r', 's', 'P'], locks: { u: 'q', W: 'Y', n0: 'i', q0: 'D' } },
+);

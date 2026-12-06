@@ -152,7 +152,9 @@ function describeMove(level: LevelData, tap: Tap, r: MoveResult, s: GameSnapshot
       const core = r.collapse.length > 0 ? ` core[${removals(level, r.collapse)}]` : '';
       // Likewise bomb blasts (destroyed in place: no exit path).
       const bomb = r.blast.length > 0 ? ` bomb[${r.blast.map((b) => b.arrowId).join(',')}]` : '';
-      return `@${tap.at} C ${r.arrowId}:${r.exitPath.length} [${removals(level, r.chain)}] [${removals(level, r.bonus)}] [${removals(level, r.bonusChain)}]${core}${bomb}${r.won ? ' WON' : ''} | ${after}`;
+      // And the twin that leaves with the tapped arrow.
+      const twin = r.twin ? ` twin[${r.twin.arrowId}]` : '';
+      return `@${tap.at} C ${r.arrowId}:${r.exitPath.length}${twin} [${removals(level, r.chain)}] [${removals(level, r.bonus)}] [${removals(level, r.bonusChain)}]${core}${bomb}${r.won ? ' WON' : ''} | ${after}`;
     case 'blocked':
       assertStraight(level, r.arrowId, r.freePath);
       return `@${tap.at} B ${r.arrowId}<${r.blockerId}:${r.freePath.length}${r.lifeLost ? ' LIFE' : ''}${r.failed ? ' FAILED' : ''} | ${after}`;
@@ -218,10 +220,10 @@ describe.each(LEVELS.map((level) => [level.id, level] as const))('replay of leve
     for (const name of SCRIPT_NAMES) {
       const r = replays[id][name];
       const fromMoves = r.moves.flatMap((m) => {
-        const c = /^@\S+ C (\S+?):\d+ \[(.*?)\] \[(.*?)\] \[(.*?)\](?: core\[(.*?)\])?(?: bomb\[(.*?)\])?/.exec(m);
+        const c = /^@\S+ C (\S+?):\d+(?: twin\[(\S+?)\])? \[(.*?)\] \[(.*?)\] \[(.*?)\](?: core\[(.*?)\])?(?: bomb\[(.*?)\])?/.exec(m);
         if (!c) return [];
         const auto = (list: string | undefined) => (list ? list.split(',').map((x) => `!${x.split(':')[0]}`) : []);
-        return [c[1], ...auto(c[2]), ...auto(c[3]), ...auto(c[4]), ...auto(c[5]), ...auto(c[6])];
+        return [c[1], ...auto(c[2]), ...auto(c[3]), ...auto(c[4]), ...auto(c[5]), ...auto(c[6]), ...auto(c[7])];
       });
       // Bomb blasts happen in the middle of a chain, so with bombs only the set of removals is compared.
       if (level.arrows.some((a) => a.bomb)) expect(r.removed.split(' ').filter(Boolean).sort(), name).toEqual(fromMoves.sort());

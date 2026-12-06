@@ -5569,6 +5569,28 @@ body.is-navigating #app {
   stroke-linecap: round;
 }
 
+.card__icon .icon-portal {
+  fill: #1a1d26;
+  stroke: var(--lock-color);
+  stroke-width: 3;
+}
+
+.card__icon .icon-twin {
+  fill: none;
+  stroke: var(--lock-color);
+  stroke-width: 2.5;
+}
+
+.card__icon .icon-twin-link {
+  stroke: var(--lock-color);
+  stroke-width: 2.5;
+  stroke-dasharray: 2 3;
+}
+
+.card__icon .icon-blocker {
+  fill: rgb(var(--muted-rgb) / 0.7);
+}
+
 .card__icon .icon-wall {
   fill: rgb(var(--muted-rgb) / 0.22);
   stroke: var(--fixture);

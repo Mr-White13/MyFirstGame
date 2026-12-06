@@ -14,7 +14,7 @@ export interface ConfirmQuestion {
 }
 
 /** A symbol drawn in a dialog row. */
-export type ItemIcon = 'mirror' | 'wall' | 'core' | 'route' | 'key' | 'lock' | 'bomb' | 'armor' | 'heart' | 'ad';
+export type ItemIcon = 'mirror' | 'wall' | 'core' | 'route' | 'key' | 'lock' | 'bomb' | 'armor' | 'heart' | 'ad' | 'portal' | 'portalBlock' | 'twin' | 'twinBlock';
 
 export interface ConfirmItem {
   readonly icon: ItemIcon;
@@ -106,6 +106,33 @@ export function itemIcon(icon: ItemIcon): SVGElement {
         svgEl('rect', { x: 5, y: 10, width: 38, height: 28, rx: 5, class: 'icon-screen', fill: 'none' }),
         svgEl('path', { d: 'M20 17 L32 24 L20 31 Z', class: 'icon-play' }),
       );
+      break;
+    case 'portal':
+      // An arrow flies into the left ring and comes out of the right one, the same way.
+      svg.append(svgEl('circle', { cx: 16, cy: 34, r: 6, class: 'icon-portal' }), svgEl('circle', { cx: 32, cy: 14, r: 6, class: 'icon-portal' }));
+      arrow('M2 34 H10', 'M13 34 L7 30 V38 Z');
+      arrow('M38 14 H40', 'M47 14 L40 9 V19 Z');
+      break;
+    case 'portalBlock':
+      // Out of the far portal, straight into another arrow: blocked.
+      svg.append(svgEl('circle', { cx: 10, cy: 34, r: 6, class: 'icon-portal' }), svgEl('circle', { cx: 10, cy: 14, r: 6, class: 'icon-portal' }));
+      arrow('M16 14 H26', 'M31 14 L25 9 V19 Z');
+      svg.append(svgEl('rect', { x: 34, y: 6, width: 8, height: 16, rx: 3, class: 'icon-blocker' }));
+      break;
+    case 'twin':
+      // Two arrows with linked rings, flying off side by side.
+      arrow('M4 14 H36', 'M45 14 L36 8 V20 Z');
+      arrow('M4 34 H36', 'M45 34 L36 28 V40 Z');
+      svg.append(svgEl('circle', { cx: 18, cy: 14, r: 4, class: 'icon-twin' }), svgEl('circle', { cx: 18, cy: 34, r: 4, class: 'icon-twin' }));
+      svg.append(svgEl('path', { d: 'M18 18 V30', class: 'icon-twin-link', fill: 'none' }));
+      break;
+    case 'twinBlock':
+      // One twin is free, the other is blocked: neither moves.
+      arrow('M4 14 H36', 'M45 14 L36 8 V20 Z');
+      arrow('M4 34 H22', 'M30 34 L22 28 V40 Z');
+      svg.append(svgEl('rect', { x: 34, y: 26, width: 8, height: 16, rx: 3, class: 'icon-blocker' }));
+      svg.append(svgEl('circle', { cx: 14, cy: 14, r: 4, class: 'icon-twin' }), svgEl('circle', { cx: 14, cy: 34, r: 4, class: 'icon-twin' }));
+      svg.append(svgEl('path', { d: 'M14 18 V30', class: 'icon-twin-link', fill: 'none' }));
       break;
     case 'route':
       // Two arrows already flying off, the way cleared for the core behind them.

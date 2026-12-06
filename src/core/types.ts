@@ -49,6 +49,16 @@ export interface ArrowData {
    * is released by the chain rule as usual (armour only stops taps).
    */
   readonly armored?: boolean;
+  /**
+   * Twins (Levels 401+): the id of this arrow's twin; both name each other.
+   * Tapping either one sends both off together, so both need a clear way
+   * out at that moment (each may fly through cells the other is leaving).
+   * If either way is blocked, the tapped arrow is blocked (a life lost, it
+   * turns red). A red twin is released by the chain rule, again together
+   * with its twin. A bomb that destroys one destroys both. Twins are never
+   * the core, locked, a key, a bomb or armoured.
+   */
+  readonly twin?: string;
 }
 
 /** How hard a level is meant to be, as shown to the player (level select, HUD). */
@@ -107,7 +117,13 @@ export type MirrorSlope = '/' | '\\';
  */
 export type Fixture =
   | { readonly kind: 'wall'; readonly cell: Cell }
-  | { readonly kind: 'mirror'; readonly cell: Cell; readonly slope: MirrorSlope };
+  | { readonly kind: 'mirror'; readonly cell: Cell; readonly slope: MirrorSlope }
+  /**
+   * A portal (Levels 401+): portals come in pairs, each naming the other's
+   * cell in `to`. An arrow flying into one comes out of the other, still
+   * travelling the same way, and flies on from there.
+   */
+  | { readonly kind: 'portal'; readonly cell: Cell; readonly to: Cell };
 
 /** The blocker id reported when an arrow's way out ends at a wall (or circles between mirrors forever). */
 export const WALL_BLOCKER = '#wall';
@@ -140,6 +156,11 @@ export type MoveResult =
       readonly kind: 'cleared';
       readonly arrowId: string;
       readonly exitPath: readonly Cell[];
+      /**
+       * The tapped arrow's twin, which leaves together with it (counted in
+       * `autoClears`); null when it has none.
+       */
+      readonly twin: Removal | null;
       /**
        * Activated (red) arrows released automatically because of this move, in
        * the order they left. Already applied to the state; listed for animation.
@@ -193,7 +214,8 @@ export type LevelStatus = 'playing' | 'won' | 'failed';
  *
  * - `moves`: successful player taps (kept for compatibility; equals `directClears`).
  * - `directClears`: arrows the player removed by tapping them.
- * - `autoClears`: activated arrows released automatically by chain reactions.
+ * - `autoClears`: activated arrows released automatically by chain reactions,
+ *   and twins that left together with the arrow tapped or released.
  * - `bonusClears`: normal arrows cleared automatically by streak bonuses.
  * - `coreClears`: arrows that left together with the Core Arrow (see ArrowData.core).
  * - `blastClears`: arrows destroyed by bombs (see ArrowData.bomb); not in `autoClears`.

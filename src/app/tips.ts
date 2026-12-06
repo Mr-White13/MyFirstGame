@@ -9,12 +9,12 @@ import type { FeedbackEvent } from './Feedback';
 export type TipId = RuleTipId | 'zoom' | MechanicId;
 
 /** New board mechanics, each introduced once ever by a dialog (App.introduceMechanic). */
-export type MechanicId = 'core' | 'mirrors' | 'locks' | 'bombs';
+export type MechanicId = 'core' | 'mirrors' | 'locks' | 'bombs' | 'portals' | 'twins';
 
 /** Tips shown as toasts. `zoom` is a one-time dialog instead (App.zoomHint), shown to every player. */
 export type RuleTipId = 'tap' | 'blocked' | 'chain' | 'streak';
 
-export const TIP_IDS: readonly TipId[] = ['tap', 'blocked', 'chain', 'streak', 'zoom', 'core', 'mirrors', 'locks', 'bombs'];
+export const TIP_IDS: readonly TipId[] = ['tap', 'blocked', 'chain', 'streak', 'zoom', 'core', 'mirrors', 'locks', 'bombs', 'portals', 'twins'];
 
 const TIP_KEYS: Readonly<Record<RuleTipId, MessageKey>> = {
   tap: 'game.tipTap',

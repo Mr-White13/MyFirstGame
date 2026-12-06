@@ -1,0 +1,35 @@
+import { levelFromMap } from './levelMap';
+
+/** Level 490 — World 5, THE EVENT HORIZON, a World 5 boss: twins, portals, mirrors, locks, bombs (peel generator), generated from tools/level-plan.json (seed 119001, attempt 149), score 81 (Very hard). */
+export default levelFromMap(
+  490,
+  [
+    'A^  C   C   C   C   C   C>  E   E   E   E   E>  G   G   G   G   G   G>  I^',
+    'A   C   e0  e0  K^  E   E   E   M<  M   M   M   G   O<  O   O   I   I   I',
+    'C   C   e0  e0  K   E   Q<  Q   Q   Q   Q   Q   G   S^  \\   O   S   S   S',
+    'C   e0  e0  e0  @0  E   U^  /   m0  m0  /   G   G   S   S   S   S   W^  S',
+    'C   e0  Y<  Y   Y   E   U   U   a0^ m0  b0^ G   W   W   W   c0  c0> W   S',
+    'C   e0  e0  e0  Y   E   @1  U   a0  m0  b0  G   W   d0^ W   W   W   W   S',
+    'C   e0< e0  e0  @2  E   j0  U   a0  m0  b0  G   f0^ d0  g0< g0  h0< h0  h0',
+    'C   C   C   i0< i0  i0  j0v U   a0  m0  b0  G   f0  d0  b   b   a   a   h0',
+    'k0  k0> l0  l0> /   i0  c   U   m0< m0  b0  G   f0  d0  @0  b   av  b   b>',
+    'k0  f   l0  c<  c   c   c   U   d<  d   b0  G   f0  d0  d0  b   b   b   e^',
+    'k0  fv  l0  g^  i   i   i   U   i   d   d   G   f0  h^  d0  \\   b   b   e',
+    'k0  k0  l0  g   iv  \\   i   i   i   #   d   f0  f0  h   d0  d0  b   b   e',
+    'l0  @3  l0  g   g   g   j<  j   n   n   d   f0  h   h   f0  d0  b   b   e',
+    'l0  l0  l0  p   s   g   g   j   j   n   d   f0  h   h   f0  d0  e   e   e',
+    'o   o   k^  p   s   l   l   l   #   n   d   f0  h   h   f0  d0  d0  d0  d0',
+    'o   k   k   p   s   l   \\   l   l>  n   d   f0  h   h   f0  /   m   m>  d0',
+    'o   k   k   p   s   l   q   q   #   nv  /   f0  f0  f0  f0  J   m   d0  d0',
+    'ov  p<  p   p   s   l   q   q   #   u   J   J   J   J   J   J   m   m   w',
+    'r   r   s   s   s   q<  q   q   #   u   J   N   N   N   N   N   N   m   w',
+    'V   rv  s   s   s>  P   y   y   y   u   J   N   D   D   v   v   N   m   w',
+    'V   t<  t   t   P   P   y   z   y   uv  J   N   D   D   v<  v   N   m   wv',
+    'V   x<  x   t   P   @1  yv  z   z   z>  J   N   D   D   N   N   N   m   R',
+    'V   F   x   t   P   H   B<  B   @3  J   J   N   Dv  N   N   @2  m   m   R',
+    'V   Fv  x   P   P   H   H   H   H>  Jv  L^  Nv  X   X   X   X   X   X   R',
+    'V   x   x   Pv  X   X   X   X   X   X   L   L   X   R^  T<  T   T   T   R',
+    'Vv  x   X<  X   X   Z<  Z   Z   Z   X   X   X   X   R   R   R   R   R   R',
+  ],
+  { revision: 1, name: 'THE EVENT HORIZON', tier: 'very hard', curls: true, bombs: ['o', 'w', 'z', 'k0'], twins: [['b', 'e'], ['k', 'Y'], ['q', 'i0'], ['r', 'P'], ['y', 'Z']], locks: { p: 'd', t: 'n', Q: 's', U: 'l0' } },
+);

@@ -21,12 +21,11 @@ describe('testing flag: all levels playable', () => {
     expect(testUnlockEnabled({ DEV: false, PROD: true, VITE_UNLOCK_ALL_LEVELS: '1' })).toBe(true);
   });
 
-  it('is on in the test (development) build and opens every level (all 400)', () => {
+  it('is on in the test (development) build and opens every level', () => {
     expect(UNLOCK_ALL_LEVELS_FOR_TESTING).toBe(true);
     for (const level of LEVELS) expect(canPlayLevel(fresh, level.id, LEVELS.length)).toBe(true);
     expect(canPlayLevel(fresh, 0, LEVELS.length)).toBe(false);
-    expect(LEVELS.length).toBe(400);
-    expect(canPlayLevel(fresh, 401, LEVELS.length)).toBe(false);
+    expect(canPlayLevel(fresh, LEVELS.length + 1, LEVELS.length)).toBe(false);
   });
 
   it('with the flag off, the normal unlock rules apply unchanged', () => {

@@ -34,11 +34,11 @@ const depth = (id: number) => reports[id - 1].exact.depth;
 const chapterLevels = (chapter: number) => LEVELS.slice((chapter - 1) * CHAPTER_SIZE, chapter * CHAPTER_SIZE);
 
 describe('level registry', () => {
-  it('has 400 levels with ids 1..400 in order, in twenty named chapters of 20', () => {
-    expect(LEVEL_COUNT).toBe(400);
-    expect(LEVELS.map((l) => l.id)).toEqual(Array.from({ length: 400 }, (_, i) => i + 1));
+  it('has its levels with ids 1..n in order, in named chapters of 20 (whole worlds of 100)', () => {
+    expect(LEVEL_COUNT % 100).toBe(0);
+    expect(LEVELS.map((l) => l.id)).toEqual(Array.from({ length: LEVEL_COUNT }, (_, i) => i + 1));
     expect(CHAPTER_SIZE).toBe(20);
-    expect(CHAPTER_NAMES).toHaveLength(20);
+    expect(CHAPTER_NAMES).toHaveLength(LEVEL_COUNT / CHAPTER_SIZE);
     expect(CHAPTER_NAMES[0]).toBe("It's Just the Beginning");
   });
 
@@ -50,7 +50,7 @@ describe('level registry', () => {
     expect(getLevel(300)).toBe(LEVELS[299]);
     expect(getLevel(400)).toBe(LEVELS[399]);
     expect(getLevel(0)).toBeUndefined();
-    expect(getLevel(401)).toBeUndefined();
+    expect(getLevel(LEVEL_COUNT + 1)).toBeUndefined();
   });
 
   it('names only the ten extreme levels of chapters 1–5', () => {
@@ -167,7 +167,7 @@ describe('campaign rhythm', () => {
     expect(reports.map((r) => r.exact.ambiguousJoins)).toEqual(LEVELS.map(() => 0));
   });
 
-  it('has no two levels that are near-duplicates', () => {
+  it('has no two levels that are near-duplicates', { timeout: 60_000 }, () => {
     for (const a of LEVELS) {
       for (const b of LEVELS) {
         if (a.id < b.id) expect(layoutSimilarity(a, b)).toBeLessThanOrEqual(0.6);
@@ -177,8 +177,8 @@ describe('campaign rhythm', () => {
 
   it('marks rebuilt layouts with a new revision', () => {
     // 1 unchanged; 2–3 as rebalanced in Step 12; 4–30 redesigned in Steps 13 and 14 and again in the
-    // 100-level rebuild; 31–40 rebuilt once (they were the experimental levels); 41–400 are new.
-    expect(LEVELS.map((l) => l.revision ?? 1)).toEqual([1, 3, 3, ...Array(7).fill(6), ...Array(20).fill(4), ...Array(10).fill(2), ...Array(360).fill(1)]);
+    // 100-level rebuild; 31–40 rebuilt once (they were the experimental levels); 41 on are new.
+    expect(LEVELS.map((l) => l.revision ?? 1)).toEqual([1, 3, 3, ...Array(7).fill(6), ...Array(20).fill(4), ...Array(10).fill(2), ...Array(LEVEL_COUNT - 40).fill(1)]);
   });
 
   it('does not simply add arrows every level', () => {
